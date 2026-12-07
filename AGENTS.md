@@ -14,12 +14,17 @@ behind the repos they describe. Before editing a page that names a path, a
 | Claim about | Check |
 | --- | --- |
 | A `make` target, or what a command does | BobSim's `makefile` and `make help` — authoritative over any doc |
-| App paths, saved files, UI labels | `_5_App/storage.py`, `_5_App/registry.py`, `_5_App/static/index.html` |
-| Study settings, solver options, sweeps | `_3_StandardSim/*/[name]_config.yml` |
-| Modelica library versions | `_3_StandardSim/build_vehicle_sim.mos` and the `Dockerfile` |
+| App paths, saved files, UI labels | `app/storage.py`, `app/registry.py`, `app/static/index.html` |
+| Study settings, solver options, sweeps | `simulations/**/*_config.yml` |
+| Modelica library versions | `simulations/response/mbd/build_vehicle_sim.mos` and the `Dockerfile` |
 | Repo conventions | BobSim's `AGENTS.md`, `docs/architecture.md` |
 
 If a doc and the code disagree, the code wins and the doc gets fixed.
+
+BobSim moved from `_0_Utils` … `_5_App` folders to `engines/`, `simulations/`,
+`optimization/`, `common/` and `app/` on 2026-10-10 (BobSim #82). Many pages
+still use the old names. Use the new layout in anything you write, and fix
+old names on any page you touch.
 
 ## Layout
 
