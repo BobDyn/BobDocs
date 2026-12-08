@@ -124,7 +124,8 @@ git push origin your-branch-name
 ```
 
 Then go to the [GitHub repository](https://github.com/BobDyn/BobDocs) and
-click **Compare & pull request**.
+click **Compare & pull request**. Fill in the **What** and **How to check**
+sections of the template. The PR description check fails if either is empty.
 
 ## Page Navigation
 
