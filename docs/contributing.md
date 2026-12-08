@@ -110,7 +110,7 @@ make ci
 | Broken Link Check | `make links` | A dead external link | Fix or remove the link. |
 
 `make links` needs network, so `make ci` leaves it out. Run it on its own.
-`make lint-prose` downloads a pinned [Vale](https://vale.sh/) to `.tools/`
+`make lint-prose` downloads a pinned [Vale](https://vale.sh/) to the `.tools` folder
 the first time.
 
 The docs check reads `../BobSim` by default. Set `BOBSIM_DIR` to use another
