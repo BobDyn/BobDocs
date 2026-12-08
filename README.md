@@ -34,17 +34,19 @@ The old `docs/documentation/` tree has been removed. The public docs now live di
 
 ## Development
 
-```bash
-npm install
-npm run dev
-```
-
-Other useful commands:
+Use Node.js 24 (`.nvmrc`). The `makefile` wraps every command, the same way
+BobSim and BobLib do, and CI runs the same targets:
 
 ```bash
-npm run build
-npm run preview
+make install   # npm ci
+make dev       # live-reload server on http://localhost:5173
+make ci        # build, lint, typecheck, test and docs-check
+make help      # every target
 ```
+
+`make docs-check` needs a BobSim clone next to BobDocs (`../BobSim`, with its
+BobLib submodule). See [docs/contributing.md](docs/contributing.md) for each
+check and how to fix what it reports.
 
 ## Working With Content
 

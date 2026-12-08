@@ -1,74 +1,188 @@
 name: BobDocs CI
 
 on:
+  # Feature branches are covered by pull_request. push is limited to main so
+  # one commit does not produce two runs.
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+  # Nightly, because two checks can break with no commit here: an external
+  # link dies, or BobSim/BobLib move a path or make target that a page names.
   schedule:
     - cron: "0 1 * * *"
   workflow_dispatch:
 
+concurrency:
+  # head_ref on pull_request and ref_name on push both resolve to the branch
+  # name, so a new push cancels the run it replaces.
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Every job runs one make target, so `make ci` locally runs the same checks.
+# The protect and protect-main rulesets require Build, Lint markdown, Lint
+# TypeScript and Vue and Broken Link Check by name. Do not rename them without
+# changing the rulesets in the same step.
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    timeout-minutes: 10
 
-      - uses: actions/setup-node@v4
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
-          cache: "npm"
+          node-version-file: .nvmrc
+          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: make install
 
-      - name: Build
-        run: npm run build
+      - name: Build the site
+        run: make build
 
   lint-md:
     name: Lint markdown
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
-          cache: "npm"
+          node-version-file: .nvmrc
+          cache: npm
 
-      - name: Install markdownlint
-        run: npm install -g markdownlint-cli
+      - name: Install dependencies
+        run: make install
 
       - name: Run markdownlint
-        run: markdownlint "docs/**/*.md"
-  
+        run: make lint-md
+
   lint-ts:
     name: Lint TypeScript and Vue
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    timeout-minutes: 10
 
-      - uses: actions/setup-node@v4
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
-          cache: "npm"
+          node-version-file: .nvmrc
+          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: make install
 
       - name: Run ESLint
-        run: npm run lint:ts
+        run: make lint-ts
+
+  lint-prose:
+    name: Lint prose
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Cache Vale
+        uses: actions/cache@v6
+        with:
+          path: .tools
+          key: vale-${{ runner.os }}-${{ hashFiles('makefile', 'scripts/install-vale.mjs') }}
+
+      - name: Run Vale
+        run: make lint-prose
+
+  typecheck:
+    name: Type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Run vue-tsc
+        run: make typecheck
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Run node --test
+        run: make test
+
+  # Checks pages against BobSim main and the BobLib commit it pins, because
+  # that pair is what a reader clones.
+  docs-check:
+    name: Docs check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out BobSim and its BobLib submodule
+        uses: actions/checkout@v7
+        with:
+          repository: BobDyn/BobSim
+          ref: main
+          path: .deps/BobSim
+          submodules: true
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check paths and make targets
+        run: make docs-check BOBSIM_DIR=.deps/BobSim
 
   link-check:
     name: Broken Link Check
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    timeout-minutes: 15
 
-      - name: Check links
-        uses: gaurav-nelson/github-action-markdown-link-check@v1
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
-          folder-path: "docs"
-          config-file: ".github/mlc-config.json"
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Check external links
+        run: make links

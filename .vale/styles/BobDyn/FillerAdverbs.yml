@@ -1,0 +1,14 @@
+extends: existence
+message: "Cut the filler word '%s'."
+link: https://github.com/BobDyn/BobDocs/blob/main/.claude/skills/docs-writing/SKILL.md#cut-this
+level: error
+ignorecase: true
+tokens:
+  - 'simply'
+  - 'easily'
+  - 'fundamentally'
+  - 'crucially'
+  - 'basically'
+  - 'essentially'
+  - 'obviously'
+  - 'clearly'

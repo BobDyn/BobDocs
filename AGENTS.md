@@ -72,16 +72,27 @@ fails the build rather than warning.
 
 ## Before you push
 
-All four run in CI on every PR:
+CI runs one `make` target per job. Run them all before you push:
 
 ```bash
-npm run build                          # dead links, sidebar coverage, render errors
-npx markdownlint-cli "docs/**/*.md"    # markdown lint
-npm run lint:ts                        # eslint over docs/.vitepress
+make ci      # build, lint (markdown, TypeScript/Vue, prose), typecheck, test, docs-check
+make links   # external links; needs network, so it is not part of make ci
 ```
 
-The fourth is an external link check (`.github/mlc-config.json`); it skips
-root-relative links, so it only catches dead links to the outside world.
+| Job | Target | Fails on |
+| --- | --- | --- |
+| Build | `make build` | dead internal links, a page missing from the sidebar, render errors |
+| Lint markdown | `make lint-md` | `.markdownlint.json` rules |
+| Lint TypeScript and Vue | `make lint-ts` | ESLint over `docs/.vitepress` |
+| Lint prose | `make lint-prose` | Vale errors from `.vale/styles/BobDyn`, the "Cut this" table of the docs-writing skill |
+| Type check | `make typecheck` | `vue-tsc` over `docs/.vitepress` |
+| Tests | `make test` | `tests/`: frontmatter, assets in `docs/public`, sidebar links, and the docs-check script |
+| Docs check | `make docs-check` | a BobSim/BobLib path or `make` target that a page names but that does not exist, or an old `_N_Name` folder |
+| Broken Link Check | `make links` | dead external links (`.github/mlc-config.json`) |
+
+`make docs-check` reads a BobSim clone at `../BobSim` (set `BOBSIM_DIR` to
+change it) and its `engines/boblib` submodule. A path that only exists at run
+time goes in `.docs-check-ignore` with a reason.
 
 `main` is protected. Branch, push, open a PR. See
 [`docs/contributing.md`](docs/contributing.md) for the contributor-facing

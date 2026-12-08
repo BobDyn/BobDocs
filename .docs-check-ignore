@@ -1,0 +1,8 @@
+# Globs that scripts/docs-check.mjs skips. Each one needs a reason.
+# Match a path as it is written on the page, or `make <target>` for a target.
+
+# The app makes app/user_data/ at run time. It is not in the BobSim checkout.
+user_data/**
+# Build output folders that BobSim makes at run time.
+results/
+runs/
