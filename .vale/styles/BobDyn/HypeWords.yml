@@ -1,0 +1,17 @@
+extends: existence
+message: "Cut '%s'. Say what it does instead."
+link: https://github.com/BobDyn/BobDocs/blob/main/.claude/skills/docs-writing/SKILL.md#cut-this
+level: error
+ignorecase: true
+# "robust" and "streamline" are left out: control theory and fluids use them as
+# technical terms.
+tokens:
+  - 'powerful'
+  - 'seamless(?:ly)?'
+  - 'comprehensive'
+  - 'leverag(?:e|es|ed|ing)'
+  - 'cutting-edge'
+  - 'state-of-the-art'
+  - 'best-in-class'
+  - 'world-class'
+  - 'game-chang(?:er|ing)'

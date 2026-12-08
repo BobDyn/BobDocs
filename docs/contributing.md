@@ -20,24 +20,26 @@ file under `docs/`.
 
 ## Set Up
 
-1. Clone the repository:
+1. Clone BobDocs, and BobSim next to it. The docs check reads BobSim and
+   its BobLib submodule:
 
     ```bash
     git clone https://github.com/BobDyn/BobDocs.git
+    git clone --recurse-submodules https://github.com/BobDyn/BobSim.git
     cd BobDocs
     ```
 
-2. Install [Node.js](https://nodejs.org/). CI uses Node.js 20. Then install
-   the dependencies:
+2. Install [Node.js](https://nodejs.org/) 24, the version in `.nvmrc`. Then
+   install the dependencies:
 
     ```bash
-    npm install
+    make install
     ```
 
 3. Start a local copy of the site:
 
     ```bash
-    npm run dev
+    make dev
     ```
 
     Open `http://localhost:5173` in your browser. The page reloads when you
@@ -90,15 +92,28 @@ on the left lists whole pages only.
 
 ### 4. Run the checks
 
-CI runs these checks on every PR. Run them before you push:
+CI runs one `make` target per check on every PR. Run them all before you push:
 
 ```bash
-npm run build                          # dead links, sidebar coverage, render errors
-npx markdownlint-cli "docs/**/*.md"    # markdown lint
-npm run lint:ts                        # eslint over docs/.vitepress
+make ci
 ```
 
-CI also checks external links.
+| Check | Target | Fails on | Fix |
+| :-- | :-- | :-- | :-- |
+| Build | `make build` | A dead internal link, a page missing from the sidebar, a render error | Fix the link or add the sidebar entry. |
+| Lint | `make lint` | markdownlint, ESLint in `docs/.vitepress`, and Vale prose rules: hype words, filler words and throat-clearing | Follow the message. For prose, rewrite the sentence. The rules are the "Cut this" table in the docs-writing skill. |
+| Type check | `make typecheck` | A type error in `docs/.vitepress` | Fix the type. |
+| Tests | `make test` | A page without frontmatter, a missing or unused file in `docs/public`, a sidebar link to no page | Follow the message. |
+| Docs check | `make docs-check` | A BobSim or BobLib path or `make` target that does not exist | Check the code and fix the page. |
+| Broken Link Check | `make links` | A dead external link | Fix or remove the link. |
+
+`make links` needs network, so `make ci` leaves it out. Run it on its own.
+`make lint` downloads a pinned [Vale](https://vale.sh/) to the `.tools` folder
+the first time.
+
+The docs check reads `../BobSim` by default. Set `BOBSIM_DIR` to use another
+clone. If a page names a path that BobSim makes only at run time, add a glob
+for it to `.docs-check-ignore` with a comment that says why.
 
 ### 5. Open a pull request
 
@@ -109,7 +124,8 @@ git push origin your-branch-name
 ```
 
 Then go to the [GitHub repository](https://github.com/BobDyn/BobDocs) and
-click **Compare & pull request**.
+click **Compare & pull request**. Fill in the **What** and **How to check**
+sections of the template. The PR description check fails if either is empty.
 
 ## Page Navigation
 

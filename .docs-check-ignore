@@ -1,0 +1,16 @@
+# Globs that scripts/docs-check.mjs skips. Each one needs a reason.
+# Match a path as it is written on the page, or `make <target>` for a target.
+
+# Pages name the app's data folders from app/user_data/, not from the BobSim root.
+user_data/**
+# Build output folders that BobSim makes at run time.
+results/
+runs/
+
+# BobSim writes Modelica builds and reports under simulations/mbd/ at run
+# time. The sources are in simulations/response/mbd/.
+simulations/mbd/**
+# Build folders and result files that BobSim writes at run time.
+**/Build/
+**/Build/**
+optimization/results/**

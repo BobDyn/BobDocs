@@ -1,0 +1,9 @@
+extends: existence
+message: "Cut '%s'. The heading already says what comes next."
+link: https://github.com/BobDyn/BobDocs/blob/main/.claude/skills/docs-writing/SKILL.md#cut-this
+level: error
+ignorecase: true
+tokens:
+  - 'in this (?:section|page|guide|document|tutorial),? we(?:''ll| will)'
+  - 'let''?s (?:walk through|explore|take a look|dive|look at)'
+  - 'we(?:''ll| will) (?:explore|walk through|dive into|take a look)'
