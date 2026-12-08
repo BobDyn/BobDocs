@@ -11,7 +11,12 @@ permissions: {}
 
 jobs:
   structure:
+    name: PR description
+    # Dependabot writes its own description. A skipped job reports as skipped,
+    # not failed, so its PRs stay green.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check the description follows the template
         env:
