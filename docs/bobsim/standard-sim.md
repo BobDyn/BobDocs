@@ -16,23 +16,23 @@ when you want scripted or Docker-backed runs.
 The active StandardSim area lives under:
 
 ```text
-_3_StandardSim/
+simulations/response/mbd/
 ```
 
 ## Structure
 
 | Path | Role |
 | :-- | :-- |
-| `_3_StandardSim/build_vehicle_sim.mos` | OpenModelica build script for `VehicleSim` |
-| `_3_StandardSim/build_four_post_sim.mos` | OpenModelica build script for `FourPostSim` |
-| `_3_StandardSim/_modelica_runner.py` | Shared OpenModelica executable runner |
-| `_3_StandardSim/RampSteerEval/` | Open-loop ramp-steer workflow |
-| `_3_StandardSim/SteadyStateEval/` | Settled target lateral-acceleration workflow |
-| `_3_StandardSim/TransientEval/` | Step and sine transient workflow |
-| `_3_StandardSim/FourPostEval/` | Heave and roll four-post workflow |
-| `_3_StandardSim/BuildBobLib/` | OpenModelica executables and generated build artifacts |
-| `_3_StandardSim/results/` | Public reports and metrics CSVs |
-| `_3_StandardSim/generated_results/` | App-registered reports and metrics CSVs |
+| `simulations/response/mbd/build_vehicle_sim.mos` | OpenModelica build script for `VehicleSim` |
+| `simulations/response/mbd/build_four_post_sim.mos` | OpenModelica build script for `FourPostSim` |
+| `simulations/response/mbd/_modelica_runner.py` | Shared OpenModelica executable runner |
+| `simulations/response/mbd/ramp_steer/` | Open-loop ramp-steer workflow |
+| `simulations/response/mbd/steady_state/` | Settled target lateral-acceleration workflow |
+| `simulations/response/mbd/transient/` | Step and sine transient workflow |
+| `simulations/response/mbd/four_post/` | Heave and roll four-post workflow |
+| `simulations/mbd/BuildBobLib/` | OpenModelica executables and generated build artifacts |
+| `simulations/mbd/results/` | Public reports and metrics CSVs |
+| `simulations/mbd/generated_results/` | App-registered reports and metrics CSVs |
 
 ## App Workflows
 
@@ -56,8 +56,8 @@ Each card opens a run modal with editable config fields, saved config controls,
 
 | Command | Builds | Output directory |
 | :-- | :-- | :-- |
-| `make standard-build` | `BobLib.Experiments.Standards.VehicleSim` | `_3_StandardSim/BuildBobLib/VehicleSim/` |
-| `make standard-build-four-post` | `BobLib.Experiments.Standards.FourPostSim` | `_3_StandardSim/BuildBobLib/FourPostSim/` |
+| `make standard-build` | `BobLib.Experiments.Standards.VehicleSim` | `simulations/mbd/BuildBobLib/VehicleSim/` |
+| `make standard-build-four-post` | `BobLib.Experiments.Standards.FourPostSim` | `simulations/mbd/BuildBobLib/FourPostSim/` |
 
 Both targets compile the active generated BobLib Modelica entry point. The
 build scripts create the target directories before `buildModel(...)`, and the
@@ -67,19 +67,19 @@ app also ensures the directories exist before invoking OpenModelica.
 
 | Command | Workflow | Main config |
 | :-- | :-- | :-- |
-| `make standard-eval-ramp-steer` | Open-loop ramp-steer characterization | `_3_StandardSim/RampSteerEval/ramp_steer_eval_config.yml` |
-| `make standard-eval-steady-state` | Steady-state cornering characterization | `_3_StandardSim/SteadyStateEval/steady_state_eval_config.yml` |
-| `make standard-eval-transient` | Step steer and continuous sine response | `_3_StandardSim/TransientEval/transient_eval_config.yml` |
-| `make standard-eval-four-post` | Suspension/chassis heave and roll sweeps | `_3_StandardSim/FourPostEval/four_post_eval_config.yml` |
+| `make standard-eval-ramp-steer` | Open-loop ramp-steer characterization | `simulations/response/mbd/ramp_steer/ramp_steer_eval_config.yml` |
+| `make standard-eval-steady-state` | Steady-state cornering characterization | `simulations/response/mbd/steady_state/steady_state_eval_config.yml` |
+| `make standard-eval-transient` | Step steer and continuous sine response | `simulations/response/mbd/transient/transient_eval_config.yml` |
+| `make standard-eval-four-post` | Suspension/chassis heave and roll sweeps | `simulations/response/mbd/four_post/four_post_eval_config.yml` |
 | `make standard-eval-all` | All standard evaluations | All four configs above |
 
 Direct Python module entry points are still available for development:
 
 ```bash
-python -m _3_StandardSim.RampSteerEval.ramp_steer_eval_sim
-python -m _3_StandardSim.SteadyStateEval.steady_state_eval_sim
-python -m _3_StandardSim.TransientEval.transient_eval_sim
-python -m _3_StandardSim.FourPostEval.four_post_eval_sim
+python -m simulations.response.mbd.ramp_steer.ramp_steer_eval_sim
+python -m simulations.response.mbd.steady_state.steady_state_eval_sim
+python -m simulations.response.mbd.transient.transient_eval_sim
+python -m simulations.response.mbd.four_post.four_post_eval_sim
 ```
 
 Prefer the make targets for public workflows because they rebuild missing
@@ -87,7 +87,7 @@ executables automatically.
 
 ## Shared Runner
 
-`_3_StandardSim/_modelica_runner.py` is the shared execution layer.
+`simulations/response/mbd/_modelica_runner.py` is the shared execution layer.
 
 For each case it:
 
@@ -127,7 +127,7 @@ Current config highlights:
 | Key | Current role |
 | :-- | :-- |
 | `simulation.exec_name` | `BobLib.Experiments.Standards.VehicleSim` |
-| `simulation.build_dir` | `_3_StandardSim/BuildBobLib/VehicleSim` |
+| `simulation.build_dir` | `simulations/mbd/BuildBobLib/VehicleSim` |
 | `simulation.init_parameters.useMode` | `0`, open-loop ramp steer |
 | `simulation.init_parameters.enableLinearityTermination` | enables the steering-gain-loss ramp cutoff |
 | `simulation.init_parameters.linearityNonlinearityFraction` | local lateral-gain loss fraction that stops the ramp |
@@ -143,8 +143,8 @@ acceleration, increase the cutoff fraction or disable the cutoff for that run.
 Main outputs:
 
 ```text
-_3_StandardSim/generated_results/ramp_steer_eval_report.pdf
-_3_StandardSim/generated_results/ramp_steer_eval_report_metrics.csv
+simulations/mbd/generated_results/ramp_steer_eval_report.pdf
+simulations/mbd/generated_results/ramp_steer_eval_report_metrics.csv
 ```
 
 ## SteadyStateEval
@@ -157,7 +157,7 @@ Current config highlights:
 | Key | Current role |
 | :-- | :-- |
 | `simulation.exec_name` | `BobLib.Experiments.Standards.VehicleSim` |
-| `simulation.build_dir` | `_3_StandardSim/BuildBobLib/VehicleSim` |
+| `simulation.build_dir` | `simulations/mbd/BuildBobLib/VehicleSim` |
 | `simulation.init_parameters.useMode` | `3`, closed-loop target lateral acceleration |
 | `simulation.init_parameters.steadyStateSettleTimeout` | timeout after the target ramp reaches its final value |
 | `simulation.init_parameters.steadyStateAyTolerance` | settled lateral-acceleration tracking tolerance |
@@ -191,11 +191,11 @@ tracking errors, and velocity trends.
 Main outputs:
 
 ```text
-_3_StandardSim/generated_results/steady_state_eval_report.pdf
-_3_StandardSim/generated_results/steady_state_eval_report_metrics.csv
+simulations/mbd/generated_results/steady_state_eval_report.pdf
+simulations/mbd/generated_results/steady_state_eval_report_metrics.csv
 
-_3_StandardSim/results/steady_state_eval_report.pdf
-_3_StandardSim/results/steady_state_eval_report_metrics.csv
+simulations/mbd/results/steady_state_eval_report.pdf
+simulations/mbd/results/steady_state_eval_report_metrics.csv
 ```
 
 ## TransientEval
@@ -224,11 +224,11 @@ workflow is explicitly measuring time-domain steering response.
 Main outputs:
 
 ```text
-_3_StandardSim/generated_results/transient_eval_report.pdf
-_3_StandardSim/generated_results/transient_eval_report_metrics.csv
+simulations/mbd/generated_results/transient_eval_report.pdf
+simulations/mbd/generated_results/transient_eval_report_metrics.csv
 
-_3_StandardSim/results/transient_eval_report.pdf
-_3_StandardSim/results/transient_eval_report_metrics.csv
+simulations/mbd/results/transient_eval_report.pdf
+simulations/mbd/results/transient_eval_report_metrics.csv
 ```
 
 Representative metrics include lateral acceleration rise time, yaw-rate rise
@@ -244,12 +244,12 @@ Current config highlights:
 | Key | Current role |
 | :-- | :-- |
 | `simulation.exec_name` | `BobLib.Experiments.Standards.FourPostSim` |
-| `simulation.build_dir` | `_3_StandardSim/BuildBobLib/FourPostSim` |
+| `simulation.build_dir` | `simulations/mbd/BuildBobLib/FourPostSim` |
 | `simulation.extra_args` | includes `-jacobian=internalNumerical` |
 | `procedure.heaveMagnitude` | `0.03` m |
 | `procedure.rollMagnitude` | `0.02181661564992912` rad |
 | `procedure.forceMagnitude` | `1000` N |
-| `report.metrics_csv_path` | `_3_StandardSim/results/four_post_eval_report_metrics.csv` |
+| `report.metrics_csv_path` | `simulations/mbd/results/four_post_eval_report_metrics.csv` |
 | `report.raw_time_series_appendix` | `false` by default for focused K&C reports |
 
 The workflow extracts front and rear K&C output records and computes summary
@@ -264,11 +264,11 @@ is still retained in Archive packages when the app saves a run.
 Main outputs:
 
 ```text
-_3_StandardSim/generated_results/four_post_eval_report.pdf
-_3_StandardSim/generated_results/four_post_eval_report_metrics.csv
+simulations/mbd/generated_results/four_post_eval_report.pdf
+simulations/mbd/generated_results/four_post_eval_report_metrics.csv
 
-_3_StandardSim/results/four_post_eval_report.pdf
-_3_StandardSim/results/four_post_eval_report_metrics.csv
+simulations/mbd/results/four_post_eval_report.pdf
+simulations/mbd/results/four_post_eval_report_metrics.csv
 ```
 
 FourPostEval metrics are useful to EnvelopeSim. If available, the envelope
@@ -277,7 +277,7 @@ falls back to static front mass fraction.
 
 ## Reports
 
-Standard reports are built by `_0_Utils/reporting/report_engine.py`.
+Standard reports are built by `common/reporting/report_engine.py`.
 
 The report engine:
 
@@ -287,7 +287,7 @@ The report engine:
 - renders plots from the `plots` config
 - writes a PDF with Matplotlib `PdfPages`
 
-Plot pages are handled by `_0_Utils/plotting/plot_engine.py`.
+Plot pages are handled by `common/plotting/plot_engine.py`.
 
 ## Debugging
 

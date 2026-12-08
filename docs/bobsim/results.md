@@ -48,13 +48,13 @@ runs/
 Saved app archive packages are written under:
 
 ```text
-_5_App/user_data/results/saved/
+app/user_data/results/saved/
 ```
 
 Vehicle-scoped app workspaces live under:
 
 ```text
-_5_App/user_data/workspaces/vehicles/
+app/user_data/workspaces/vehicles/
 ```
 
 Use `Delete` from an Archive card or selected run detail to remove a local run.
@@ -69,33 +69,33 @@ and descriptions.
 StandardSim app-registered outputs live under:
 
 ```text
-_3_StandardSim/generated_results/
+simulations/mbd/generated_results/
 ```
 
 CLI-oriented public outputs may also live under:
 
 ```text
-_3_StandardSim/results/
+simulations/mbd/results/
 ```
 
 Common report artifacts:
 
 ```text
-_3_StandardSim/generated_results/ramp_steer_eval_report.pdf
-_3_StandardSim/generated_results/ramp_steer_eval_report_metrics.csv
-_3_StandardSim/generated_results/steady_state_eval_report.pdf
-_3_StandardSim/generated_results/steady_state_eval_report_metrics.csv
-_3_StandardSim/generated_results/transient_eval_report.pdf
-_3_StandardSim/generated_results/transient_eval_report_metrics.csv
-_3_StandardSim/generated_results/four_post_eval_report.pdf
-_3_StandardSim/generated_results/four_post_eval_report_metrics.csv
+simulations/mbd/generated_results/ramp_steer_eval_report.pdf
+simulations/mbd/generated_results/ramp_steer_eval_report_metrics.csv
+simulations/mbd/generated_results/steady_state_eval_report.pdf
+simulations/mbd/generated_results/steady_state_eval_report_metrics.csv
+simulations/mbd/generated_results/transient_eval_report.pdf
+simulations/mbd/generated_results/transient_eval_report_metrics.csv
+simulations/mbd/generated_results/four_post_eval_report.pdf
+simulations/mbd/generated_results/four_post_eval_report_metrics.csv
 
-_3_StandardSim/results/steady_state_eval_report.pdf
-_3_StandardSim/results/steady_state_eval_report_metrics.csv
-_3_StandardSim/results/transient_eval_report.pdf
-_3_StandardSim/results/transient_eval_report_metrics.csv
-_3_StandardSim/results/four_post_eval_report.pdf
-_3_StandardSim/results/four_post_eval_report_metrics.csv
+simulations/mbd/results/steady_state_eval_report.pdf
+simulations/mbd/results/steady_state_eval_report_metrics.csv
+simulations/mbd/results/transient_eval_report.pdf
+simulations/mbd/results/transient_eval_report_metrics.csv
+simulations/mbd/results/four_post_eval_report.pdf
+simulations/mbd/results/four_post_eval_report_metrics.csv
 ```
 
 Use the PDF first when reviewing a vehicle. Use the metrics CSV when comparing
@@ -139,8 +139,8 @@ when debugging a failed case.
 Typical retained paths:
 
 ```text
-_3_StandardSim/BuildBobLib/VehicleSim/results/run_<id>/
-_3_StandardSim/BuildBobLib/FourPostSim/results/run_<id>/
+simulations/mbd/BuildBobLib/VehicleSim/results/run_<id>/
+simulations/mbd/BuildBobLib/FourPostSim/results/run_<id>/
 ```
 
 ## Build Artifacts
@@ -148,8 +148,8 @@ _3_StandardSim/BuildBobLib/FourPostSim/results/run_<id>/
 OpenModelica build outputs live under:
 
 ```text
-_3_StandardSim/BuildBobLib/VehicleSim/
-_3_StandardSim/BuildBobLib/FourPostSim/
+simulations/mbd/BuildBobLib/VehicleSim/
+simulations/mbd/BuildBobLib/FourPostSim/
 ```
 
 The two files the runner needs are:
@@ -177,23 +177,23 @@ runtime support files may also be present.
 Envelope public outputs live under:
 
 ```text
-_2_EnvelopeSim/results/
+simulations/envelope/results/
 ```
 
 Current public artifacts:
 
 ```text
-_2_EnvelopeSim/results/ggv_report.pdf
-_2_EnvelopeSim/results/ggv_report_metrics.csv
-_2_EnvelopeSim/results/ymd_report.pdf
-_2_EnvelopeSim/results/ymd_report_metrics.csv
+simulations/envelope/results/ggv_report.pdf
+simulations/envelope/results/ggv_report_metrics.csv
+simulations/envelope/results/ymd_report.pdf
+simulations/envelope/results/ymd_report_metrics.csv
 ```
 
 Intermediate CSV outputs live under:
 
 ```text
-_2_EnvelopeSim/Build/GGV/
-_2_EnvelopeSim/Build/YMD/
+simulations/envelope/Build/GGV/
+simulations/envelope/Build/YMD/
 ```
 
 ## Visualization Results
@@ -203,57 +203,45 @@ animation and diagram-level inspection, use OMEdit with the BobLib standard
 models. Integrated models default to `headless=false`, so MultiBody animation
 geometry is visible unless you explicitly set `headless=true`.
 
-VisualSim is not an active primary workflow right now. If you intentionally use
-the offline VisualSim renderer, MP4 outputs are usually written to:
+BobVis captures write a scene pair, `<name>_visual.yml` and
+`<name>_visual.npz`, to:
 
 ```text
-_1_VisualSim/results/
+visualization/results/
 ```
 
-The VisualSim renderer consumes:
-
-- a visualization template YAML
-- a `.npz` file containing visual signal arrays
-- an output MP4 path
-
-Example:
-
-```bash
-python _1_VisualSim/run_visual.py \
-  _1_VisualSim/visual_templates/transient_eval_visual.yml \
-  _1_VisualSim/sample_transient_visual.npz \
-  --mp4 _1_VisualSim/results/transient_eval_test.mp4
-```
+The app's captured-scenes view plays them. See
+[Visualization](/bobsim/visualization) for the capture targets.
 
 ## OptSim Results
 
 OptSim public outputs live under:
 
 ```text
-_4_OptSim/results/
+optimization/results/
 ```
 
 Common public artifacts:
 
 ```text
-_4_OptSim/results/standard_sensitivity_results.csv
-_4_OptSim/results/standard_sensitivity_report.pdf
-_4_OptSim/results/envelope_sensitivity_results.csv
-_4_OptSim/results/envelope_sensitivity_report.pdf
-_4_OptSim/results/refined_response_surface_results.csv
+optimization/results/standard_sensitivity_results.csv
+optimization/results/standard_sensitivity_report.pdf
+optimization/results/envelope_sensitivity_results.csv
+optimization/results/envelope_sensitivity_report.pdf
+optimization/results/refined_response_surface_results.csv
 ```
 
 Private build and intermediate outputs live under:
 
 ```text
-_4_OptSim/Build/StandardSens/
-_4_OptSim/Build/EnvelopeSens/
+optimization/Build/StandardSens/
+optimization/Build/EnvelopeSens/
 ```
 
 Generated StandardSens variants live under:
 
 ```text
-_4_OptSim/Build/StandardSens/population/
+optimization/Build/StandardSens/population/
 ```
 
 Each variant can contain:
