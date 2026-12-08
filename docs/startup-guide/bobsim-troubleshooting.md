@@ -69,8 +69,8 @@ The directory is already there. All four shipped configs set
 directory:
 
 ```text
-_3_StandardSim/BuildBobLib/VehicleSim/results/run_<id>/
-_3_StandardSim/BuildBobLib/FourPostSim/results/run_<id>/
+simulations/mbd/BuildBobLib/VehicleSim/results/run_<id>/
+simulations/mbd/BuildBobLib/FourPostSim/results/run_<id>/
 ```
 
 If `results/` is not writable, BobSim writes to `runs/` in the same build
@@ -78,7 +78,7 @@ directory instead.
 
 Each run directory holds `run.log`, `overrides.txt`, the raw result CSV, and a
 manifest. If the directory is gone, something set `execution.cleanup: true`.
-Check the app's copy in `_5_App/user_data/config/active/` first, then the
+Check the app's copy in `app/user_data/config/active/` first, then the
 checked-in config. Set it back to `false` and run again.
 
 ## Files in the checkout belong to root
@@ -90,7 +90,7 @@ not need `sudo`.
 ## You want to start the app from a clean state
 
 This command deletes saved vehicles, configs, toolchain settings, workspaces,
-the build cache, and archive packages in `_5_App/user_data/`:
+the build cache, and archive packages in `app/user_data/`:
 
 ```bash
 make clean-app

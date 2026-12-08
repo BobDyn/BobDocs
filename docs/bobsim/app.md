@@ -51,8 +51,8 @@ Setup opens with a vehicle chooser. Pick one of four sources:
 
 | Option | Source |
 | :-- | :-- |
-| `Load Vehicle` | A vehicle you saved in the app (`_5_App/user_data/config/vehicles/`) |
-| `Create Vehicle` | An architecture template from `_0_Utils/vehicle_templates/` |
+| `Load Vehicle` | A vehicle you saved in the app (`app/user_data/config/vehicles/`) |
+| `Create Vehicle` | An architecture template from `common/vehicle_templates/` |
 | `Import YAML` | Any `.yml` / `.yaml` vehicle file on disk |
 | `Continue Active File` | Whatever vehicle is currently active |
 
@@ -166,7 +166,7 @@ plotting. For what is inside each file and for the older CLI output trees, see
 
 Everything the app writes lives under one runtime root, separate from the code.
 
-In a source checkout that root is `_5_App/user_data/`:
+In a source checkout that root is `app/user_data/`:
 
 | Path | Contents |
 | :-- | :-- |
@@ -191,9 +191,10 @@ the bundle — BobLib, report helpers, build scripts, default run configs — wh
 leaving your saved vehicles, workspaces, results, configs, and imported
 templates untouched.
 
-Read-only app assets stay in the repository: `_5_App/static/` is the UI,
-`_5_App/app.py` is the local server, `_5_App/sim_configs/_defaults/` holds the
-stock run configs.
+Read-only app assets stay in the repository: `app/static/` is the UI,
+`app/app.py` is the local server. The stock run configs are the checked-in
+config files themselves. The app saves its edited copies under
+`app/user_data/config/active/`.
 
 ## Using the CLI instead
 

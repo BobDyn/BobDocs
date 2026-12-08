@@ -18,8 +18,8 @@ definition used by the standard workflows.
 Common app vehicle paths:
 
 ```text
-_5_App/user_data/config/vehicles/
-_5_App/user_data/workspaces/vehicles/<vehicle>/config/vehicle.yml
+app/user_data/config/vehicles/
+app/user_data/workspaces/vehicles/<vehicle>/config/vehicle.yml
 ```
 
 Use the `Setup` view to load, create, import, edit, save, and write the active
@@ -47,13 +47,13 @@ The app exposes supported workflow fields in the browser and stores reusable
 run configs under:
 
 ```text
-_5_App/user_data/config/simulations/
+app/user_data/config/simulations/
 ```
 
 Default app configs live in:
 
 ```text
-_5_App/sim_configs/_defaults/
+app/sim_configs/_defaults/
 ```
 
 The app can load a default config, save a named config, apply edits to the
@@ -67,10 +67,10 @@ exposed in the form can still be edited in the underlying YAML.
 The main standard configs are:
 
 ```text
-_3_StandardSim/RampSteerEval/ramp_steer_eval_config.yml
-_3_StandardSim/SteadyStateEval/steady_state_eval_config.yml
-_3_StandardSim/TransientEval/transient_eval_config.yml
-_3_StandardSim/FourPostEval/four_post_eval_config.yml
+simulations/response/mbd/ramp_steer/ramp_steer_eval_config.yml
+simulations/response/mbd/steady_state/steady_state_eval_config.yml
+simulations/response/mbd/transient/transient_eval_config.yml
+simulations/response/mbd/four_post/four_post_eval_config.yml
 ```
 
 They share a common shape:
@@ -95,7 +95,7 @@ Typical shape:
 ```yaml
 simulation:
   backend: modelica
-  build_dir: _3_StandardSim/BuildBobLib/VehicleSim
+  build_dir: simulations/mbd/BuildBobLib/VehicleSim
   exec_name: BobLib.Experiments.Standards.VehicleSim
 
   start_time: 0.0
@@ -220,7 +220,7 @@ report:
   brand: BobSim
   title: Ramp-Steer Vehicle Characterization
   subtitle: Measured-$a_y$ ramp-response isolines with robust metric fits
-  output_path: _3_StandardSim/results/steady_state_eval_report.pdf
+  output_path: simulations/mbd/results/steady_state_eval_report.pdf
   metric_target_velocity_mps: 15.0
 ```
 
@@ -268,8 +268,8 @@ Use `scale` when a signal needs unit conversion for display.
 The active OpenModelica build scripts are:
 
 ```text
-_3_StandardSim/build_vehicle_sim.mos
-_3_StandardSim/build_four_post_sim.mos
+simulations/response/mbd/build_vehicle_sim.mos
+simulations/response/mbd/build_four_post_sim.mos
 ```
 
 They load the BobLib submodule package, set OpenModelica command-line options,
@@ -286,8 +286,8 @@ make standard-build-four-post
 Current build outputs are written under:
 
 ```text
-_3_StandardSim/BuildBobLib/VehicleSim/
-_3_StandardSim/BuildBobLib/FourPostSim/
+simulations/mbd/BuildBobLib/VehicleSim/
+simulations/mbd/BuildBobLib/FourPostSim/
 ```
 
 The BobSim app also exposes an OpenModelica toolchain selector in the
@@ -301,8 +301,8 @@ EnvelopeSim is an optional, separate implementation of common GGV/YMD-style
 envelope calculations. Its configs live under:
 
 ```text
-_2_EnvelopeSim/GGV/ggv_config.yml
-_2_EnvelopeSim/YMD/ymd_config.yml
+simulations/envelope/ggv/ggv_config.yml
+simulations/envelope/ymd/ymd_config.yml
 ```
 
 Run them through:
@@ -323,19 +323,19 @@ reference for BobDyn.
 OptSim is split by workflow:
 
 ```text
-_4_OptSim/StandardSens/
-_4_OptSim/EnvelopeSens/
+optimization/response/
+optimization/envelope/
 ```
 
 Key StandardSens configs:
 
 | File | Role |
 | :-- | :-- |
-| `_4_OptSim/StandardSens/configs/vehicle_architecture.yaml` | Human-edited architecture and sweep source |
-| `_4_OptSim/StandardSens/configs/_doe_config.yaml` | Generated DOE config |
-| `_4_OptSim/StandardSens/configs/compiler_config.yaml` | BobLib path, standards, OMC settings, batch timeout |
-| `_4_OptSim/StandardSens/configs/aggregator_config.yaml` | Metric extraction map |
-| `_4_OptSim/EnvelopeSens/config.yml` | Envelope sensitivity config |
+| `optimization/response/configs/vehicle_architecture.yaml` | Human-edited architecture and sweep source |
+| `optimization/response/configs/_doe_config.yaml` | Generated DOE config |
+| `optimization/response/configs/compiler_config.yaml` | BobLib path, standards, OMC settings, batch timeout |
+| `optimization/response/configs/aggregator_config.yaml` | Metric extraction map |
+| `optimization/envelope/config.yml` | Envelope sensitivity config |
 
 Run:
 
@@ -363,7 +363,7 @@ To change a standard study:
 To change a report page:
 
 1. Edit the workflow's `report` and `plots` sections for configuration-only changes.
-2. Edit `_0_Utils/reporting/` or `_0_Utils/plotting/` for report engine behavior.
+2. Edit `common/reporting/` or `common/plotting/` for report engine behavior.
 3. Rerun the workflow.
 
 To change a sensitivity sweep:

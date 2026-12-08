@@ -37,19 +37,19 @@ workflows, and use OptSim for sensitivity studies around those baselines.
 
 | Path | Role |
 | :-- | :-- |
-| `_4_OptSim/StandardSens/` | StandardSim sensitivity and response-surface workflow |
-| `_4_OptSim/StandardSens/configs/vehicle_architecture.yaml` | Human-edited architecture and sweep source |
-| `_4_OptSim/StandardSens/configs/_doe_config.yaml` | Generated DOE config |
-| `_4_OptSim/StandardSens/configs/compiler_config.yaml` | Compile/run settings |
-| `_4_OptSim/StandardSens/configs/aggregator_config.yaml` | Metric extraction map |
-| `_4_OptSim/StandardSens/configs/solve_config.yaml` | Setup solver: targets, knobs, tolerances |
-| `_4_OptSim/StandardSens/configs/trade_study.yaml` | Example trade study: candidates and metrics |
-| `_4_OptSim/StandardSens/pipeline/` | Sampling, generation, compile/run, aggregation, plotting helpers |
-| `_4_OptSim/EnvelopeSens/` | Reduced EnvelopeSim sensitivity workflow |
-| `_4_OptSim/EnvelopeSens/config.yml` | Envelope sensitivity config |
-| `_4_OptSim/Build/` | Generated variants, intermediate outputs, and private build artifacts |
-| `_4_OptSim/results/` | Public sensitivity and response-surface outputs |
-| `_4_OptSim/results/trade/` | Trade study reports, `<name>.md` and `<name>.csv` |
+| `optimization/response/` | StandardSim sensitivity and response-surface workflow |
+| `optimization/response/configs/vehicle_architecture.yaml` | Human-edited architecture and sweep source |
+| `optimization/response/configs/_doe_config.yaml` | Generated DOE config |
+| `optimization/response/configs/compiler_config.yaml` | Compile/run settings |
+| `optimization/response/configs/aggregator_config.yaml` | Metric extraction map |
+| `optimization/response/configs/solve_config.yaml` | Setup solver: targets, knobs, tolerances |
+| `optimization/response/configs/trade_study.yaml` | Example trade study: candidates and metrics |
+| `optimization/response/pipeline/` | Sampling, generation, compile/run, aggregation, plotting helpers |
+| `optimization/envelope/` | Reduced EnvelopeSim sensitivity workflow |
+| `optimization/envelope/config.yml` | Envelope sensitivity config |
+| `optimization/Build/` | Generated variants, intermediate outputs, and private build artifacts |
+| `optimization/results/` | Public sensitivity and response-surface outputs |
+| `optimization/results/trade/` | Trade study reports, `<name>.md` and `<name>.csv` |
 
 ## Commands
 
@@ -86,7 +86,7 @@ make shell-opt
 
 ## Standard Sensitivities
 
-`make opt-standard` runs `_4_OptSim/StandardSens/pre_screen_sensitivities.py`.
+`make opt-standard` runs `optimization/response/pre_screen_sensitivities.py`.
 
 The workflow:
 
@@ -99,10 +99,10 @@ The workflow:
 Useful outputs:
 
 ```text
-_4_OptSim/Build/StandardSens/standard_sensitivity_inputs.csv
-_4_OptSim/Build/StandardSens/standard_sensitivity_results.parquet
-_4_OptSim/results/standard_sensitivity_results.csv
-_4_OptSim/results/standard_sensitivity_report.pdf
+optimization/Build/StandardSens/standard_sensitivity_inputs.csv
+optimization/Build/StandardSens/standard_sensitivity_results.parquet
+optimization/results/standard_sensitivity_results.csv
+optimization/results/standard_sensitivity_report.pdf
 ```
 
 The public CSV joins sampled inputs with selected StandardSim metrics so the
@@ -110,7 +110,7 @@ relationship between design variables and vehicle response remains inspectable.
 
 ## Envelope Sensitivities
 
-`make opt-envelope` runs `_4_OptSim/EnvelopeSens/sensitivities.py`.
+`make opt-envelope` runs `optimization/envelope/sensitivities.py`.
 
 The workflow:
 
@@ -123,17 +123,17 @@ The workflow:
 Useful outputs:
 
 ```text
-_4_OptSim/Build/EnvelopeSens/envelope_sensitivity_inputs.csv
-_4_OptSim/Build/EnvelopeSens/envelope_sensitivity_scope.csv
-_4_OptSim/Build/EnvelopeSens/envelope_relative_sensitivities.csv
-_4_OptSim/results/envelope_sensitivity_results.csv
-_4_OptSim/results/envelope_sensitivity_report.pdf
+optimization/Build/EnvelopeSens/envelope_sensitivity_inputs.csv
+optimization/Build/EnvelopeSens/envelope_sensitivity_scope.csv
+optimization/Build/EnvelopeSens/envelope_relative_sensitivities.csv
+optimization/results/envelope_sensitivity_results.csv
+optimization/results/envelope_sensitivity_report.pdf
 ```
 
 ## Refined Response Surfaces
 
 `make opt-refined` runs
-`_4_OptSim/StandardSens/refined_response_surfaces.py`.
+`optimization/response/refined_response_surfaces.py`.
 
 The workflow uses StandardSim sensitivity results to select influential inputs,
 then builds a refined population for response-surface fitting.
@@ -141,7 +141,7 @@ then builds a refined population for response-surface fitting.
 Useful outputs:
 
 ```text
-_4_OptSim/results/refined_response_surface_results.csv
+optimization/results/refined_response_surface_results.csv
 ```
 
 The script can also write selection tables, coefficient tables, and response
@@ -212,8 +212,8 @@ Every number it reports comes from a simulation of the exact setup it returns.
 | Unreachable target | closest edge variant, with a warning | `UNREACHABLE`, naming the knobs that ran out of range |
 | Fewer targets than knobs | many equally near variants | the smallest change from the current car |
 
-`configs/solve_config.yaml` holds the targets, the knobs, a tolerance per metric,
-the solver's test matrix and a CPU count. Only `scope: setup` variables can be
+`optimization/response/configs/solve_config.yaml` holds the targets, the
+knobs, a tolerance per metric, the solver's test matrix and a CPU count. Only `scope: setup` variables can be
 knobs. The driver, the masses and the aero map are conditions of the question,
 not answers to it: set them in `vehicle.yml`.
 
@@ -289,7 +289,7 @@ runs a different model and would need its own compile.
 The human-edited StandardSens source is:
 
 ```text
-_4_OptSim/StandardSens/configs/vehicle_architecture.yaml
+optimization/response/configs/vehicle_architecture.yaml
 ```
 
 It selects the vehicle template, sampling strategy, sample count or interval
@@ -318,7 +318,7 @@ time around that baseline, which is what the tornado reports expect.
 StandardSens generated variants live under:
 
 ```text
-_4_OptSim/Build/StandardSens/population/
+optimization/Build/StandardSens/population/
 ```
 
 Each variant can contain:

@@ -87,13 +87,13 @@ flowchart TB
 | `Dockerfile` | OpenModelica and Python environment |
 | `docker-compose.yml` | Workflow services used by the make targets |
 | `requirements.txt` | Python analysis/reporting dependencies |
-| `_0_Utils/` | Shared utilities, plotting, reporting, and the BobLib submodule |
-| `_0_Utils/external/BobLib/` | BobDyn/BobLib Modelica library checkout |
-| `_1_VisualSim/` | Experimental/offline visualization templates; app preview and OMEdit cover normal visualization |
-| `_2_EnvelopeSim/` | Optional GGV and YMD envelope calculations implemented separately from the Modelica standard workflows |
-| `_3_StandardSim/` | RampSteerEval, SteadyStateEval, TransientEval, and FourPostEval |
-| `_4_OptSim/` | Sensitivity and response-surface workflows |
-| `_5_App/` | Local browser app for setup, simulation launch, result review, and saved app libraries |
+| `common/` | Shared utilities, plotting, reporting, and the BobLib submodule |
+| `engines/boblib/` | BobDyn/BobLib Modelica library checkout |
+| `visualization/` | BobVis scene capture for the app's captured-scenes view |
+| `simulations/envelope/` | Optional GGV and YMD envelope calculations implemented separately from the Modelica standard workflows |
+| `simulations/response/mbd/` | RampSteerEval, SteadyStateEval, TransientEval, and FourPostEval |
+| `optimization/` | Sensitivity and response-surface workflows |
+| `app/` | Local browser app for setup, simulation launch, result review, and saved app libraries |
 | `tests/` | Release-polish and workflow regression checks |
 
 ## Quick Start
@@ -181,7 +181,7 @@ In-progress tooling:
 
 | Page | Use it for |
 | :-- | :-- |
-| [VisualSim](/bobsim/visualization) | Inactive/offline visualization tooling; app preview and OMEdit cover the normal visual paths |
+| [Visualization](/bobsim/visualization) | App setup previews, BobVis captured scenes, and OMEdit |
 
 ## What To Run First
 
@@ -206,30 +206,30 @@ make ci
 Expected standard outputs:
 
 ```text
-_3_StandardSim/generated_results/ramp_steer_eval_report.pdf
-_3_StandardSim/generated_results/ramp_steer_eval_report_metrics.csv
-_3_StandardSim/generated_results/steady_state_eval_report.pdf
-_3_StandardSim/generated_results/steady_state_eval_report_metrics.csv
-_3_StandardSim/generated_results/transient_eval_report.pdf
-_3_StandardSim/generated_results/transient_eval_report_metrics.csv
-_3_StandardSim/generated_results/four_post_eval_report.pdf
-_3_StandardSim/generated_results/four_post_eval_report_metrics.csv
+simulations/mbd/generated_results/ramp_steer_eval_report.pdf
+simulations/mbd/generated_results/ramp_steer_eval_report_metrics.csv
+simulations/mbd/generated_results/steady_state_eval_report.pdf
+simulations/mbd/generated_results/steady_state_eval_report_metrics.csv
+simulations/mbd/generated_results/transient_eval_report.pdf
+simulations/mbd/generated_results/transient_eval_report_metrics.csv
+simulations/mbd/generated_results/four_post_eval_report.pdf
+simulations/mbd/generated_results/four_post_eval_report_metrics.csv
 
-_3_StandardSim/results/steady_state_eval_report.pdf
-_3_StandardSim/results/steady_state_eval_report_metrics.csv
-_3_StandardSim/results/transient_eval_report.pdf
-_3_StandardSim/results/transient_eval_report_metrics.csv
-_3_StandardSim/results/four_post_eval_report.pdf
-_3_StandardSim/results/four_post_eval_report_metrics.csv
+simulations/mbd/results/steady_state_eval_report.pdf
+simulations/mbd/results/steady_state_eval_report_metrics.csv
+simulations/mbd/results/transient_eval_report.pdf
+simulations/mbd/results/transient_eval_report_metrics.csv
+simulations/mbd/results/four_post_eval_report.pdf
+simulations/mbd/results/four_post_eval_report_metrics.csv
 ```
 
 Optional envelope outputs:
 
 ```text
-_2_EnvelopeSim/results/ggv_report.pdf
-_2_EnvelopeSim/results/ggv_report_metrics.csv
-_2_EnvelopeSim/results/ymd_report.pdf
-_2_EnvelopeSim/results/ymd_report_metrics.csv
+simulations/envelope/results/ggv_report.pdf
+simulations/envelope/results/ggv_report_metrics.csv
+simulations/envelope/results/ymd_report.pdf
+simulations/envelope/results/ymd_report_metrics.csv
 ```
 
 ## Public Release Posture
