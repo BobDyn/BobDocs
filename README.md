@@ -21,7 +21,7 @@ The old `docs/documentation/` tree has been removed. The public docs now live di
 - `docs/reference/vehicle-dynamics.md` - vehicle dynamics reference
 - `docs/reference/metrics.md` - vehicle performance metrics
 - `docs/reference/fsae-bridge.md` - FSAE bridge reference
-- `docs/reference/field-notes.md` - field notes
+- `docs/reference/field-notes/` - field notes, one page per topic
 - `docs/.vitepress/config.ts` - site navigation, sidebar, and markdown configuration
 
 ## Tech Stack
