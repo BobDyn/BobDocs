@@ -6,3 +6,11 @@ user_data/**
 # Build output folders that BobSim makes at run time.
 results/
 runs/
+
+# BobSim writes Modelica builds and reports under simulations/mbd/ at run
+# time. The sources are in simulations/response/mbd/.
+simulations/mbd/**
+# Build folders and result files that BobSim writes at run time.
+**/Build/
+**/Build/**
+optimization/results/**

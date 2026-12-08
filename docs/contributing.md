@@ -101,16 +101,14 @@ make ci
 | Check | Target | Fails on | Fix |
 | :-- | :-- | :-- | :-- |
 | Build | `make build` | A dead internal link, a page missing from the sidebar, a render error | Fix the link or add the sidebar entry. |
-| Lint markdown | `make lint-md` | A `.markdownlint.json` rule | Follow the message. Most are blank lines around headings, lists and fences. |
-| Lint TypeScript and Vue | `make lint-ts` | An ESLint rule in `docs/.vitepress` | Follow the message. |
-| Lint prose | `make lint-prose` | Hype words, filler words and throat-clearing | Rewrite the sentence. The rules are the "Cut this" table in the docs-writing skill. |
+| Lint | `make lint` | markdownlint, ESLint in `docs/.vitepress`, and Vale prose rules: hype words, filler words and throat-clearing | Follow the message. For prose, rewrite the sentence. The rules are the "Cut this" table in the docs-writing skill. |
 | Type check | `make typecheck` | A type error in `docs/.vitepress` | Fix the type. |
 | Tests | `make test` | A page without frontmatter, a missing or unused file in `docs/public`, a sidebar link to no page | Follow the message. |
 | Docs check | `make docs-check` | A BobSim or BobLib path or `make` target that does not exist | Check the code and fix the page. |
 | Broken Link Check | `make links` | A dead external link | Fix or remove the link. |
 
 `make links` needs network, so `make ci` leaves it out. Run it on its own.
-`make lint-prose` downloads a pinned [Vale](https://vale.sh/) to the `.tools` folder
+`make lint` downloads a pinned [Vale](https://vale.sh/) to the `.tools` folder
 the first time.
 
 The docs check reads `../BobSim` by default. Set `BOBSIM_DIR` to use another

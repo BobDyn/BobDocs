@@ -82,13 +82,11 @@ make links   # external links; needs network, so it is not part of make ci
 | Job | Target | Fails on |
 | --- | --- | --- |
 | Build | `make build` | dead internal links, a page missing from the sidebar, render errors |
-| Lint markdown | `make lint-md` | `.markdownlint.json` rules |
-| Lint TypeScript and Vue | `make lint-ts` | ESLint over `docs/.vitepress` |
-| Lint prose | `make lint-prose` | Vale errors from `.vale/styles/BobDyn`, the "Cut this" table of the docs-writing skill |
+| Lint | `make lint` | markdownlint (`.markdownlint.json`), ESLint over `docs/.vitepress`, and Vale errors from `.vale/styles/BobDyn` (the "Cut this" table of the docs-writing skill) |
 | Type check | `make typecheck` | `vue-tsc` over `docs/.vitepress` |
 | Tests | `make test` | `tests/`: frontmatter, assets in `docs/public`, sidebar links, and the docs-check script |
 | Docs check | `make docs-check` | a BobSim/BobLib path or `make` target that a page names but that does not exist, or an old `_N_Name` folder |
-| Broken Link Check | `make links` | dead external links (`.github/mlc-config.json`) |
+| Broken Link Check | `make links` | dead external links (`.github/mlc-config.json`). Not required, because an outside site can fail it |
 
 `make docs-check` reads a BobSim clone at `../BobSim` (set `BOBSIM_DIR` to
 change it) and its `engines/boblib` submodule. A path that only exists at run

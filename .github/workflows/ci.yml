@@ -22,9 +22,9 @@ permissions:
   contents: read
 
 # Every job runs one make target, so `make ci` locally runs the same checks.
-# The protect and protect-main rulesets require Build, Lint markdown, Lint
-# TypeScript and Vue and Broken Link Check by name. Do not rename them without
-# changing the rulesets in the same step.
+# The protect and protect-main rulesets require Build, Lint, Type check, Tests
+# and Docs check by name. Change the rulesets when you rename a job.
+# Broken Link Check is not required: a site outside BobDyn can fail it.
 jobs:
   build:
     name: Build
@@ -45,8 +45,10 @@ jobs:
       - name: Build the site
         run: make build
 
-  lint-md:
-    name: Lint markdown
+  # One job for every linter. make -k runs all three even when one fails, so
+  # one run shows every problem.
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -57,43 +59,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-
-      - name: Install dependencies
-        run: make install
-
-      - name: Run markdownlint
-        run: make lint-md
-
-  lint-ts:
-    name: Lint TypeScript and Vue
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: make install
-
-      - name: Run ESLint
-        run: make lint-ts
-
-  lint-prose:
-    name: Lint prose
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
 
       - name: Cache Vale
         uses: actions/cache@v6
@@ -101,8 +66,11 @@ jobs:
           path: .tools
           key: vale-${{ runner.os }}-${{ hashFiles('makefile', 'scripts/install-vale.mjs') }}
 
-      - name: Run Vale
-        run: make lint-prose
+      - name: Install dependencies
+        run: make install
+
+      - name: Run markdownlint, ESLint and Vale
+        run: make -k lint
 
   typecheck:
     name: Type check
