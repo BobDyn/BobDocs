@@ -17,14 +17,14 @@ of an existing `vehicle.yml`.
 The importer and overlay report live under:
 
 ```text
-_0_Utils/shark_import.py
-_3_StandardSim/FourPostEval/shark_overlay_report.py
+common/shark_import.py
+simulations/response/mbd/four_post/shark_overlay_report.py
 ```
 
 ## Importing a SHARK File
 
 ```bash
-python -m _0_Utils.shark_import <shark.shk> -o <output vehicle.yml> \
+python -m common.shark_import <shark.shk> -o <output vehicle.yml> \
   [--baseline] [--datum-baseline] [--name] [--keep-arb]
 ```
 
@@ -96,8 +96,8 @@ make shark-overlay SHARK=<shark.shk>
 Output:
 
 ```text
-_3_StandardSim/generated_results/shark_overlay_report.pdf
-_3_StandardSim/generated_results/shark_overlay_report.md
+simulations/mbd/generated_results/shark_overlay_report.pdf
+simulations/mbd/generated_results/shark_overlay_report.md
 ```
 
 The PDF includes a cover page, a run notes page, paginated summary tables

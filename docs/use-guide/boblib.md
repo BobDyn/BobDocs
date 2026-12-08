@@ -17,7 +17,7 @@ checks, and inspect the result in OMEdit or OpenModelica.
 
 ::: info Where commands run
 Run commands from the root of a direct `BobLib` checkout. Inside BobSim, the
-same library is at `_0_Utils/external/BobLib/`.
+same library is at `engines/boblib/`.
 :::
 
 ## Normal BobLib Loop

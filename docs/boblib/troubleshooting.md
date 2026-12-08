@@ -57,7 +57,8 @@ BobLib/Experiments/Standards/VehicleSim.mo
 BobLib/Experiments/Standards/FourPostSim.mo
 ```
 
-The templates live under `BobLib/Experiments/Standards/Templates/`. See
+Their partial base classes live under
+`BobLib/Experiments/Standards/BaseClasses/`. See
 [Static Vehicle Templates](/boblib/generation).
 
 If a class is missing from OMEdit or `omc`, check that the relevant

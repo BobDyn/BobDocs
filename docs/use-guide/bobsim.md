@@ -51,7 +51,7 @@ Use `Setup` to manage the active vehicle.
 
 | Action | What it does |
 | :-- | :-- |
-| `Load Vehicle` | Loads a saved vehicle from `_5_App/user_data/config/vehicles/` |
+| `Load Vehicle` | Loads a saved vehicle from `app/user_data/config/vehicles/` |
 | `Create Vehicle` | Starts from a checked-in architecture template |
 | `Import YAML` | Imports a vehicle YAML file |
 | `Continue Active File` | Keeps the currently active vehicle data |
@@ -136,21 +136,21 @@ instead.
 
 | Path | Contents |
 | :-- | :-- |
-| `_3_StandardSim/generated_results/` | Reports and metric CSVs from the standard studies |
-| `_3_StandardSim/BuildBobLib/VehicleSim/` | Compiled `VehicleSim` and its run directories |
-| `_3_StandardSim/BuildBobLib/FourPostSim/` | Compiled `FourPostSim` and its run directories |
-| `_5_App/user_data/config/vehicles/` | Saved vehicles, one YAML per vehicle |
-| `_5_App/user_data/config/simulations/` | Saved simulation configs |
-| `_5_App/user_data/config/active/` | The app's editable copies of the study configs |
-| `_5_App/user_data/config/defaults/` | Original copies of the EnvelopeSim and OptSim configs |
-| `_5_App/user_data/config/app/` | App settings. The app in Docker keeps its OpenModelica choice in `openmodelica.docker.json`, the app on the host in `openmodelica.json`. |
-| `_5_App/user_data/results/saved/` | Archive packages |
-| `_5_App/user_data/workspaces/vehicles/<vehicle>/` | Per-vehicle builds, results, and processing |
-| `_5_App/user_data/cache/modelica/` | Modelica build cache |
+| `simulations/mbd/generated_results/` | Reports and metric CSVs from the standard studies |
+| `simulations/mbd/BuildBobLib/VehicleSim/` | Compiled `VehicleSim` and its run directories |
+| `simulations/mbd/BuildBobLib/FourPostSim/` | Compiled `FourPostSim` and its run directories |
+| `app/user_data/config/vehicles/` | Saved vehicles, one YAML per vehicle |
+| `app/user_data/config/simulations/` | Saved simulation configs |
+| `app/user_data/config/active/` | The app's editable copies of the study configs |
+| `app/user_data/config/defaults/` | Original copies of the EnvelopeSim and OptSim configs |
+| `app/user_data/config/app/` | App settings. The app in Docker keeps its OpenModelica choice in `openmodelica.docker.json`, the app on the host in `openmodelica.json`. |
+| `app/user_data/results/saved/` | Archive packages |
+| `app/user_data/workspaces/vehicles/<vehicle>/` | Per-vehicle builds, results, and processing |
+| `app/user_data/cache/modelica/` | Modelica build cache |
 
 The shipped StandardSim configs write reports to
-`_3_StandardSim/generated_results/`. Older checkouts may write them to
-`_3_StandardSim/results/`.
+`simulations/mbd/generated_results/`. Older checkouts may write them to
+`simulations/mbd/results/`.
 
 ## Replay A Captured Run
 
@@ -179,7 +179,7 @@ make visual-maneuver VISUAL_MANEUVER=transient
 | `visual-rig` | The four-post rig |
 | `visual-maneuver` | A maneuver. `VISUAL_MANEUVER` takes `transient`, `ramp_steer`, or `steady_state`. |
 
-All of these targets run in Docker. Scenes go to `_1_VisualSim/results/`. In
+All of these targets run in Docker. Scenes go to `visualization/results/`. In
 the view, `Controls` shows the camera keys and `Export video` saves a
 recording.
 

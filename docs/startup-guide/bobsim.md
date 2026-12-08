@@ -76,7 +76,7 @@ builds on x86_64 and on ARM64 hosts, including Apple Silicon.
 ## Step 1: Clone BobSim
 
 Clone with submodules. BobSim vendors BobDyn/BobLib at
-`_0_Utils/external/BobLib/`.
+`engines/boblib/`.
 
 ```bash
 git clone --recurse-submodules https://github.com/BobDyn/BobSim.git

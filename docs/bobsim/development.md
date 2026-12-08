@@ -28,7 +28,7 @@ make init
 The BobLib submodule lives at:
 
 ```text
-_0_Utils/external/BobLib/
+engines/boblib/
 ```
 
 Clone BobLib directly only when you want to work on the low-level Modelica model
@@ -103,8 +103,8 @@ when a `v*` tag is pushed and uploads them to the GitHub Release with
 Deploy outputs are written under:
 
 ```text
-_0_Utils/deploy/dist/BobSim/
-_0_Utils/deploy/dist/releases/
+common/deploy/dist/BobSim/
+common/deploy/dist/releases/
 ```
 
 ## Docker Environment

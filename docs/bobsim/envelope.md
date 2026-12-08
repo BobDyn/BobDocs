@@ -18,20 +18,20 @@ high-fidelity StandardSim path.
 Envelope tools live under:
 
 ```text
-_2_EnvelopeSim/
+simulations/envelope/
 ```
 
 ## Layout
 
 | Path | Role |
 | :-- | :-- |
-| `_2_EnvelopeSim/vehicle_yaml.py` | Legacy/shared reduced vehicle input loader |
-| `_2_EnvelopeSim/GGV/ggv_config.yml` | GGV envelope config |
-| `_2_EnvelopeSim/GGV/ggv_generation.py` | GGV envelope workflow |
-| `_2_EnvelopeSim/YMD/ymd_config.yml` | YMD envelope config |
-| `_2_EnvelopeSim/YMD/ymd_generation.py` | YMD envelope workflow |
-| `_2_EnvelopeSim/Build/` | Intermediate CSV outputs |
-| `_2_EnvelopeSim/results/` | Public reports and metrics CSVs |
+| `simulations/envelope/vehicle_yaml.py` | Legacy/shared reduced vehicle input loader |
+| `simulations/envelope/ggv/ggv_config.yml` | GGV envelope config |
+| `simulations/envelope/ggv/ggv_generation.py` | GGV envelope workflow |
+| `simulations/envelope/ymd/ymd_config.yml` | YMD envelope config |
+| `simulations/envelope/ymd/ymd_generation.py` | YMD envelope workflow |
+| `simulations/envelope/Build/` | Intermediate CSV outputs |
+| `simulations/envelope/results/` | Public reports and metrics CSVs |
 
 ## Commands
 
@@ -72,17 +72,17 @@ make envelope-ggv
 Config:
 
 ```text
-_2_EnvelopeSim/GGV/ggv_config.yml
+simulations/envelope/ggv/ggv_config.yml
 ```
 
 Useful outputs:
 
 ```text
-_2_EnvelopeSim/Build/GGV/ggv_first_principles.csv
-_2_EnvelopeSim/Build/GGV/ggv_track_performance_profile.csv
-_2_EnvelopeSim/Build/GGV/ggv_track_velocity_profile.csv
-_2_EnvelopeSim/results/ggv_report.pdf
-_2_EnvelopeSim/results/ggv_report_metrics.csv
+simulations/envelope/Build/GGV/ggv_first_principles.csv
+simulations/envelope/Build/GGV/ggv_track_performance_profile.csv
+simulations/envelope/Build/GGV/ggv_track_velocity_profile.csv
+simulations/envelope/results/ggv_report.pdf
+simulations/envelope/results/ggv_report_metrics.csv
 ```
 
 Use GGV when you want a quick map of combined longitudinal and lateral
@@ -99,16 +99,16 @@ make envelope-ymd
 Config:
 
 ```text
-_2_EnvelopeSim/YMD/ymd_config.yml
+simulations/envelope/ymd/ymd_config.yml
 ```
 
 Useful outputs:
 
 ```text
-_2_EnvelopeSim/Build/YMD/ymd_first_principles.csv
-_2_EnvelopeSim/Build/YMD/ymd_trim_curve.csv
-_2_EnvelopeSim/results/ymd_report.pdf
-_2_EnvelopeSim/results/ymd_report_metrics.csv
+simulations/envelope/Build/YMD/ymd_first_principles.csv
+simulations/envelope/Build/YMD/ymd_trim_curve.csv
+simulations/envelope/results/ymd_report.pdf
+simulations/envelope/results/ymd_report_metrics.csv
 ```
 
 Use YMD when you want to inspect lateral force and yaw moment behavior across

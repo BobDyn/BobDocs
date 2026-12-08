@@ -23,168 +23,57 @@ lateral tire force surfaces from the active tire evaluation.
 
 Use OMEdit when you want to inspect the integrated Modelica diagrams, view
 Modelica animation, and verify vehicle motion through the standard Modelica
-toolchain.
+toolchain. See the BobLib [OMEdit Workflow](/boblib/omedit-workflow).
 
-VisualSim still exists under `_1_VisualSim/`, but it is not an active primary
-workflow right now. Treat it as experimental/offline tooling for rendering
-geometry animations from simulation signal arrays, not as the main public
-visualization path.
+## Captured Scenes (BobVis)
 
-The visualization code lives under:
+BobVis records suspension links, tires, force vectors and tire loads from a
+simulation run. The app plays the result in **Simulation → Captured scenes**.
+The code is in `visualization/`.
 
-```text
-_1_VisualSim/
+```bash
+make visual-maneuver   # capture a VehicleSim transient
+make visual-rig        # capture a four-post run
+make visual-demo       # make a synthetic scene, no simulation needed
+make app               # open Simulation → Captured scenes
 ```
 
-## VisualSim Layout
+These targets run in Docker by default.
 
-| Path | Role |
+| Target | Input |
 | :-- | :-- |
-| `_1_VisualSim/run_visual.py` | MP4 rendering entry point |
-| `_1_VisualSim/viewer.py` | Interactive/viewer support code |
-| `_1_VisualSim/sample_transient_visual.npz` | Example transient visual signal sample |
-| `_1_VisualSim/visual_templates/steady_state_eval_visual.yml` | SteadyStateEval visualization template |
-| `_1_VisualSim/visual_templates/transient_eval_visual.yml` | TransientEval visualization template |
-| `_1_VisualSim/visual_templates/fr_knc_visual.yml` | Front K&C visualization template |
-| `_1_VisualSim/visual_templates/rr_knc_visual.yml` | Rear K&C visualization template |
-| `_1_VisualSim/results/` | Rendered video outputs |
+| `make visual-maneuver` | The VehicleSim maneuver that `VISUAL_MANEUVER` selects |
+| `make visual-rig` | The four-post evaluation |
+| `make visual-capture` | The evaluation that `VISUAL_EVAL` selects: `four_post`, `transient`, `ramp_steer` or `steady_state` |
+| `make visual-demo` | Synthetic data |
 
-The renderer uses PyVista/VTK for the 3D scene, Matplotlib/Pillow/ImageIO for
-frame handling, and YAML templates for geometry, styling, camera, and signal
-mapping.
+Each target writes `<name>_visual.yml` and `<name>_visual.npz` to
+`visualization/results/`. Captured scenes also lists saved DynPy ramp-steer,
+step-steer and transient-lap runs that kept their state signals.
 
-For the current core visualization workflow, see the BobLib
-[OMEdit Workflow](/boblib/omedit-workflow).
+### What a scene holds
 
-## Rendering Command
+A scene has two parts:
 
-General form:
+- A YAML template with the points, links, tires, force vectors and camera.
+- A signal file, `.npz` or `.csv`, with a `time` column and the point
+  positions.
 
-```bash
-python _1_VisualSim/run_visual.py <visual-template.yml> <signals.npz> --mp4 <output.mp4>
-```
+A normal evaluation saves only the signals its metrics need. `make
+visual-capture` runs the evaluation again with the hardpoint frames too, then
+converts the output to a scene pair. It also records tire `Fx`, `Fy`, `Fz` and
+camber.
 
-Transient example:
+The older templates in `visualization/visual_templates/` name signals that the
+current BobLib models do not have. Use `make visual-maneuver` to make a current
+template and data pair. The app reports missing signal names when it loads a
+template.
 
-```bash
-python _1_VisualSim/run_visual.py \
-  _1_VisualSim/visual_templates/transient_eval_visual.yml \
-  _1_VisualSim/sample_transient_visual.npz \
-  --mp4 _1_VisualSim/results/transient_eval_test.mp4
-```
+The template format, the camera rules and the module list are in the
+[BobVis README](https://github.com/BobDyn/BobSim/blob/main/visualization/README.md).
 
-Steady-state template example from the checked-in template comments:
+### Limits
 
-```bash
-python _1_VisualSim/run_visual.py \
-  _1_VisualSim/visual_templates/steady_state_eval_visual.yml \
-  ./_3_StandardSim/SteadyStateEval/results/raw_results/run_0/visual_signals.npz \
-  --mp4 ./_1_VisualSim/results/steady_state_eval_test.mp4
-```
-
-## Template Anatomy
-
-Visualization templates are declarative. They describe how arrays from the
-`.npz` file become a 3D vehicle view.
-
-Important sections:
-
-| Section | Purpose |
-| :-- | :-- |
-| `style.joints` | Joint radius and color |
-| `style.links.default` | Default link radius and color |
-| `style.links.groups` | Per-link-group styling |
-| `geometry.points` | Named points built from three signal columns |
-| `geometry.links` | Cylinders drawn between named points |
-| `geometry.vectors` | Optional arrows from origins and direction signals |
-| `camera` | Camera attachment, forward pair, offsets, and framing |
-| `render` | Optional display controls such as signal overlays and input stride |
-
-Point definitions map names to three signal arrays:
-
-```yaml
-geometry:
-  points:
-    flWheelCenter:
-      - signals/visfrontaxleleftwheelcenter1
-      - signals/visfrontaxleleftwheelcenter2
-      - signals/visfrontaxleleftwheelcenter3
-```
-
-Link definitions connect named points:
-
-```yaml
-geometry:
-  links:
-    upper:
-      - [flUpperFore_i, flUpper_o]
-      - [flUpperAft_i, flUpper_o]
-```
-
-The template is intentionally data-driven. Most visualization changes should be
-possible without editing `run_visual.py`.
-
-## Signal Files
-
-VisualSim expects a `.npz` file with:
-
-- `time`
-- named signal arrays matching the template
-- visual point coordinates exported as separate x/y/z arrays
-
-An example transient sample path is:
-
-```text
-_1_VisualSim/sample_transient_visual.npz
-```
-
-Generated visual arrays usually come from Modelica visual output signals. If a
-template key is missing from the `.npz`, rendering fails early because a point
-cannot be assembled.
-
-## Camera Behavior
-
-The renderer can attach the camera to a moving point. When the template defines
-a `forward_pair`, the camera computes a yaw-only vehicle frame from those two
-points and applies body-frame offsets.
-
-This keeps the view attached to the vehicle without inheriting roll/pitch in a
-way that makes debugging uncomfortable.
-
-## Output Control
-
-Use `render.input_stride` in the template to skip source samples before
-rendering. This is useful when a simulation exports dense output and the MP4
-does not need every point.
-
-Example:
-
-```yaml
-render:
-  input_stride: 4
-```
-
-Keep stride low when debugging fast suspension or tire motion. Increase it for
-quick presentation videos.
-
-## Troubleshooting
-
-If rendering fails immediately, check:
-
-- the `.npz` path exists
-- every template signal key exists in the `.npz`
-- `time` exists in the `.npz`
-- PyVista, VTK, ImageIO, and FFmpeg dependencies are installed
-
-If the video is blank or poorly framed:
-
-- check the camera `attach_to` point
-- verify the `forward_pair` points move with the vehicle
-- reduce `input_stride`
-- confirm coordinates are in the expected vehicle/world frame
-
-If the render is slow:
-
-- increase `render.input_stride`
-- reduce the number of rendered links/vectors
-- render a shorter source signal window upstream
+The tire panel draws a friction ellipse from pure-slip peak friction. It does
+not show the full MF5.2 combined-slip envelope. Video export needs browser
+recording support.

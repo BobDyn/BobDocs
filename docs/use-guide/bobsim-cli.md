@@ -11,13 +11,13 @@ prev:
 Use the `make` targets to run BobSim studies without the app, for batch work,
 scripts, and CI. Run them from the BobSim repository root. Most targets run
 inside the BobSim Docker image and share the builds in
-`_3_StandardSim/BuildBobLib/` with the app.
+`simulations/mbd/BuildBobLib/` with the app.
 
 To list every target with a description, run `make help`.
 
 ## Run The Standard Studies
 
-StandardSim is the high-fidelity simulation lane under `_3_StandardSim/`. Use it
+StandardSim is the high-fidelity simulation lane under `simulations/response/mbd/`. Use it
 when a question depends on the full Modelica vehicle response.
 
 | Study | Use it for | Target |
@@ -38,13 +38,13 @@ Each target builds what it needs first. The three maneuver studies depend on
 The build targets depend on the records in `BobLib/Records/VehicleDefn/`, so
 after `Write to MBD` changes them, `make` rebuilds before it runs.
 
-Reports go to `_3_StandardSim/generated_results/`, for example
+Reports go to `simulations/mbd/generated_results/`, for example
 `ramp_steer_eval_report.pdf`.
 
 ::: warning The CLI reads the app's config copies
 When you edit a study config in the app, BobSim writes the change to
-`_5_App/user_data/config/active/`. After that, the `make standard-eval-*`
-targets read that copy, not the checked-in file under `_3_StandardSim/`. Set
+`app/user_data/config/active/`. After that, the `make standard-eval-*`
+targets read that copy, not the checked-in file under `simulations/response/mbd/`. Set
 `BOBSIM_SEED_CONFIGS=1` to force the checked-in file.
 :::
 
@@ -69,7 +69,7 @@ See [EnvelopeSim](/bobsim/envelope) for details.
 
 ## Run OptSim
 
-OptSim is the sensitivity and response-surface lane under `_4_OptSim/`.
+OptSim is the sensitivity and response-surface lane under `optimization/`.
 
 | Target | Runs |
 | :-- | :-- |
@@ -101,7 +101,7 @@ environment with the BobSim dependencies. See
 | :-- | :-- |
 | `make shell` | Opens a shell inside the container |
 | `make ci` | Runs lint, typecheck, and tests |
-| `make clean-app` | Resets app state in `_5_App/user_data/` |
+| `make clean-app` | Resets app state in `app/user_data/` |
 | `make clean-owned` | Deletes root-owned generated results and app data through the container |
 
 Add `RUN=` to a Docker target to run it on the host instead of in Docker. See

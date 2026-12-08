@@ -26,7 +26,7 @@ metrics, see [Choosing Metrics](/reference/choosing-metrics).
 
 | | |
 | :-- | :-- |
-| Workflows | `RampSteerEval` and `SteadyStateEval` in `_3_StandardSim/` |
+| Workflows | `RampSteerEval` and `SteadyStateEval` in `simulations/response/mbd/` |
 | Maneuver | RampSteerEval ramps the handwheel angle at each test velocity. SteadyStateEval holds a closed-loop lateral-acceleration target until the car settles, for each target and velocity. |
 | Reduction | Fits each signal against measured $a_y$ along velocity isolines |
 | Reported velocity | The velocity nearest `report.metric_target_velocity_mps` (15 m/s in the shipped configs) |
@@ -73,7 +73,7 @@ is a steering measure such as roadwheel or handwheel angle.
 
 | | |
 | :-- | :-- |
-| Workflow | `TransientEval` in `_3_StandardSim/` |
+| Workflow | `TransientEval` in `simulations/response/mbd/` |
 | Maneuver | Step steer and continuous (sustained) sine steer |
 | Reduction | Step-response features in time, and gain and phase from sine fits |
 | Reported velocity | The velocity nearest `report.metric_target_velocity_mps` (15 m/s in the shipped config) |
@@ -119,7 +119,7 @@ response, and $\Delta(j\omega)$ is steering input in the frequency domain.
 
 | | |
 | :-- | :-- |
-| Workflow | `FourPostEval` in `_3_StandardSim/` |
+| Workflow | `FourPostEval` in `simulations/response/mbd/` |
 | Maneuver | Heave and roll sweeps on a four-post rig |
 | Reduction | K&C-style gains and averages over the sweep |
 
@@ -151,7 +151,7 @@ Definitions:
 
 | | |
 | :-- | :-- |
-| Workflow | EnvelopeSim GGV in `_2_EnvelopeSim/GGV/` |
+| Workflow | EnvelopeSim GGV in `simulations/envelope/ggv/` |
 | Maneuver | Reduced-order acceleration envelope over a set of speed slices |
 | Reduction | Envelope size, shape, and peaks, plus summaries over a track profile |
 
@@ -169,7 +169,7 @@ Definitions:
 
 | | |
 | :-- | :-- |
-| Workflow | EnvelopeSim YMD in `_2_EnvelopeSim/YMD/` |
+| Workflow | EnvelopeSim YMD in `simulations/envelope/ymd/` |
 | Maneuver | Yaw moment diagram over sideslip and handwheel angle, at one or more speeds |
 | Reduction | Peaks, zero-yaw-moment trim, local gradients, and a speed sweep |
 
@@ -187,7 +187,7 @@ Definitions:
 
 | | |
 | :-- | :-- |
-| Workflow | OptSim in `_4_OptSim/` (StandardSens and EnvelopeSens) |
+| Workflow | OptSim in `optimization/` (StandardSens and EnvelopeSens) |
 | Maneuver | None of its own. OptSim reruns the workflows above across design variables. |
 | Reduction | Metric change versus design variable |
 

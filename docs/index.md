@@ -248,7 +248,7 @@ To run all four standard studies without the app, run
 `make standard-eval-all`. It builds the Modelica executables when they are
 missing, then runs RampSteerEval, SteadyStateEval, TransientEval, and
 FourPostEval. The PDF reports and metrics CSVs go to
-`_3_StandardSim/generated_results/`.
+`simulations/mbd/generated_results/`.
 
 The [BobSim Startup](/startup-guide/bobsim) tutorial covers each step. To use
 the released desktop app from the

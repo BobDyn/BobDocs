@@ -115,7 +115,7 @@ See [Tests and Checks](/boblib/testing) for every target.
 BobSim includes BobLib as a Git submodule at:
 
 ```text
-_0_Utils/external/BobLib/
+engines/boblib/
 ```
 
 BobSim uses it as a static Modelica library. Vehicle data comes from
