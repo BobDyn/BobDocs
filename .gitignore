@@ -31,3 +31,9 @@ docs/.vitepress/dist
 
 .claude/*
 !.claude/skills/
+!.claude/settings.json
+
+# Pinned tool binaries from `make vale`
+.tools/
+# BobSim and BobLib checkouts for `make docs-check` in CI
+.deps/
