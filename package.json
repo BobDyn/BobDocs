@@ -15,7 +15,7 @@
     "links": "markdown-link-check --quiet --config .github/mlc-config.json docs"
   },
   "devDependencies": {
-    "@types/node": "^25.7.0",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.58.1",
     "@typescript-eslint/parser": "^8.58.1",
     "eslint": "^10.2.0",
