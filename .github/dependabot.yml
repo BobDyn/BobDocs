@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  # package-lock.json pins every npm package. Bumps arrive as reviewable PRs
+  # that CI checks, not as silent drift on each install.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+    groups:
+      vitepress:
+        patterns: ["vitepress*", "vue*", "@vue/*", "mermaid"]
+      lint:
+        patterns: ["eslint*", "@typescript-eslint/*", "markdownlint*", "typescript", "vue-tsc"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build

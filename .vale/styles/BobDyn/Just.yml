@@ -1,0 +1,7 @@
+extends: existence
+message: "Cut 'just' unless it means 'only' or 'exactly'. Then write that word."
+link: https://github.com/BobDyn/BobDocs/blob/main/.claude/skills/docs-writing/SKILL.md#cut-this
+level: warning
+ignorecase: true
+tokens:
+  - 'just'

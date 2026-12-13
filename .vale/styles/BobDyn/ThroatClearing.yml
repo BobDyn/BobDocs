@@ -1,0 +1,15 @@
+extends: existence
+message: "Cut '%s' and state the point."
+link: https://github.com/BobDyn/BobDocs/blob/main/.claude/skills/docs-writing/SKILL.md#cut-this
+level: error
+ignorecase: true
+tokens:
+  - 'it''?s worth noting(?: that)?'
+  - 'it is worth noting(?: that)?'
+  - 'it''?s important to note(?: that)?'
+  - 'it is important to note(?: that)?'
+  - 'at its core'
+  - 'when it comes to'
+  - 'here''?s why'
+  - 'needless to say'
+  - 'in order to'

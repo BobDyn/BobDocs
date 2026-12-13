@@ -1,0 +1,16 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+link: https://github.com/BobDyn/BobDocs/blob/main/.claude/skills/docs-writing/SKILL.md#cut-this
+level: warning
+ignorecase: true
+swap:
+  perform an analysis of: analyze
+  make a selection: select
+  make a decision: decide
+  provide an explanation: explain
+  carry out an evaluation of: evaluate
+  perform a calculation of: calculate
+  give consideration to: consider
+  is able to: can
+  in the event that: if
+  prior to: before

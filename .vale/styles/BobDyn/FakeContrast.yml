@@ -1,0 +1,7 @@
+extends: existence
+message: "Fake contrast. State the second point on its own."
+link: https://github.com/BobDyn/BobDocs/blob/main/.claude/skills/docs-writing/SKILL.md#cut-this
+level: error
+ignorecase: true
+raw:
+  - "(?:it'?s|is) not just [^.]{1,60}, (?:it'?s|but)"
