@@ -15,6 +15,11 @@ updates:
         patterns: ["vitepress*", "vue*", "@vue/*", "mermaid"]
       lint:
         patterns: ["eslint*", "@typescript-eslint/*", "markdownlint*", "typescript", "vue-tsc"]
+    ignore:
+      # VitePress 1 takes markdown-it-mathjax3 ^4 as a peer. Version 5 breaks
+      # npm install and npm ci. Move it with VitePress, not alone.
+      - dependency-name: markdown-it-mathjax3
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
