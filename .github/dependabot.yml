@@ -10,15 +10,54 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: build
+    # Each group holds packages that name each other as peers. They move in
+    # one PR, so npm ci never sees half a group. Use exact names, not "vue*":
+    # that pattern also matched vue-tsc and vue-eslint-parser, which are lint
+    # tools.
     groups:
       vitepress:
-        patterns: ["vitepress*", "vue*", "@vue/*", "mermaid"]
+        patterns:
+          - vitepress
+          - vitepress-plugin-mermaid
+          - vue
+          - mermaid
+          - markdown-it-mathjax3
       lint:
-        patterns: ["eslint*", "@typescript-eslint/*", "markdownlint*", "typescript", "vue-tsc"]
+        patterns:
+          - eslint
+          - eslint-plugin-*
+          - "@typescript-eslint/*"
+          - vue-eslint-parser
+          - typescript
+          - vue-tsc
+          - markdownlint-cli
+    # Each major below breaks a peer range, so npm install and npm ci fail
+    # with ERESOLVE. Move it by hand, together with the packages that peer it.
     ignore:
-      # VitePress 1 takes markdown-it-mathjax3 ^4 as a peer. Version 5 breaks
-      # npm install and npm ci. Move it with VitePress, not alone.
+      # BobDocs stays on VitePress 1. A new major is its own project.
+      - dependency-name: vitepress
+        update-types: ["version-update:semver-major"]
+      # VitePress 1 takes markdown-it-mathjax3 ^4 as a peer.
       - dependency-name: markdown-it-mathjax3
+        update-types: ["version-update:semver-major"]
+      # vitepress-plugin-mermaid takes mermaid 10 or 11 as a peer.
+      - dependency-name: mermaid
+        update-types: ["version-update:semver-major"]
+      # eslint-plugin-vue, vue-eslint-parser and @typescript-eslint take
+      # eslint up to ^10 as a peer.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      # eslint-plugin-vue takes @typescript-eslint/parser ^7 or ^8 as a peer.
+      - dependency-name: "@typescript-eslint/*"
+        update-types: ["version-update:semver-major"]
+      # eslint-plugin-vue takes vue-eslint-parser ^10 as a peer.
+      - dependency-name: vue-eslint-parser
+        update-types: ["version-update:semver-major"]
+      # @typescript-eslint takes typescript below 6.1.0 as a peer.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # @types/node matches the Node major in .nvmrc. Move both together.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
@@ -28,3 +67,6 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: build
+    groups:
+      actions:
+        patterns: ["*"]
