@@ -29,12 +29,16 @@ file under `docs/`.
     cd BobDocs
     ```
 
-2. Install [Node.js](https://nodejs.org/) 24, the version in `.nvmrc`. Then
-   install the dependencies:
+2. Install [Node.js](https://nodejs.org/) 24, the version in `.nvmrc`. With
+   nvm, run `nvm use`. Node 24 comes with npm 11. Then install the
+   dependencies:
 
     ```bash
     make install
     ```
+
+    `make install` runs `npm ci`. It installs the exact versions in
+    `package-lock.json` and does not change the file. CI does the same.
 
 3. Start a local copy of the site:
 
@@ -145,3 +149,22 @@ Markdown:
 ```
 
 The components are in `docs/.vitepress/theme/components/`.
+
+## Change A Dependency
+
+Dependabot opens a PR each month for npm packages and GitHub Actions. It
+groups packages that name each other as peers, and it skips majors that break
+a peer range. `.github/dependabot.yml` lists each skipped major and why.
+
+To change a version by hand:
+
+1. Edit the version in `package.json`.
+2. Run `npm install` with Node 24 and npm 11. This updates
+   `package-lock.json`.
+3. Delete `node_modules` and run `npm ci`. It must finish with no `ERESOLVE`
+   error.
+4. Run `make ci`.
+5. Commit `package.json` and `package-lock.json` together.
+
+Do not add `legacy-peer-deps` to fix an `ERESOLVE` error. Find the package
+whose peer range does not match, and change the version of one side.
