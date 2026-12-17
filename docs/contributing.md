@@ -122,10 +122,10 @@ make docker-ci
 ```
 
 It runs `make ci` in a pinned Node 24 container. Docker and make are the only
-tools you need. Each check also has its own target, for example
-`make docker-lint`. The container runs as your user, so the files it writes
-are yours. It uses the same `node_modules` as the host. On macOS or Windows,
-delete `node_modules` when you switch between the host and the container.
+tools you need. `make docker-<check>` runs one check there, for example
+`make docker-lint`. The container runs as your user, so the files it
+writes are yours. It uses the same `node_modules` as the host. On macOS or
+Windows, run `make clean` when you switch between the host and the container.
 
 The docs check reads `../BobSim` by default. Set `BOBSIM_DIR` to use another
 clone. The Docker targets mount that folder read-only. If a page names a path that BobSim makes only at run time, add a glob

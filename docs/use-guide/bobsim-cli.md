@@ -101,8 +101,7 @@ environment with the BobSim dependencies. See
 | :-- | :-- |
 | `make shell` | Opens a shell inside the container |
 | `make ci` | Runs lint, typecheck, and tests |
-| `make clean-app` | Resets app state in `app/user_data/` |
-| `make clean-owned` | Deletes root-owned generated results and app data through the container |
+| `make clean` | Deletes everything BobSim generates, root-owned files included. Keeps saved studies |
 
 Add `RUN=` to a Docker target to run it on the host instead of in Docker. See
 [Run BobSim Without Docker](/startup-guide/bobsim-without-docker).
