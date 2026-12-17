@@ -44,8 +44,12 @@ make ci        # build, lint, typecheck, test and docs-check
 make help      # every target
 ```
 
+With only Docker and make, run `make docker-ci`. It runs `make ci` in a pinned
+Node 24 container as your user. `make docker-build`, `docker-lint`,
+`docker-typecheck`, `docker-test` and `docker-docs-check` run one check each.
+
 `make docs-check` needs a BobSim clone next to BobDocs (`../BobSim`, with its
-BobLib submodule). See [docs/contributing.md](docs/contributing.md) for each
+BobLib submodule). The Docker targets mount it read-only. See [docs/contributing.md](docs/contributing.md) for each
 check and how to fix what it reports.
 
 ## Working With Content
