@@ -83,17 +83,16 @@ checked-in config. Set it back to `false` and run again.
 
 ## Files in the checkout belong to root
 
-On Linux, files written from the container belong to `root`. `make clean-owned`
-deletes the generated results and app data through the container, so you do
-not need `sudo`.
+On Linux, files written from the container belong to `root`. `make clean`
+deletes them through the container, so you do not need `sudo`.
 
 ## You want to start the app from a clean state
 
-This command deletes saved vehicles, configs, toolchain settings, workspaces,
-the build cache, and archive packages in `app/user_data/`:
+This command deletes the app's configs, workspaces and cache in
+`app/user_data/`. It keeps the studies you saved:
 
 ```bash
-make clean-app
+make clean
 ```
 
 ## Next Pages

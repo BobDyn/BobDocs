@@ -13,7 +13,7 @@ VALE ?= $(TOOLS_DIR)/vale
 BOBSIM_DIR ?= ../BobSim
 BOBLIB_DIR ?=
 
-.PHONY: help install dev build preview lint lint-md lint-ts lint-prose typecheck test docs-check links vale ci clean distclean
+.PHONY: help install dev build preview lint lint-md lint-ts lint-prose typecheck test docs-check links vale ci clean
 
 help:
 	@printf '%s\n' \
@@ -36,8 +36,7 @@ help:
 		'' \
 		'  make vale         Download Vale $(VALE_VERSION) to $(TOOLS_DIR)/' \
 		'  make ci           build, lint, typecheck, test and docs-check' \
-		'  make clean        Remove the build output and VitePress caches' \
-		'  make distclean    clean, then remove node_modules and the Vale download too'
+		'  make clean        Remove everything make generates (build output, caches, node_modules, Vale)'
 
 node_modules: package-lock.json
 	$(NPM) ci
@@ -85,11 +84,5 @@ $(TOOLS_DIR)/vale:
 
 ci: build lint typecheck test docs-check
 
-# clean keeps node_modules and .tools, so the next make runs offline and
-# skips npm ci. distclean also removes them. Neither touches .deps/, because
-# it can hold a BobSim clone with your own changes (BOBSIM_DIR).
 clean:
-	rm -rf docs/.vitepress/dist docs/.vitepress/cache docs/.vitepress/.temp
-
-distclean: clean
-	rm -rf node_modules $(TOOLS_DIR) .npm
+	rm -rf docs/.vitepress/dist docs/.vitepress/cache docs/.vitepress/.temp node_modules $(TOOLS_DIR) .npm

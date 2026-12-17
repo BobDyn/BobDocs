@@ -275,15 +275,6 @@ Use these conventions when comparing runs:
 - Keep raw case directories only for failures or deep debugging.
 - Clean build artifacts before timing compile performance.
 
-Useful cleanup targets:
-
-```bash
-make clean-standard
-make clean-envelope
-make clean-opt
-make clean-all
-```
-
-`make clean-standard`, `make clean-envelope`, and `make clean-opt` remove
-workflow artifacts while preserving tracked placeholder files. `make clean-all`
-also removes Python and tool caches.
+`make clean` removes every build and result folder, and the Python and tool
+caches. It keeps the tracked placeholder files and the studies you saved in the
+app.
