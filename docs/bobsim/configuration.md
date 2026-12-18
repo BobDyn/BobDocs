@@ -369,5 +369,5 @@ To change a report page:
 To change a sensitivity sweep:
 
 1. Edit the relevant OptSim config.
-2. Run `make clean-opt` if the sample set or variable dimensions changed.
+2. Run `make clean` if the sample set or variable dimensions changed.
 3. Run the matching `make opt-*` target.

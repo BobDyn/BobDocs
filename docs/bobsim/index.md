@@ -160,7 +160,7 @@ BobSim's make targets are intentionally compact and prefix-driven:
 | EnvelopeSim | `make envelope-ggv`, `make envelope-ymd`, `make envelope-all` | Generate reduced GGV and YMD envelope outputs |
 | OptSim | `make opt-standard`, `make opt-envelope`, `make opt-refined` | Run sensitivities and response-surface workflows |
 | Quality | `make lint`, `make typecheck`, `make test`, `make ci` | Run release checks |
-| Cleanup | `make clean-standard`, `make clean-envelope`, `make clean-opt`, `make clean-all` | Remove build and result artifacts |
+| Cleanup | `make clean` | Remove build and result artifacts |
 
 Run `make help` for the exact target list in the current checkout.
 

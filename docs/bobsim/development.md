@@ -188,7 +188,6 @@ Setup and shell targets:
 | `make deploy` | Build the native desktop artifact for the current OS |
 | `make deploy-package` | Package the current deploy artifact for release |
 | `make deploy-release` | Clean, build, and package a release artifact |
-| `make deploy-clean` | Remove deploy outputs |
 | `make docker-build` | Build the Docker image |
 | `make docker-rebuild` | Rebuild the Docker image without cache |
 | `make shell` | Open the main BobSim shell |
@@ -227,11 +226,7 @@ Quality and cleanup targets:
 | `make typecheck` | Run MyPy checks |
 | `make test` | Run pytest regression checks |
 | `make ci` | Run lint, typecheck, and tests |
-| `make clean` | Remove Python and tool caches |
-| `make clean-standard` | Remove StandardSim build/result artifacts |
-| `make clean-envelope` | Remove EnvelopeSim build/result artifacts |
-| `make clean-opt` | Remove OptSim build/result artifacts |
-| `make clean-all` | Run all cleanup targets |
+| `make clean` | Remove every build and result folder and the caches |
 
 ## Quality Checks
 
@@ -291,7 +286,7 @@ make envelope-all
 For sensitivity work:
 
 ```bash
-make clean-opt
+make clean
 make opt-standard
 make opt-envelope
 ```
@@ -360,7 +355,7 @@ Sample count or variable dimensions changed while old variants remained on
 disk. Run:
 
 ```bash
-make clean-opt
+make clean
 ```
 
 then rerun the relevant `make opt-*` target.

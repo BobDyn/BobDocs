@@ -83,18 +83,15 @@ checked-in config. Set it back to `false` and run again.
 
 ## Files in the checkout belong to root
 
-On Linux, files written from the container belong to `root`. `make clean-owned`
-deletes the generated results and app data through the container, so you do
-not need `sudo`.
+On Linux, files written from the container belong to `root`. `make clean`
+deletes them through the container, so you do not need `sudo`.
 
 ## You want to start the app from a clean state
 
-This command deletes saved vehicles, configs, toolchain settings, workspaces,
-the build cache, and archive packages in `app/user_data/`:
-
-```bash
-make clean-app
-```
+`make clean` keeps the app data in `app/user_data/`: saved vehicles,
+simulation presets, settings, workspaces and saved results. It deletes only
+the app cache. To start the app with no saved data, delete the files under
+`app/user_data/` yourself. Keep the `.gitkeep` files.
 
 ## Next Pages
 
