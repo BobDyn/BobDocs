@@ -69,6 +69,11 @@ fails the build rather than warning.
   is not code).
 - Prose wraps at roughly 80 columns in most existing pages. Match the file you
   are editing.
+- CI runs only the newest commit. Every workflow that runs on pull requests
+  or on pushes to `main` has a `concurrency` group per PR or branch with
+  `cancel-in-progress: true`, so a new push cancels the run it replaces. Only
+  release and tag workflows keep `cancel-in-progress: false`. Give a new
+  workflow the same block.
 
 ## Dependencies
 
