@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { test } from "node:test";
+import { after, test } from "node:test";
 
 import {
   checkPage,
@@ -12,8 +12,16 @@ import {
   targetsInCall,
 } from "../scripts/docs-check.mjs";
 
+// Every fake repo goes in the system temp folder. Remove them all when the
+// file ends, so a test run leaves nothing behind.
+const fakeRoots = [];
+after(() => {
+  for (const root of fakeRoots) rmSync(root, { recursive: true, force: true });
+});
+
 function fakeRepo({ files = [], targets = [], ignore = "" } = {}) {
   const root = mkdtempSync(path.join(tmpdir(), "docs-check-"));
+  fakeRoots.push(root);
   for (const file of files) {
     mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
     writeFileSync(path.join(root, file), "");
