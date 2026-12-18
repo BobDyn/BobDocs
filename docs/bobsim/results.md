@@ -68,3 +68,13 @@ The run's own artifact listing is the place to inspect them.
 
 Source: [storage](https://github.com/BobDyn/BobSim/blob/main/app/storage.py)
 and [run data services](https://github.com/BobDyn/BobSim/blob/main/app/data_services.py).
+
+## Cleanup
+
+In BobSim versions with the combined cleanup target, `make clean` removes
+compiled models, generated results, optimization populations and caches.
+The next study may require a fresh build. Vehicle files, simulation presets,
+settings, workspaces and saved results under `app/user_data/` are preserved.
+
+Earlier versions list separate cleanup targets in `make help`. Their
+app reset can delete saved configurations.

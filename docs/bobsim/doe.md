@@ -39,6 +39,9 @@ Four-post motion-ratio data is a prerequisite for relevant response studies.
 The pipeline generates missing prerequisite data rather than substituting an
 unrelated vehicle's ratios.
 
+A change in scope can invalidate the saved population. The
+[cleanup targets](/bobsim/results#cleanup) depend on the BobSim revision.
+
 ## Compile-time parameters
 
 OpenModelica can accept an override that does not affect an expression already

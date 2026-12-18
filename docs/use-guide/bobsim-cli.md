@@ -27,6 +27,9 @@ The historical `standard-*` names remain CLI entry points. The app groups
 ramp, step, and sine inputs under **Maneuver**.
 [Models and fidelity](/bobsim/models) explains the engines behind the workflows.
 
+[Cleanup](/bobsim/results#cleanup) describes which generated files and
+saved studies survive a rebuild.
+
 ## Configuration and outputs
 
 Active app config copies live under `app/user_data/config/active/`. CLI workflows

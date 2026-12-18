@@ -85,6 +85,9 @@ make ci      # build, lint (markdown, TypeScript/Vue, prose), typecheck, test, d
 make links   # external links; needs network, so it is not part of make ci
 ```
 
+With no Node 24 on the host, run `make docker-ci`. It runs `make ci` in a
+pinned Node 24 container and needs only Docker and make.
+
 | Job | Target | Fails on |
 | --- | --- | --- |
 | Build | `make build` | dead internal links, a page missing from the sidebar, render errors |

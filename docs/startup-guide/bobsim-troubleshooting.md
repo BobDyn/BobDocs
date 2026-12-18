@@ -35,6 +35,7 @@ explains the distinction.
 
 ## Recovery
 
-A restart does not require deleting user data. Before removing a runtime or
-workspace, copy its saved vehicles and results. `make clean-app` removes app
-state and is not a general fix for a solver error.
+Restarting the app preserves the active workspace. The
+[cleanup command](/bobsim/results#cleanup) clears the build cache while
+keeping saved vehicles, presets and studies. A full reset also removes
+user data, so a copy of the workspace is needed for recovery.

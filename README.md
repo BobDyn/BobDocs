@@ -19,15 +19,11 @@ npm run dev
 - `docs/.vitepress/config.ts`: navigation and site configuration
 
 Claims about software behavior need verification against the corresponding
-repository. Unreleased BobLib changes have a separate preview page.
+repository. The source versions page records the revisions used for the guides.
 
 ## Checks
 
-```bash
-npm run build
-npx markdownlint-cli "docs/**/*.md"
-npm run lint:ts
-```
-
-The build checks internal page links and sidebar coverage. CI also checks
-external links. See [Contributing](docs/contributing.md) for the editing workflow.
+`make ci` runs the build, lint, type checks, tests and source checks.
+`make docker-ci` runs the same checks in a pinned Node 24 container.
+The source checks read a sibling BobSim checkout and its BobLib submodule.
+[Contributing](docs/contributing.md) describes the individual checks.
