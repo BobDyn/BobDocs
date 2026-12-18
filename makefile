@@ -36,7 +36,7 @@ help:
 		'' \
 		'  make vale         Download Vale $(VALE_VERSION) to $(TOOLS_DIR)/' \
 		'  make ci           build, lint, typecheck, test and docs-check' \
-		'  make clean        Remove the build output and caches'
+		'  make clean        Remove everything make generates (build output, caches, node_modules, Vale)'
 
 node_modules: package-lock.json
 	$(NPM) ci
@@ -85,4 +85,4 @@ $(TOOLS_DIR)/vale:
 ci: build lint typecheck test docs-check
 
 clean:
-	rm -rf docs/.vitepress/dist docs/.vitepress/cache
+	rm -rf docs/.vitepress/dist docs/.vitepress/cache docs/.vitepress/.temp node_modules $(TOOLS_DIR) .npm

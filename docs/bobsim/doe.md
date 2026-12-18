@@ -169,7 +169,7 @@ dropped from a scoped sweep. Driver mass and CG are untagged because teams chang
 drivers between events; `aero.load_scale` is untagged because it scales every
 aero table together, which no wing adjustment does.
 
-Run `make clean-opt` when you change scope. The variant count changes with it, so
+Run `make clean` when you change scope. The variant count changes with it, so
 a rerun stops rather than quietly reusing the old population.
 
 ## Reverse Lookup
@@ -337,17 +337,7 @@ the run log and metrics CSV.
 ## Cleanup
 
 If sample counts, variable dimensions, or response-surface selections change,
-clean OptSim artifacts before rerunning:
-
-```bash
-make clean-opt
-```
-
-For a full release cleanup:
-
-```bash
-make clean-all
-```
+run `make clean` before rerunning.
 
 ## Failure Modes
 
@@ -362,4 +352,4 @@ make clean-all
 | Dies in seconds with a `C:/Program Files/Git/workspace/...` path | Git Bash rewrote the container path; prefix with `MSYS_NO_PATHCONV=1` |
 | `opt-solve` reports `UNREACHABLE` | The targets are outside what the knobs can reach; the report names the knobs at their limits |
 | `opt-trade` prints `n/c` and exits 2 | A run lost simulation cases; inspect that vehicle's StandardSim report before comparing |
-| `opt-search` reports fewer parameters than expected | The population came from a scoped sweep; run `make clean-opt && make opt-standard` |
+| `opt-search` reports fewer parameters than expected | The population came from a scoped sweep; run `make clean && make opt-standard` |
