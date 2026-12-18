@@ -25,16 +25,18 @@ on `main`. A release package does not automatically acquire later source changes
 
 ## Native source
 
-From a recursive BobSim clone:
+From a recursive BobSim clone, with [uv](https://docs.astral.sh/uv/) installed:
 
 ```bash
-python3.11 -m venv .venv
+uv sync --locked
 source .venv/bin/activate
-python -m pip install -r requirements.txt
 python -m app.app --host 127.0.0.1 --port 8765
 ```
 
-On Windows PowerShell, activation is `.venv\Scripts\Activate.ps1`.
+`uv sync` installs Python 3.11 if needed and the exact package versions in
+BobSim's lockfile, the same ones the Docker image and CI use. Add
+`--group deploy` to also install the desktop bundle tools. On Windows
+PowerShell, activation is `.venv\Scripts\Activate.ps1`.
 `make app RUN=` is the equivalent Make entry point. Other targets also accept
 `RUN=` when their required native tools are available.
 
