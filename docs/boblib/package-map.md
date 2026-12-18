@@ -31,12 +31,14 @@ models. Deeper packages hold BobLib physics and helpers. See the
 | Package | Contents |
 | :-- | :-- |
 | `UsersGuide` | In-package documentation. BobLib's README treats it as the source of truth for the package version. |
-| `Experiments` | Standard entry points and templates |
+| `Experiments` | Standard entry points and base classes |
 | `Records` | Vehicle data and standard output schemas |
 | `Aero` | Aero interface, CFD aero map, and rigid aero mount |
 | `Atmospheres` | Constant atmosphere and the BobLib `AtmosphereBus` |
 | `Chassis` | VehicleInterfaces chassis backed by BobLib body, suspension, tire, brake, and contact-patch physics |
-| `Controllers` | VCU models: `VCU`, `StandardVCU`, and the internal `VCUCore` |
+| `Controllers` | `VCU` and the internal `VCUCore` |
+| `Drivers` | Standard maneuvers and speed control |
+| `Brakes` | Brake actuation and placement |
 | `DriverEnvironments` | Driver environments that publish driver intent |
 | `Drivelines` | Final drive, differential, and halfshaft models |
 | `ElectricDrives` | Electric machine models |
@@ -56,12 +58,11 @@ The standard entry points live in `BobLib.Experiments.Standards`:
 | `Standards.VehicleSim` | Full-vehicle maneuver simulation |
 | `Standards.FourPostSim` | Four-post suspension simulation |
 | `Standards.VehicleFMI` | Driver-input vehicle for FMI export and driver-in-the-loop work |
-| `Standards.Templates.Vehicle.BaseVehicleSim` | Shared template for `VehicleSim` |
-| `Standards.Templates.FourPost.BaseFourPostSim` | Shared template for `FourPostSim` |
-| `Standards.Templates.FMI.BaseVehicleFMI` | Shared template for `VehicleFMI` |
+| `Standards.BaseClasses.PartialVehicleSim` | Shared template for `VehicleSim` |
+| `Standards.BaseClasses.PartialDoubleWishboneFourPost` | Shared template for `FourPostSim` |
+| `Standards.BaseClasses.PartialVehicleFMI` | Shared template for `VehicleFMI` |
 
-Each template package also holds one model per suspension architecture, such as
-`Templates.FourPost.FourPostSim_DWBCStabar_DWBCStabar`. See
+The suspension choices are described in
 [Records and templates](/boblib/generation) and
 [Entry Points](/boblib/entry-points).
 

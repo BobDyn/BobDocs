@@ -17,18 +17,13 @@ VehicleInterfaces contracts.
 | Vehicle composition | [Records and templates](/boblib/generation) |
 | Experiment inputs and outputs | [Entry points](/boblib/entry-points) |
 | Regression checks | [Tests and checks](/boblib/testing) |
-| Upcoming architecture | [Unreleased development preview](/boblib/unreleased) |
+| Model selection | [Vehicle representations](/boblib/unreleased) |
 
-## Published library
+## Library versions
 
-These guides describe published `main` at `ea7dda2`, inspected on
-19 October 2026. The package declares version `0.2.0`, Modelica Standard
-Library `4.1.0`, and VehicleInterfaces `2.0.2`.
-
-The standard entry points are `VehicleSim`, `FourPostSim`, and `VehicleFMI`
-under `BobLib.Experiments.Standards`. They extend checked-in architecture
-templates and use Modelica vehicle records. Animation is enabled by default
-with `headless = false`.
+The [source revisions](/reference/versions) distinguish standalone BobLib
+from the version included with BobSim. Both use Modelica Standard Library
+`4.1.0` and VehicleInterfaces `2.0.2`.
 
 Standalone BobLib needs no YAML generation. [BobSim](/bobsim/) supplies a
 separate vehicle editor and generator that writes records for its pinned
@@ -48,7 +43,3 @@ flowchart LR
 [Package map](/boblib/package-map) describes the source tree.
 [Control bus](/boblib/control-bus) explains signal ownership.
 `BobLib.UsersGuide` contains the guide shipped with each package revision.
-
-The [development preview](/boblib/unreleased) is a separate, unreleased API.
-Passing regression checks establishes consistency with the test cases. It does
-not establish agreement with a particular real vehicle.

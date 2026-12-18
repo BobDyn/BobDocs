@@ -56,10 +56,10 @@ separate vehicle workspace.
 | Workflow | Default output location |
 | --- | --- |
 | BobLib standard reports | `simulations/mbd/generated_results/` |
-| Reduced response | `simulations/reduced/` |
+| Reduced response | Console summary, with an optional file selected by `--metrics-output` |
 | Envelope reports | `simulations/envelope/results/` |
 | Envelope generation artifacts | `simulations/envelope/Build/` |
-| Standalone laps | `simulations/lap/results/` |
+| Standalone laps | The output directory in `simulations/lap/lap_time_eval_config.yml` (default `simulations/lap/results`) |
 | Scene capture | `visualization/results/` |
 
 Some output paths retain older names for compatibility even though their source

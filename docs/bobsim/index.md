@@ -55,10 +55,6 @@ solves quasi-steady operating points. It does not integrate a transient lap.
 
 ## Version scope
 
-These pages describe BobSim `main` after the simulation workspace stack merged
-on 19 October 2026. The latest desktop release checked for this update is
-`v2026.10.13`. Its interface can differ. The [source installation](/startup-guide/bobsim)
-provides the interface described here.
-
-BobSim uses a pinned BobLib submodule. The [BobLib development preview](/boblib/unreleased)
-is separate from that integration.
+The [source revisions](/reference/versions) identify the workspace and the
+BobLib version used for Modelica studies. The screenshots show the October
+2026 workspace. Later source builds can differ from the desktop release.

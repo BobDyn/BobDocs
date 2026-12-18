@@ -85,7 +85,7 @@ const sidebar = {
       items: [
         page("Tests and checks", "/boblib/testing"),
         page("Development", "/boblib/development"),
-        page("Unreleased preview", "/boblib/unreleased"),
+        page("Vehicle representations", "/boblib/unreleased"),
       ],
     },
   ],

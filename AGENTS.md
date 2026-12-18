@@ -69,6 +69,13 @@ fails the build rather than warning.
 - Prose wraps at roughly 80 columns in most existing pages. Match the file you
   are editing.
 
+## Dependencies
+
+Use Node 24 (`.nvmrc`) and its npm 11. Install with `make install`, which
+runs `npm ci`. To change a version, follow "Change A Dependency" in
+[`docs/contributing.md`](docs/contributing.md). Fix an `ERESOLVE` error by
+moving a version so the peer ranges agree. Do not add `legacy-peer-deps`.
+
 ## Before you push
 
 CI runs one `make` target per job. Run them all before you push:

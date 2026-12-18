@@ -19,7 +19,7 @@ for a universally best vehicle.
 ## Pipeline
 
 The response-study pipeline lives in `optimization/response/`.
-`configs/vehicle_architecture.yaml` describes the architecture and sampling
+`optimization/response/configs/vehicle_architecture.yaml` describes the architecture and sampling
 scope. The pipeline generates its DOE config, creates vehicle variants, runs
 studies, extracts metrics, and builds sensitivity or response-surface results.
 
@@ -33,7 +33,7 @@ flowchart TB
 
 The generated `_doe_config.yaml` records the scope of its population. Editing
 it afterward can detach results from their inputs. Consumers that need vehicle
-variants use `pipeline/variants.py` and its `VariantStore`.
+variants use `optimization/response/pipeline/variants.py` and its `VariantStore`.
 
 Four-post motion-ratio data is a prerequisite for relevant response studies.
 The pipeline generates missing prerequisite data rather than substituting an
@@ -43,7 +43,7 @@ unrelated vehicle's ratios.
 
 OpenModelica can accept an override that does not affect an expression already
 evaluated during translation. Geometry, mass, static toe, and camber need
-particular care. The runtime-safe paths in `pipeline/overrides.py` are the
+particular care. The runtime-safe paths in `optimization/response/pipeline/overrides.py` are the
 verified exception. Other changes require a corresponding compiled variant.
 
 ## Envelope model boundary
