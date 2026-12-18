@@ -1,79 +1,69 @@
 ---
 layout: doc
-title: Visualization
+title: Animation and signal exploration
 ---
 
-# Visualization
+# Animation and signal exploration
 
-BobSim's first visualization path is the app preview in `Setup`. Use it while
-editing architecture, hardpoints, mass properties, tires, aero, suspension, and
-powertrain inputs.
+Visualization is part of the Simulation workspace. The parent simulation
+supplies the saved result. Animation and Signal Explorer do not need a second
+source selection.
 
-![BobSim Geometry setup preview showing hardpoints, suspension links, and kinematic plot controls](/images/bobsim/app-setup-geometry.png)
+## Animation
 
-The kinematic plots cover bump, roll, and steer sweeps. Steer plots are front
-axle only. See [Overlay Report](/bobsim/lotus-shark-import#overlay-report) for
-the sweep ranges.
+[![BobSim 14 DOF replay with vehicle geometry and per-corner grip displays](/images/bobsim/replay-14dof.png)](/images/bobsim/replay-14dof.png)
 
-Tire setup has a dedicated preview path for `.tir` data. The `Load maps` tab
-renders pure longitudinal, pure lateral, combined longitudinal, and combined
-lateral tire force surfaces from the active tire evaluation.
+The current viewer displaying a saved October 2026 run.
+[Playable exports](/#animations) show both 3 DOF and 14 DOF representations.
 
-![BobSim Tires setup preview showing pure and combined slip tire load-map surfaces](/images/bobsim/app-setup-tires.png)
+Supported transient results use the vehicle view with the states retained by
+the model. A 3 DOF vehicle has planar body motion and four tire contacts.
+Body heave, roll, pitch, wheel rotation dynamics, and unsprung vertical motion
+appear according to the selected fidelity.
 
-Use OMEdit when you want to inspect the integrated Modelica diagrams, view
-Modelica animation, and verify vehicle motion through the standard Modelica
-toolchain. See the BobLib [OMEdit Workflow](/boblib/omedit-workflow).
+| Control | Behavior |
+| --- | --- |
+| Drag | Orbit |
+| Ctrl + drag or middle drag | Pan |
+| Scroll or pinch | Zoom toward the cursor |
+| Home | Initial camera view |
+| View selector | Isometric, bird's eye, front, or side |
+| World frame | Camera orientation stays in the world frame |
+| Vehicle frame | Camera follows vehicle position and heading |
+| Play/pause and scrubber | Playback and selected time |
+| Display settings | Available paths, forces, loads, and other overlays |
 
-## Captured Scenes (BobVis)
+Vehicle-frame front view keeps the vehicle facing the same screen direction
+through a turn while retaining visible body motion. Tire-force dots and grip
+utilization use the run's archived tire information where available. The
+friction ellipses are approximate peak-grip estimates.
 
-BobVis records suspension links, tires, force vectors and tire loads from a
-simulation run. The app plays the result in **Simulation → Captured scenes**.
-The code is in `visualization/`.
+## Static analyses
+
+GGV and YMD describe operating-point maps. QSS Lap describes a spatial speed
+profile. Their primary views are static plots or track maps, not invented
+transient animations. Racing line Results show the boundaries and saved path.
+
+## Signal Explorer
+
+The X axis can be time or another saved signal. Multiple Y signals can be
+selected, and **Color by** supplies a third variable for parametric plots.
+Each explorer can have its own name and selection. Units and available signals
+come from the run.
+
+## Modelica scene captures
+
+The command-line capture workflows remain available for detailed BobLib scenes:
 
 ```bash
-make visual-maneuver   # capture a VehicleSim transient
-make visual-rig        # capture a four-post run
-make visual-demo       # make a synthetic scene, no simulation needed
-make app               # open Simulation → Captured scenes
+make visual-demo
+make visual-maneuver
+make visual-rig
 ```
 
-These targets run in Docker by default.
+`visual-demo` creates a synthetic scene without a Modelica run. Captured scenes
+are distinct from ordinary result histories and appear under Simulation's
+captured-scene support. Files live in `visualization/results/`.
 
-| Target | Input |
-| :-- | :-- |
-| `make visual-maneuver` | The VehicleSim maneuver that `VISUAL_MANEUVER` selects |
-| `make visual-rig` | The four-post evaluation |
-| `make visual-capture` | The evaluation that `VISUAL_EVAL` selects: `four_post`, `transient`, `ramp_steer` or `steady_state` |
-| `make visual-demo` | Synthetic data |
-
-Each target writes `<name>_visual.yml` and `<name>_visual.npz` to
-`visualization/results/`. Captured scenes also lists saved DynPy ramp-steer,
-step-steer and transient-lap runs that kept their state signals.
-
-### What a scene holds
-
-A scene has two parts:
-
-- A YAML template with the points, links, tires, force vectors and camera.
-- A signal file, `.npz` or `.csv`, with a `time` column and the point
-  positions.
-
-A normal evaluation saves only the signals its metrics need. `make
-visual-capture` runs the evaluation again with the hardpoint frames too, then
-converts the output to a scene pair. It also records tire `Fx`, `Fy`, `Fz` and
-camber.
-
-The older templates in `visualization/visual_templates/` name signals that the
-current BobLib models do not have. Use `make visual-maneuver` to make a current
-template and data pair. The app reports missing signal names when it loads a
-template.
-
-The template format, the camera rules and the module list are in the
-[BobVis README](https://github.com/BobDyn/BobSim/blob/main/visualization/README.md).
-
-### Limits
-
-The tire panel draws a friction ellipse from pure-slip peak friction. It does
-not show the full MF5.2 combined-slip envelope. Video export needs browser
-recording support.
+Source: [visualization](https://github.com/BobDyn/BobSim/tree/main/visualization)
+and [app replay](https://github.com/BobDyn/BobSim/blob/main/app/visual.py).
