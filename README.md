@@ -1,69 +1,29 @@
 # BobDocs
 
-BobDocs is the VitePress documentation site for BobDyn, the open-source vehicle simulation framework.
+Documentation for [BobSim](https://github.com/BobDyn/BobSim) and
+[BobLib](https://github.com/BobDyn/BobLib), published at [bobdyn.com](https://bobdyn.com).
 
-The site focuses on the currently public pages:
-
-- startup and usage guides
-- BobLib overview
-- BobSim overview
-- reference material for metrics and control theory
-
-The old `docs/documentation/` tree has been removed. The public docs now live directly under the top-level pages in `docs/`.
-
-## Project Layout
-
-- `docs/index.md` - home page
-- `docs/startup-guide/index.md` - setup and first-run workflow
-- `docs/use-guide/index.md` - day-to-day BobSim usage
-- `docs/boblib/index.md` - BobLib overview
-- `docs/bobsim/index.md` - BobSim overview
-- `docs/reference/vehicle-dynamics.md` - vehicle dynamics reference
-- `docs/reference/metrics.md` - vehicle performance metrics
-- `docs/reference/fsae-bridge.md` - FSAE bridge reference
-- `docs/reference/field-notes/` - field notes, one page per topic
-- `docs/.vitepress/config.ts` - site navigation, sidebar, and markdown configuration
-
-## Tech Stack
-
-- VitePress
-- Vue 3
-- Mermaid diagrams
-- MathJax math rendering
-- PDF.js embeds for documentation previews
-
-## Development
-
-Use Node.js 24 (`.nvmrc`). The `makefile` wraps every command, the same way
-BobSim and BobLib do, and CI runs the same targets:
+## Local preview
 
 ```bash
-make install   # npm ci
-make dev       # live-reload server on http://localhost:5173
-make ci        # build, lint, typecheck, test and docs-check
-make help      # every target
+npm ci
+npm run dev
 ```
 
-With only Docker and make, run `make docker-ci`. It runs `make ci` in a pinned
-Node 24 container.
+## Content
 
-`make docs-check` needs a BobSim clone next to BobDocs (`../BobSim`, with its
-BobLib submodule). See [docs/contributing.md](docs/contributing.md) for each
-check and how to fix what it reports.
+- `docs/startup-guide/`: installation and first runs
+- `docs/bobsim/`: vehicle setup, models, analyses, and results
+- `docs/boblib/`: Modelica interfaces, experiments, and checks
+- `docs/reference/`: engineering reference and source-version scope
+- `docs/.vitepress/config.ts`: navigation and site configuration
 
-## Working With Content
+Claims about software behavior need verification against the corresponding
+repository. The source versions page records the revisions used for the guides.
 
-Most content is written in Markdown. The main entry points for editing are:
+## Checks
 
-- `docs/index.md` for the homepage
-- `docs/startup-guide/index.md` for setup instructions
-- `docs/use-guide/index.md` for workflow guidance
-- `docs/boblib/index.md` and `docs/bobsim/index.md` for the project overviews
-
-If you need to change navigation or site-wide markdown behavior, edit `docs/.vitepress/config.ts`.
-
-## Notes
-
-- The site is centered on BobLib and BobSim rather than the old generated documentation tree.
-- Public links should point at the top-level BobLib, BobSim, and Reference pages.
-- The docs build is expected to stay clean under `npm run build`.
+`make ci` runs the build, lint, type checks, tests and source checks.
+`make docker-ci` runs the same checks in a pinned Node 24 container.
+The source checks read a sibling BobSim checkout and its BobLib submodule.
+[Contributing](docs/contributing.md) describes the individual checks.

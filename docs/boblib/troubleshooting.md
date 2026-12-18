@@ -1,9 +1,6 @@
 ---
 layout: doc
 title: Troubleshooting
-prev:
-  text: 'Development'
-  link: '/boblib/development'
 ---
 
 # Troubleshooting
@@ -57,9 +54,8 @@ BobLib/Experiments/Standards/VehicleSim.mo
 BobLib/Experiments/Standards/FourPostSim.mo
 ```
 
-Their partial base classes live under
-`BobLib/Experiments/Standards/BaseClasses/`. See
-[Static Vehicle Templates](/boblib/generation).
+The shared classes live under `BobLib/Experiments/Standards/BaseClasses/`. See
+[Records and templates](/boblib/generation).
 
 If a class is missing from OMEdit or `omc`, check that the relevant
 `package.order` file lists the record, subsystem model, axle assembly, or

@@ -1,19 +1,14 @@
 ---
 layout: doc
 title: Entry Points
-prev:
-  text: 'Static Templates'
-  link: '/boblib/generation'
-next:
-  text: 'Tests and Checks'
-  link: '/boblib/testing'
 ---
 
 # Entry Points
 
 The standard entry points are the Modelica models in
 `BobLib.Experiments.Standards`. BobSim workflows and direct OpenModelica runs
-both start from them.
+both start from them. The [vehicle representations](/boblib/unreleased) share the
+same experiment boundaries.
 
 | Model | Use it for | BobSim studies |
 | :-- | :-- | :-- |
@@ -25,7 +20,7 @@ both start from them.
 
 `VehicleSim` is the main maneuver simulation. It follows the VehicleInterfaces
 demo-style assembly and inserts BobLib physics through subsystem redeclares.
-See [Static Vehicle Templates](/boblib/generation) for the template stack.
+See [Records and templates](/boblib/generation) for the template stack.
 
 The vehicle-level assembly contains:
 
@@ -33,12 +28,12 @@ The vehicle-level assembly contains:
 | :-- | :-- |
 | Road | `VehicleInterfaces.Roads.FlatRoad` |
 | Atmosphere | `BobLib.Atmospheres.ConstantAtmosphere` |
-| Driver environment | `BobLib.DriverEnvironments.Internal.Driver` |
-| Chassis and suspension | `BobLib.Chassis.Chassis_DW` with bellcrank double-wishbone axles and stabilizer bars |
-| Brakes | `BobLib.Chassis.Brakes.BasicVCUBrakes` |
+| Driver environment | `BobLib.DriverEnvironments.ExternalDriver` |
+| Chassis and suspension | `BobLib.Chassis.DoubleWishbone` with bellcrank double-wishbone axles and stabilizer bars |
+| Brakes | `BobLib.Brakes.BasicVCUBrakes` |
 | Aero | `BobLib.Aero.CFDAeroMap` |
 | Battery | `BobLib.EnergyStorage.BatteryPack` |
-| VCU | `BobLib.Controllers.StandardVCU` |
+| VCU | `BobLib.Controllers.VCU` |
 | Inverter | `BobLib.PowerElectronics.InverterDC` |
 | Motor | `BobLib.ElectricDrives.Motor` |
 | Transmission | `BobLib.Transmissions.FixedRatioTransmission` |
@@ -50,17 +45,17 @@ BobLib `AtmosphereBus`. See [Control Bus](/boblib/control-bus).
 
 ### Maneuver modes
 
-Set the maneuver with `vcu.useMode` on `StandardVCU`:
+The standard driver selects the maneuver through `driver.useMode`.
 
-| `vcu.useMode` | Maneuver |
+| `driver.useMode` | Maneuver |
 | :-- | :-- |
 | `0` | Open-loop ramp steer (default) |
 | `1` | Open-loop sinusoidal steer |
 | `2` | Step steer |
 | `3` | Closed-loop steady-state lateral acceleration |
 
-In mode `3`, the VCU ramps `vcu.targetAy` and drives measured `accY` to that
-target with a handwheel-angle PI controller. The VCU speed controller holds
+In mode `3`, the driver ramps the command toward `driver.targetAy` and drives measured `accY` to that
+target with a handwheel-angle PI controller. The driver speed controller holds
 longitudinal speed.
 
 ### Outputs
@@ -104,9 +99,15 @@ With the default, OMEdit shows MultiBody animation geometry. Set
 ## `FourPostSim`
 
 `FourPostSim` isolates suspension and chassis response for heave and roll
-sweeps. It extends a four-post architecture template. Its outputs are two
+sweeps. It extends `PartialDoubleWishboneFourPost`. Its outputs are two
 `FourPostEvalRecord` instances, `frKnC` and `rrKnC`, which hold K&C-style
 response data for the front and rear axles.
+
+The rig rotates about global x and translates along the rotated local z axis.
+Contact-patch global heights are constrained while the remaining contact
+translations and rotations are free. Steering enters as handwheel angle
+through the rack-and-pinion C-factor. It is not prescribed wheel travel or
+direct rack displacement.
 
 ## `VehicleFMI`
 

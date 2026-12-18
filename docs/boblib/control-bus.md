@@ -1,17 +1,11 @@
 ---
 layout: doc
 title: Control Bus
-prev:
-  text: 'Package Map'
-  link: '/boblib/package-map'
-next:
-  text: 'Static Templates'
-  link: '/boblib/generation'
 ---
 
 # Control Bus
 
-`VehicleInterfaces.Interfaces.ControlBus` is the shared signal namespace between
+`BobLib.Utilities.Interfaces.ControlBus` is the shared signal namespace between
 the vehicle subsystems. It carries low-bandwidth control and telemetry signals.
 Physical connections stay on explicit connectors.
 
@@ -26,10 +20,10 @@ BobLib adds a sibling bus, `BobLib.Atmospheres.Interfaces.AtmosphereBus`, for
 atmosphere-owned measurements. The stock `controlBus` stays compatible with
 ordinary VehicleInterfaces subsystems.
 
-::: details Vehicle-level wiring in `BaseVehicleSim`
+::: details Vehicle-level wiring in `PartialVehicleSim`
 
 ```txt
-VehicleInterfaces.Interfaces.ControlBus controlBus;
+BobLib.Utilities.Interfaces.ControlBus controlBus;
 
 connect(controlBus, chassis.controlBus);
 connect(controlBus, brakes.controlBus);
@@ -52,7 +46,7 @@ connect(driverEnvironment.steeringWheel, chassis.steeringWheel);
 
 :::
 
-## Publish and subscribe
+## Signal publication and subscription
 
 BobLib follows one ownership rule:
 
@@ -110,14 +104,14 @@ test harness then reads it through its own `controlBus` connection. Publish a
 parameter-backed value the same way if it may become time-varying.
 
 This keeps the assembly mostly physical. You do not route each sensed value
-through explicit `BaseVehicleSim` signal connectors.
+through explicit `PartialVehicleSim` signal connectors.
 
 ::: details Subsystem wiring examples
 
 A chassis adapter publishes:
 
 ```txt
-VehicleInterfaces.Interfaces.ChassisBus chassisBus;
+BobLib.Chassis.Interfaces.ChassisBus chassisBus;
 
 connect(controlBus.chassisBus, chassisBus);
 connect(rideHeight_1BusSignal.y, chassisBus.rideHeight_1);
