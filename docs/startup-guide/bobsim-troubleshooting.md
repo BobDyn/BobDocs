@@ -88,12 +88,10 @@ deletes them through the container, so you do not need `sudo`.
 
 ## You want to start the app from a clean state
 
-This command deletes the app's configs, workspaces and cache in
-`app/user_data/`. It keeps the studies you saved:
-
-```bash
-make clean
-```
+`make clean` keeps the app data in `app/user_data/`: saved vehicles,
+simulation presets, settings, workspaces and saved results. It deletes only
+the app cache. To start the app with no saved data, delete the files under
+`app/user_data/` yourself. Keep the `.gitkeep` files.
 
 ## Next Pages
 
