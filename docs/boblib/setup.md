@@ -67,13 +67,13 @@ omc --version
 
 ## Python environment
 
-The test harness needs Python with `pytest` and `ruff`. The versions are pinned
-in `Tests/requirements-dev.txt`.
+The test harness needs Python with `pytest` and `ruff`. BobLib's lockfile pins
+them and every package they pull in. Install them with
+[uv](https://docs.astral.sh/uv/):
 
 ```bash
-python -m venv .venv
+uv sync --locked
 source .venv/bin/activate
-python -m pip install --upgrade pip -r Tests/requirements-dev.txt
 ```
 
 On Windows PowerShell, activate the environment with:
