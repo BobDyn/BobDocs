@@ -276,5 +276,5 @@ Use these conventions when comparing runs:
 - Clean build artifacts before timing compile performance.
 
 `make clean` removes every build and result folder, and the Python and tool
-caches. It keeps the tracked placeholder files and the studies you saved in the
-app.
+caches. It keeps the tracked placeholder files and the app data in
+`app/user_data/`, such as saved vehicles, presets and results.
