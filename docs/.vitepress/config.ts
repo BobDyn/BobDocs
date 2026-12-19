@@ -241,7 +241,8 @@ export default withMermaid(
       socialLinks: [{ icon: "github", link: "https://github.com/BobDyn" }],
 
       footer: {
-        message: "Released as open-source vehicle simulation tooling.",
+        message:
+          'BobDyn documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. <a href="https://github.com/BobDyn/BobDocs#licenses">License details</a>',
         copyright: "Copyright © 2026 BobDyn",
       },
 

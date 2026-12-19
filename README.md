@@ -28,8 +28,19 @@ repository. The source versions page records the revisions used for the guides.
 The source checks read a sibling BobSim checkout and its BobLib submodule.
 [Contributing](docs/contributing.md) describes the individual checks.
 
-## License
+## Licenses
 
-BobDyn-owned material in this repository is licensed under the
+BobDyn licenses its documentation under
+[Creative Commons Attribution 4.0 International](LICENSE-DOCS.txt) (`CC-BY-4.0`).
+This covers the written guides, reference pages, README and original
+documentation figures, screenshots, videos and reports.
+
+When sharing the documentation, credit BobDyn, link to the original page and
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and indicate any
+changes. For example, “Adapted from [BobDyn](https://bobdyn.com/) under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Labels translated.”
+
+BobDyn's site code, scripts, tests and code examples remain under the
 [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`).
+
 Third-party code, assets and data retain their respective licenses and notices.
