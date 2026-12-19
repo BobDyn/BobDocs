@@ -27,3 +27,9 @@ repository. The source versions page records the revisions used for the guides.
 `make docker-ci` runs the same checks in a pinned Node 24 container.
 The source checks read a sibling BobSim checkout and its BobLib submodule.
 [Contributing](docs/contributing.md) describes the individual checks.
+
+## License
+
+BobDyn-owned material in this repository is licensed under the
+[GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`).
+Third-party code, assets and data retain their respective licenses and notices.
