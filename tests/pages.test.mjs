@@ -50,7 +50,7 @@ test("every page has frontmatter with a layout, and a title unless it is the hom
     if (!fields.layout) problems.push(`${rel(file)}: no layout`);
     if (fields.layout !== "home" && !fields.title) problems.push(`${rel(file)}: no title`);
   }
-  assert.deepEqual(problems, [], "Add the frontmatter that AGENTS.md 'Adding a page' asks for.");
+  assert.deepEqual(problems, [], "Pages need a layout and all non-home pages need a title.");
 });
 
 // A root-relative URL to a file with an extension, such as /images/x.png or

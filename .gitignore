@@ -29,9 +29,10 @@ docs/.vitepress/dist
 *.sln
 *.sw?
 
-.claude/*
-!.claude/skills/
-!.claude/settings.json
+.claude/
+.gemini/
+/CLAUDE.md
+/GEMINI.md
 
 # Pinned tool binaries from `make vale`
 .tools/
