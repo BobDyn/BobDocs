@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" role="img" aria-labelledby="title desc"><title id="title">Jacking and roll moment are independent</title><desc id="desc">Equal upward forces create net jacking. An opposing force pair creates a moment with zero net vertical force.</desc><rect width="840" height="340" rx="14" fill="#131922"/><style>text{font-family:system-ui,sans-serif;fill:#e0e5ed;font-size:16px}.title{font-size:20px;font-weight:600}.muted{fill:#aab5c3;font-size:14px}.frame{stroke:#e0e5ed;stroke-width:5}.force{stroke:#9dbff0;stroke-width:3;marker-end:url(#arrow)}.axis{stroke:#e5b47c;stroke-width:3}.guide{stroke:#526174;stroke-width:1.5;stroke-dasharray:5 5}.dim{stroke:#91c9b0;stroke-width:2}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#9dbff0"/></marker></defs>
+<text x="40" y="40" class="title">Net vertical reaction</text><text x="450" y="40" class="title">Roll moment</text>
+<path d="M80 165H340 M490 165H750" class="frame"/>
+<path d="M105 250V175" class="force"/><path d="M315 250V175" class="force"/><path d="M515 250V175" class="force"/><path d="M725 175V250" class="force"/>
+<circle cx="210" cy="165" r="5" fill="#e0e5ed"/><circle cx="620" cy="165" r="5" fill="#e0e5ed"/>
+<text x="85" y="275">+F</text><text x="295" y="275">+F</text><text x="495" y="275">+F</text><text x="705" y="275">−F</text>
+<text x="70" y="80">Same sign, equal lever arms</text><text x="480" y="80">Opposite signs, separation T</text>
+<text x="95" y="315">ΣFz = 2F     M = 0</text><text x="490" y="315">ΣFz = 0     |M| = F × T</text>
+<path d="M515 120H725 M515 113V127 M725 113V127" class="dim"/><text x="614" y="110">T</text>
+<text x="165" y="151" class="muted">midpoint</text><text x="575" y="151" class="muted">midpoint</text>
+</svg>
