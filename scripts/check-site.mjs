@@ -5,8 +5,13 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../docs/.vitepress/dist/", import.meta.url));
 const published = JSON.parse(readFileSync(new URL("../tests/published-routes.json", import.meta.url)));
+const origin = "https://bobdyn.org";
+const robots = readFileSync(path.join(root, "robots.txt"), "utf8");
+const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
+const locations = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
 const pages = new Map();
 const errors = new Set();
+if (!robots.split("\n").includes(`Sitemap: ${origin}/sitemap.xml`)) errors.add("Incorrect sitemap in robots.txt");
 let checked = 0;
 for (const name of readdirSync(root, { recursive: true })) {
   if (!name.endsWith(".html")) continue;
@@ -19,7 +24,7 @@ for (const name of readdirSync(root, { recursive: true })) {
 
 function check(from, href, direct = false) {
   if (!href || /^(?:[a-z]+:|\/\/)/i.test(href)) return;
-  const url = new URL(href, "https://bobdyn.com" + from);
+  const url = new URL(href, origin + from);
   const key = decodeURIComponent(url.pathname).replace(/\.html$/, "");
   const page = pages.get(key);
   checked++;
@@ -37,6 +42,12 @@ for (const route of published) {
   if (!pages.has(route)) errors.add(`Missing published route ${route}`);
 }
 for (const [from, { html, redirect }] of pages) {
+  if (from !== "/404") {
+    const target = redirect ? redirect.to.split("#")[0] : from;
+    const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+    if (canonical.length !== 1 || canonical[0][1] !== origin + target) errors.add(`Incorrect canonical URL for ${from}`);
+    if (!redirect && !locations.delete(origin + from)) errors.add(`Missing sitemap URL for ${from}`);
+  }
   if (redirect) {
     for (const href of new Set([redirect.to, ...Object.values(redirect.anchors)])) check(from, href, true);
   } else {
@@ -45,6 +56,7 @@ for (const [from, { html, redirect }] of pages) {
     }
   }
 }
+for (const extra of locations) errors.add(`Unexpected sitemap URL ${extra}`);
 console.log(`Checked ${published.length} published routes and ${checked} links and redirect destinations.`);
 if (errors.size) {
   console.error([...errors].join("\n"));

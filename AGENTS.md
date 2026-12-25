@@ -1,6 +1,6 @@
 # Agent Notes
 
-BobDocs is the VitePress site published at [bobdyn.com](https://bobdyn.com). It
+BobDocs is the VitePress site published at [bobdyn.org](https://bobdyn.org). It
 documents two other repos: **BobSim** (the analysis workspace) and **BobLib**
 (the Modelica vehicle library). Nothing here is the source of truth for how
 those work.
