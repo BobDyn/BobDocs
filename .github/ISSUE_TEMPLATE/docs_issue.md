@@ -8,7 +8,7 @@ assignees: ''
 ---
 
 **Page**
-The URL, such as https://bobdyn.com/bobsim/app.
+The URL, such as https://bobdyn.org/bobsim/section-reference.
 
 **What is wrong**
 Quote the text. Say what the code or the app does instead, and which BobSim or

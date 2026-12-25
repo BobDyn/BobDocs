@@ -9,15 +9,21 @@ permissions: {}
 
 jobs:
   ping:
-    name: Ping bobdyn.com
+    name: Check bobdyn.org and the bobdyn.com redirect
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check site is up
+      - name: Check the homepage and a link to the installation guide
         run: |
-          STATUS=$(curl -o /dev/null -s -w "%{http_code}" --max-time 60 --retry 3 --retry-delay 10 https://bobdyn.com)
-          echo "HTTP status: $STATUS"
-          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 400 ]; then
-            echo "Site returned unexpected status $STATUS"
-            exit 1
-          fi
+          probe() {
+            curl --silent --show-error --output /dev/null --max-time 30 --retry 2 --retry-delay 5 \
+              --write-out "$1" "$2"
+          }
+          home=$(probe '%{http_code}' https://bobdyn.org/)
+          echo "Homepage $home"
+          [[ "$home" == 200 ]]
+          path='/bobsim/section-reference?from=uptime'
+          redirect=$(probe '%{http_code} %{redirect_url}' "https://bobdyn.com$path")
+          echo "Guide redirect $redirect"
+          [[ "$redirect" == "301 https://bobdyn.org$path" || "$redirect" == "308 https://bobdyn.org$path" ]]
+          [[ "$(probe '%{http_code}' "https://bobdyn.org$path")" == 200 ]]

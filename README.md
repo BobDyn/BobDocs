@@ -1,7 +1,7 @@
 # BobDocs
 
 Documentation for [BobSim](https://github.com/BobDyn/BobSim) and
-[BobLib](https://github.com/BobDyn/BobLib), published at [bobdyn.com](https://bobdyn.com).
+[BobLib](https://github.com/BobDyn/BobLib), published at [bobdyn.org](https://bobdyn.org).
 
 ## Local preview
 

@@ -2,6 +2,8 @@
 import { defineConfig } from "vitepress";
 import { writeRedirects } from "./redirects";
 
+const origin = "https://bobdyn.org";
+
 const guides = [
   { text: "BobLib", link: "/boblib/" },
   { text: "BobSim", link: "/bobsim/section-reference" },
@@ -34,9 +36,15 @@ const guides = [
 export default defineConfig({
   title: "BobDyn",
   description: "Open-source vehicle dynamics software for Modelica modeling, simulation studies and driver-in-the-loop testing.",
-  buildEnd: ({ outDir, site }) => writeRedirects(outDir, site.base),
+  buildEnd: ({ outDir, site }) => writeRedirects(outDir, site.base, origin),
   cleanUrls: true,
-  sitemap: { hostname: "https://bobdyn.com" },
+  sitemap: { hostname: origin },
+  transformPageData({ relativePath, frontmatter }) {
+    if (relativePath === "404.md") return;
+    const path = relativePath.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+    frontmatter.head ??= [];
+    frontmatter.head.push(["link", { rel: "canonical", href: new URL(path, origin).href }]);
+  },
   appearance: true,
   srcExclude: ["public/**"],
   head: [["link", { rel: "icon", href: "/bobdyn.png" }]],
