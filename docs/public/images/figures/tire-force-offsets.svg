@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc">
+<title id="title">Tire contact patch and force offsets</title><desc id="desc">A tire viewed from above includes tread ribs, a finite contact patch, local axes and an equivalent force location displaced from the tire origin.</desc>
+<rect width="960" height="530" fill="#0e1217"/>
+<defs><linearGradient id="rubber"><stop stop-color="#20262d"/><stop offset=".5" stop-color="#343c46"/><stop offset="1" stop-color="#171c23"/></linearGradient><linearGradient id="metal"><stop stop-color="#536171"/><stop offset=".4" stop-color="#a5b0bd"/><stop offset="1" stop-color="#536171"/></linearGradient><marker id="a0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="#dce2e8"/></marker><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="#89b7dc"/></marker><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="#ddb07a"/></marker><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="#94bea6"/></marker><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="#a0aab6"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;font-size:17px;fill:#dce2e8}.small{font-size:15px;fill:#a0aab6}.label{font-size:18px}.heading{font-size:18px;font-weight:600}.math{font-family:Georgia,serif;font-style:italic;font-size:20px}</style>
+<text x="42.00" y="40.00" class="heading" text-anchor="start" style="fill:#dce2e8">Contact-patch forces</text>
+<text x="918.00" y="40.00" class="small" text-anchor="end" style="fill:#dce2e8">Plan view</text>
+<rect x="391.1111111111111" y="75" width="139.7777777777778" height="370" rx="28" fill="url(#rubber)" stroke="#66727e"/>
+<path d="M405 94V426" stroke="#59636f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M418 94V426" stroke="#59636f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M504 94V426" stroke="#59636f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517 94V426" stroke="#59636f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 105.00L405.00 96.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 96.00L529.00 105.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 130.00L405.00 121.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 121.00L529.00 130.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 155.00L405.00 146.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 146.00L529.00 155.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 180.00L405.00 171.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 171.00L529.00 180.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 205.00L405.00 196.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 196.00L529.00 205.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 230.00L405.00 221.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 221.00L529.00 230.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 255.00L405.00 246.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 246.00L529.00 255.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 280.00L405.00 271.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 271.00L529.00 280.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 305.00L405.00 296.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 296.00L529.00 305.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 330.00L405.00 321.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 321.00L529.00 330.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 355.00L405.00 346.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 346.00L529.00 355.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 380.00L405.00 371.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 371.00L529.00 380.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M393.00 405.00L405.00 396.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M517.00 396.00L529.00 405.00" stroke="#59636f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="414" y="169" width="94" height="175" rx="22" fill="#273d4c" stroke="#89b7dc"/>
+<circle cx="461.00" cy="238.00" r="9" fill="#0e1217" stroke="#dce2e8" stroke-width="1.5"/>
+<path d="M461 238V229A9 9 0 0 1 470 238Z" stroke="#dce2e8" stroke-width="0.5" fill="#dce2e8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M461 238V247A9 9 0 0 1 452 238Z" stroke="#dce2e8" stroke-width="0.5" fill="#dce2e8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M461.00 238.00L461.00 113.00" stroke="#a0aab6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#a4)"/>
+<text x="473.00" y="117.00" class="small" text-anchor="start" style="fill:#dce2e8">+x</text>
+<path d="M461.00 238.00L326.00 238.00" stroke="#a0aab6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#a4)"/>
+<text x="318.00" y="222.00" class="small" text-anchor="start" style="fill:#dce2e8">+y</text>
+<circle cx="490.00" cy="291.00" r="5" fill="#89b7dc" stroke="#89b7dc" stroke-width="1.5"/>
+<path d="M490.00 291.00L490.00 209.00" stroke="#89b7dc" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#a1)"/>
+<text x="503.00" y="214.00" class="math" text-anchor="start" style="fill:#89b7dc">Fx</text>
+<path d="M490.00 291.00L410.00 291.00" stroke="#89b7dc" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#a1)"/>
+<text x="408.00" y="280.00" class="math" text-anchor="start" style="fill:#89b7dc">Fy</text>
+<text x="675.00" y="130.00" class="" text-anchor="start" style="fill:#89b7dc">Contact patch</text>
+<path d="M675 139L675 180L508 180" stroke="#89b7dc" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="508.00" cy="180.00" r="2" fill="#89b7dc" stroke="#89b7dc" stroke-width="1.5"/>
+<text x="120.00" y="158.00" class="" text-anchor="start" style="fill:#a0aab6">Tire origin</text>
+<path d="M120 167L120 238L461 238" stroke="#a0aab6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="461.00" cy="238.00" r="2" fill="#a0aab6" stroke="#a0aab6" stroke-width="1.5"/>
+<path d="M610.00 238.00L610.00 291.00" stroke="#ddb07a" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M615.00 238.00L605.00 238.00" stroke="#ddb07a" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M615.00 291.00L605.00 291.00" stroke="#ddb07a" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<text x="622.00" y="264.50" class="math" text-anchor="start" style="fill:#ddb07a">rx</text>
+<path d="M461.00 238.00L610.00 238.00" stroke="#48525f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="6 5"/>
+<path d="M490.00 291.00L610.00 291.00" stroke="#48525f" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="6 5"/>
+<path d="M461.00 472.00L490.00 472.00" stroke="#ddb07a" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M461.00 467.00L461.00 477.00" stroke="#ddb07a" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M490.00 467.00L490.00 477.00" stroke="#ddb07a" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<text x="475.50" y="495.00" class="small" text-anchor="middle" style="fill:#ddb07a">ry</text>
+<text x="60.00" y="400.00" class="math" text-anchor="start" style="fill:#dce2e8">Mz = rx Fy − ry Fx</text>
+<text x="60.00" y="429.00" class="small" text-anchor="start" style="fill:#dce2e8">+ residual moment</text>
+</svg>
