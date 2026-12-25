@@ -1,108 +1,41 @@
-# Agent Notes
+# BobDocs
 
-BobDocs is the VitePress site published at [bobdyn.org](https://bobdyn.org). It
-documents two other repos: **BobSim** (the analysis workspace) and **BobLib**
-(the Modelica vehicle library). Nothing here is the source of truth for how
-those work.
+BobDocs publishes the VitePress site at [bobdyn.org](https://bobdyn.org).
+Use the [writing guide](.agents/skills/docs-writing/SKILL.md) for page edits.
 
-## The rule that matters most
+## Check the implementation
 
-**Verify claims against the code, not against this site.** Pages here drift
-behind the repos they describe. Before editing a page that names a path, a
-`make` target, a button, a config key, or a version, open the real thing:
+Match claims to the revisions in [Versions](docs/reference/versions.md).
+Label unreleased features and distinguish source inspection from test results.
 
-| Claim about | Check |
+| Claim | Evidence |
 | --- | --- |
-| A `make` target, or what a command does | BobSim's `makefile` and `make help` — authoritative over any doc |
-| App paths, saved files, UI labels | `app/storage.py`, `app/registry.py`, `app/static/index.html` |
-| Study settings, solver options, sweeps | `simulations/` and `optimization/` configs |
-| Modelica library versions | `simulations/response/mbd/build_vehicle_sim.mos` and the `Dockerfile` |
-| Repo conventions | BobSim's `AGENTS.md`, `docs/architecture.md` |
-
-If a doc and the code disagree, the code wins and the doc gets fixed.
-
-`docs/reference/versions.md` records reviewed revisions. Unreleased BobLib
-work belongs in `docs/boblib/unreleased.md`, clearly separated from published
-interfaces. Local source inspection is not evidence of passing simulation tests.
-
-## Layout
-
-- `docs/**.md` — every page. Content is plain Markdown.
-- `docs/.vitepress/config.ts` — navigation, Markdown, search and redirects.
-- `docs/.vitepress/theme/components/` — Vue components usable inside Markdown:
-  `WorkflowMap`, `TechnicalFigure`, `ModelInterfaces`.
-- `docs/public/` — static assets, served from the root. An image at
-  `docs/public/images/bobsim/x.png` is referenced as `/images/bobsim/x.png`.
+| BobSim command or output | `make help`, `makefile` and the target implementation |
+| App labels, settings and files | `app/static/index.html`, `frontend/src/`, `app/registry.py` and `app/storage.py` |
+| Studies and sweeps | Configuration and entry points in `simulations/` and `optimization/` |
+| Model parameters and versions | Pinned BobLib declarations, build scripts and Dockerfile |
+| BobDIL controls and telemetry | BobDIL runtime bindings and menu code |
 
 ## Adding a page
 
-1. Create `docs/<section>/<name>.md` with frontmatter:
+- Prefer an existing section when it covers the same workflow. New Markdown
+  pages in `docs/` need a title, `layout: doc` and a link from a product
+  overview or Resources. Use clean URLs without the Markdown extension.
+- Navigation and search live in `docs/.vitepress/config.ts`. Preserve old
+  paths in `docs/.vitepress/redirects.ts` and check incoming fragment links.
+- Reuse components in `docs/.vitepress/theme/components/`. Reference assets
+  in `docs/public/` from the site root. Check both themes and narrow screens.
 
-   ```markdown
-   ---
-   layout: doc
-   title: Page Title
-   ---
-   ```
+## Checks
 
-   `prev:` and `next:` are optional and set the footer links.
+Use Node 24 and npm 11. Run `make install` and resolve peer dependency
+conflicts in the version ranges. See [Contributing](docs/contributing.md).
 
-2. Link guides from the product overview or Resources. Related material
-   belongs under an existing heading where possible. Preserve published
-   paths in `docs/.vitepress/redirects.ts` when consolidating pages.
+Run `make ci` for build, lint, types, tests and source references. The
+container equivalent is `make docker-ci`. Source checks default to
+`../BobSim` and its pinned BobLib. Use `BOBSIM_DIR` and `BOBLIB_DIR` to
+override those paths. Explain runtime-only exceptions in `.docs-check-ignore`.
+Run `make links` separately with network access.
 
-Links are written without `.md` (`cleanUrls: true`), and a dead internal link
-fails the build rather than warning.
-
-## Conventions
-
-- Appearance follows the browser by default. Check both palettes, including
-  dialogs, charts, code and screenshots.
-- Math is MathJax: `$inline$` and `$$block$$`.
-- `.markdownlint.json` turns off MD013 (line length), MD033 (inline HTML) and
-  MD025 (multiple H1). Every other rule applies — keep blank lines around
-  headings, lists and fences, and give every fence a language (`text` when it
-  is not code).
-- Prose wraps at roughly 80 columns in most existing pages. Match the file you
-  are editing.
-- CI runs only the newest commit. Every workflow that runs on pull requests
-  or on pushes to `main` has a `concurrency` group per PR or branch with
-  `cancel-in-progress: true`, so a new push cancels the run it replaces. Only
-  release and tag workflows keep `cancel-in-progress: false`. Give a new
-  workflow the same block.
-
-## Dependencies
-
-Use Node 24 (`.nvmrc`) and its npm 11. Install with `make install`, which
-runs `npm ci`. To change a version, follow "Change A Dependency" in
-[`docs/contributing.md`](docs/contributing.md). Fix an `ERESOLVE` error by
-moving a version so the peer ranges agree. Do not add `legacy-peer-deps`.
-
-## Before you push
-
-CI runs one `make` target per job. Run them all before you push:
-
-```bash
-make ci      # build, lint (markdown, TypeScript/Vue, prose), typecheck, test, docs-check
-make links   # external links; needs network, so it is not part of make ci
-```
-
-With no Node 24 on the host, run `make docker-ci`. It runs `make ci` in a
-pinned Node 24 container and needs only Docker and make.
-
-| Job | Target | Fails on |
-| --- | --- | --- |
-| Build | `make build` | dead internal links, broken navigation or redirects, render errors |
-| Lint | `make lint` | markdownlint (`.markdownlint.json`), ESLint over `docs/.vitepress`, and Vale errors from `.vale/styles/BobDyn` (the "Cut this" table of the docs-writing skill) |
-| Type check | `make typecheck` | `vue-tsc` over `docs/.vitepress` |
-| Tests | `make test` | `tests/`: frontmatter, assets in `docs/public`, navigation links, and the docs-check script |
-| Docs check | `make docs-check` | a BobSim/BobLib path or `make` target that a page names but that does not exist, or an old `_N_Name` folder |
-| Broken Link Check | `make links` | dead external links (`.github/mlc-config.json`). Not required, because an outside site can fail it |
-
-`make docs-check` reads a BobSim clone at `../BobSim` (set `BOBSIM_DIR` to
-change it) and its `engines/boblib` submodule. A path that only exists at run
-time goes in `.docs-check-ignore` with a reason.
-
-`main` is protected. Branch, push, open a PR. See
-[`docs/contributing.md`](docs/contributing.md) for the contributor-facing
-version of this.
+Open a PR against main. Group CI runs by PR or branch and cancel superseded
+runs. Preserve release and tag runs.
