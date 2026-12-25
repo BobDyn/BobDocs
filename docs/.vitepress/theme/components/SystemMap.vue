@@ -204,18 +204,21 @@ const top = (y:number) => (100*y/420)+'%'
 
 <style scoped>
 .network{--lib:light-dark(#eef4fb, #131e2c);--sim:light-dark(#e9f6f2, #102623);--dil:light-dark(#fcf2e7, #29221c);--amber:var(--bob-amber);--dim:var(--vp-c-text-2);--link:var(--bob-link);--hot:var(--bob-teal);--wire:light-dark(#58718b, #607991);display:grid;align-items:center;min-height:284px;padding:8px 0 12px}
-.scene{display:grid;grid-template-columns:30% 70%;height:100%;max-height:500px}
+.scene{display:grid;grid-template-columns:30% 70%;height:100%;max-height:40rem}
+@media (min-width:1081px) and (min-height:901px) {
+  .network {align-items:start;padding-block:var(--gap)}
+}
 .vehicle,.links{position:relative}
 .vehicle{border-radius:12px 0 0 12px;background:var(--lib);display:grid;grid-template-rows:minmax(0,1fr);align-items:center;container-type:size}
 .vehicle::after{content:"";position:absolute;right:0;top:50%;width:50%;border-top:1px solid var(--wire);z-index:0}
 .vehicle:has(.study)::after{border-color:var(--hot)}
 .study{box-sizing:border-box;position:relative;z-index:1;width:94%;margin-left:4%;background:var(--bob-selected);border:1px solid #527898;border-radius:5px;padding:clamp(10px,5cqw,18px);line-height:1.42;box-shadow:0 6px 18px #0003}
-.study>a{display:block;font-size:18px;font-weight:550;margin-top:4px;color:var(--vp-c-text-1)}
-.study .app{display:block;font-size:13px;color:var(--hot)}
-.study button{position:absolute;top:4px;right:4px;width:32px;height:32px;font-size:22px;color:var(--vp-c-text-2)}
+.study>a{display:block;font-size:1.125rem;font-weight:550;margin-top:4px;color:var(--vp-c-text-1)}
+.study .app{display:block;font-size:0.8125rem;color:var(--hot)}
+.study button{position:absolute;top:4px;right:4px;width:32px;height:32px;font-size:1.375rem;color:var(--vp-c-text-2)}
 .study i{font:italic 19px Georgia,serif;color:var(--bob-body)}
-.study p{font-size:15px;color:var(--vp-c-text-1);line-height:1.45;margin:7px 0}
-.study code{font-size:12px;white-space:normal;padding:0;background:none;color:var(--vp-c-text-2);overflow-wrap:anywhere}
+.study p{font-size:0.9375rem;color:var(--vp-c-text-1);line-height:1.45;margin:7px 0}
+.study code{font-size:0.75rem;white-space:normal;padding:0;background:none;color:var(--vp-c-text-2);overflow-wrap:anywhere}
 .study button:focus-visible{outline:2px solid var(--link)}
 .wires{position:absolute;inset:0;width:100%;height:100%;stroke:var(--wire);stroke-width:1.2;fill:none}
 .wires path{vector-effect:non-scaling-stroke}
@@ -230,9 +233,9 @@ const top = (y:number) => (100*y/420)+'%'
 a{color:var(--link);text-decoration:none}
 a:hover,.links button:hover strong{text-decoration:underline;text-underline-offset:4px}
 .links #equation-flow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.channel,.api{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;line-height:1.25;color:var(--link);white-space:nowrap;text-align:center;gap:10px}
-.channel strong,.api strong{font-size:16px;font-weight:500}
-.channel span,.api span{font-size:13px;color:var(--dim)}
+.channel,.api{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;line-height:1.25;color:var(--link);white-space:nowrap;text-align:center;gap:0.625rem}
+.channel strong,.api strong{font-size:1rem;font-weight:500}
+.channel span,.api span{font-size:0.8125rem;color:var(--dim)}
 .export{left:12.21%;width:20.91%;height:12.857%;border:1px solid var(--wire);border-radius:5px;background:var(--vp-c-bg)}
 .export.on{border-color:var(--hot)}
 .export::before{content:"";position:absolute;inset:-6px 0}
@@ -241,8 +244,8 @@ a:hover,.links button:hover strong{text-decoration:underline;text-underline-offs
 .residual strong{background:var(--vp-c-bg)}
 .channel strong{padding:3px min(.75cqw,6px)}
 .export strong{padding:0}
-.api{left:11.1%;width:23%;gap:4px;line-height:1.25;color:var(--bob-teal);min-height:44px}
-.api strong{font-size:17px}
+.api{left:11.1%;width:23%;gap:0.25rem;line-height:1.25;color:var(--bob-teal);min-height:44px}
+.api strong{font-size:1.0625rem}
 .residual{left:38%;width:15%;color:var(--bob-teal)}
 .track{left:42%;width:15%;top:74.286%;color:var(--amber)}
 .track .corridor{position:absolute;top:50%;right:100%;width:29%;transform:translateY(-50%)}
@@ -250,8 +253,8 @@ a:hover,.links button:hover strong{text-decoration:underline;text-underline-offs
 .track.on{color:var(--bob-amber)}
 .links button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 .short{display:none}
- .links .use{position:absolute;left:61.56%;width:38.44%;display:flex;align-items:center;gap:clamp(8px,1vw,14px);height:16%;transform:translateY(-50%);cursor:pointer;color:var(--vp-c-text-1);font-size:16px;text-align:left;line-height:1.2}
- .links .use svg{flex-shrink:0;width:27%;max-width:74px;max-height:82%;fill:none;stroke:var(--bob-link);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+ .links .use{position:absolute;left:61.56%;width:38.44%;display:flex;align-items:center;gap:clamp(0.5rem,1vw,0.875rem);height:16%;transform:translateY(-50%);cursor:pointer;color:var(--vp-c-text-1);font-size:1rem;text-align:left;line-height:1.2}
+ .links .use svg{flex-shrink:0;width:27%;max-width:5.25rem;max-height:82%;fill:none;stroke:var(--bob-link);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
  .links .use .axis{stroke:#536a82;stroke-width:1}
 .point{box-sizing:content-box;width:8px;height:8px;margin-left:-5px;flex-shrink:0;border:1px solid light-dark(#486782, #96b3ce);background:var(--vp-c-bg);border-radius:50%;box-shadow:0 0 0 4px #7399bc19}
  .links .use:hover, .links .use[aria-pressed=true]{color:var(--hot)}
@@ -260,11 +263,11 @@ a:hover,.links button:hover strong{text-decoration:underline;text-underline-offs
  .links .use:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:4px}
 
 .study>a {text-decoration:underline;text-underline-offset:4px;text-decoration-color:#59728a}
-.owner{position:absolute;right:1.7%;font-size:14px;font-weight:550;line-height:1.2;transform:translateY(-50%)}
+.owner{position:absolute;right:1.7%;font-size:0.875rem;font-weight:550;line-height:1.2;transform:translateY(-50%)}
 .owner.sim{top:41%;color:var(--bob-teal)}
 .owner.dil{top:91%;color:var(--bob-amber)}
 @media(min-width:1081px){
-  .links .use {width:28.7%;font-size:clamp(14px,1.23vw,16px)}
+  .links .use {width:28.7%;font-size:clamp(14px,1.23vw,1rem)}
   .links .use svg{width:30%}
 }
 @media(min-width:1081px) and (max-width:1220px){
