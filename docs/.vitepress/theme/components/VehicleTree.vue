@@ -138,17 +138,17 @@ const systems = [
 </template>
 
 <style scoped>
-.tree{--line:#59758c;--fork:18px;display:grid;grid-template-columns:18% 1fr;align-items:center;padding:0 0 16px}
+.tree{--line:#59758c;--fork:1.125rem;display:grid;grid-template-columns:18% 1fr;align-items:center;padding:0 0 16px}
 figure{margin:0;position:relative;text-align:center;padding-right:calc(1.6 * var(--fork))}
 figure img{width:100%}
-figcaption{font-size:16px;font-weight:550;color:var(--vp-c-text-1);margin-top:12px}
-h3{font-size:15px;color:var(--vp-c-text-1);font-weight:550;line-height:1.35;margin:0}
-h3 span{display:block;font-size:12px;color:var(--vp-c-text-2);font-weight:400;margin-top:3px}
+figcaption{font-size:1rem;font-weight:550;color:var(--vp-c-text-1);margin-top:12px}
+h3{font-size:0.9375rem;color:var(--vp-c-text-1);font-weight:550;line-height:1.35;margin:0}
+h3 span{display:block;font-size:0.75rem;color:var(--vp-c-text-2);font-weight:400;margin-top:3px}
 dl,dt,dd{margin:0}
-dl>div{display:grid;grid-template-columns:145px 1fr;gap:10px;font-size:13px;color:var(--bob-body);line-height:1.45;padding:3px 0}
+dl>div{display:grid;grid-template-columns:9.0625rem 1fr;gap:10px;font-size:0.8125rem;color:var(--bob-body);line-height:1.45;padding:3px 0}
 a{color:var(--bob-link);text-decoration:none}
 a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px;color:white}
-.tree section{display:grid;grid-template-columns:148px 1fr;align-items:center;padding:7px 0}
+.tree section{display:grid;grid-template-columns:9.25rem 1fr;align-items:center;padding:7px 0}
 .tree :is(section,dl>div){position:relative;padding-left:calc(var(--fork) + 9px)}
 .tree h3{position:relative}
 .tree :is(figure,h3)::after{content:"";position:absolute;right:0;top:50%;width:var(--fork);border-top:1px solid var(--line)}
@@ -160,11 +160,11 @@ a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px;colo
 .tree section:has(a:is(:hover,:focus-visible)) h3,.tree dl>div:has(a:is(:hover,:focus-visible)) dd{color:var(--vp-c-text-1)}
 .tree section:has(a:is(:hover,:focus-visible)){--line:var(--bob-link)}
 .shared{border-top:1px solid var(--bob-rule);padding:15px 0}
-.shared h3{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:17px;margin-bottom:7px}
-.shared h3 span{font-size:13px}
-.shared dl>div{font-size:14px;grid-template-columns:135px 1fr;gap:16px}
+.shared h3{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:1.0625rem;margin-bottom:7px}
+.shared h3 span{font-size:0.8125rem}
+.shared dl>div{font-size:0.875rem;grid-template-columns:8.4375rem 1fr;gap:16px}
 .shared .paths{margin-top:12px;border-top:1px solid var(--bob-rule);padding-top:12px}
-.paths dd{display:grid;grid-template-columns:140px 1fr;align-items:baseline;gap:12px}
+.paths dd{display:grid;grid-template-columns:8.75rem 1fr;align-items:baseline;gap:12px}
 .paths dt{align-self:baseline;padding-top:2px}
 .paths select{appearance:auto;min-width:0;font:inherit;color:var(--vp-c-text-1);background:var(--vp-c-bg);border:1px solid #47616d;border-radius:4px;padding:1px 4px;cursor:pointer}
 .paths select:focus-visible{outline:2px solid var(--bob-link);outline-offset:2px}

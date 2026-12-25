@@ -142,41 +142,41 @@ function activeRows(fields:Field[], name:string, size:number) {
 </template>
 
 <style scoped>
-.calibration{display:grid;grid-template-columns:182px minmax(0,1fr);gap:26px;padding:5px 0 14px;color:var(--vp-c-text-1)}
+.calibration{display:grid;grid-template-columns:11.375rem minmax(0,1fr);gap:26px;padding:5px 0 14px;color:var(--vp-c-text-1)}
 aside{display:flex;align-items:center;flex-direction:column;border-right:1px solid var(--bob-rule);padding-right:18px;text-align:center}
 aside img{width:144px;margin:10px 0}
-aside strong{font-size:16px;font-weight:550;line-height:1.45}
-aside span{font-size:12px;color:var(--vp-c-text-2)}
+aside strong{font-size:1rem;font-weight:550;line-height:1.45}
+aside span{font-size:0.75rem;color:var(--vp-c-text-2)}
 .systems{margin-top:16px;width:100%;display:grid;gap:3px}
-.systems button{font:inherit;font-size:14px;line-height:1.35;text-align:left;padding:8px 10px;color:var(--bob-body);border-left:2px solid transparent}
+.systems button{font:inherit;font-size:0.875rem;line-height:1.35;text-align:left;padding:8px 10px;color:var(--bob-body);border-left:2px solid transparent}
 .systems button:hover{color:var(--vp-c-text-1);background:var(--vp-c-default-soft)}
 .systems button[aria-pressed=true]{background:var(--bob-selected);border-color:var(--bob-link);color:var(--vp-c-text-1)}
 aside select{display:none}
 .sheet{min-width:0}
-table{display:table;width:100%;margin:0;border-collapse:collapse;font-size:13px;line-height:1.42;font-variant-numeric:tabular-nums}
+table{display:table;width:100%;margin:0;border-collapse:collapse;font-size:0.8125rem;line-height:1.42;font-variant-numeric:tabular-nums}
 .sheet :deep(table tr:nth-child(n)){border:0;background:transparent}
 .sheet :deep(table td),.sheet :deep(table th){background:transparent}
 .sheet :deep(table code){padding:0;background:transparent}
-.sheet :deep(table td){font-size:13px}
+.sheet :deep(table td){font-size:0.8125rem}
 :deep(th),:deep(td){text-align:left;font-weight:400;border:0;padding:4px 10px 4px 0;vertical-align:baseline}
 :deep(td:last-child){padding-right:0}
-thead th{color:var(--vp-c-text-2);font-size:12px;padding:0 0 9px}
+thead th{color:var(--vp-c-text-2);font-size:0.75rem;padding:0 0 9px}
 thead th:nth-child(1){width:27%}
 thead th:nth-child(2){width:22%}
 thead th:nth-child(3){width:13%}
-:deep(code){font:12px/1.4 var(--vp-font-family-mono);padding:0;background:transparent;color:var(--vp-c-text-1);overflow-wrap:anywhere}
+:deep(code){font:0.75rem/1.4 var(--vp-font-family-mono);padding:0;background:transparent;color:var(--vp-c-text-1);overflow-wrap:anywhere}
 :deep(td code){color:var(--bob-teal)}
 :deep(.group th){border-top:1px solid var(--bob-rule);padding:10px 0 4px}
 :deep(tbody tr:last-child > *){padding-bottom:10px}
-:deep(.group a){font-size:14px;color:var(--bob-link);font-weight:550;text-decoration:none}
+:deep(.group a){font-size:0.875rem;color:var(--bob-link);font-weight:550;text-decoration:none}
 :deep(.group a:hover){text-decoration:underline}
-:deep(.group code){color:var(--vp-c-text-2);font-size:11.5px;margin-left:16px}
-.tensor{display:inline-grid;gap:1px;position:relative;padding:2px 7px;font-size:12px}
+:deep(.group code){color:var(--vp-c-text-2);font-size:0.71875rem;margin-left:16px}
+.tensor{display:inline-grid;gap:1px;position:relative;padding:2px 7px;font-size:0.75rem}
 .tensor div{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;text-align:right;white-space:nowrap}
 .tensor::before,.tensor::after{content:"";position:absolute;top:0;bottom:0;width:4px;border-block:1px solid #829ab0}
 .tensor::before{left:0;border-left:1px solid #829ab0}
 .tensor::after{right:0;border-right:1px solid #829ab0}
-p{margin:5px 0 0;padding:10px 0 0;border-top:1px solid var(--bob-rule);color:var(--vp-c-text-2);font-size:13px;line-height:1.45}
+p{margin:5px 0 0;padding:10px 0 0;border-top:1px solid var(--bob-rule);color:var(--vp-c-text-2);font-size:0.8125rem;line-height:1.45}
 @media(max-height:810px) and (min-width:761px){
   :deep(th),:deep(td){padding-block:2px}
   :deep(.group th){padding-block:6px 3px}

@@ -6,6 +6,27 @@ const { chromium } = require('playwright')
 async function verify(page, scheme) {
   await page.emulateMedia({ colorScheme: scheme })
   await page.goto(process.argv[2] || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' })
+  await page.evaluate(() => document.fonts.ready)
+  for (const [width, height] of [[2544, 1465], [1359, 1465], [1920, 1080], [1366, 768], [390, 844]]) {
+    await page.setViewportSize({ width, height })
+    const layout = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect()
+      const scene = box('.scene')
+      return {
+        width: scene.width,
+        gap: scene.top - box('.capabilities').bottom,
+        overflow: Math.max(document.documentElement.scrollWidth - innerWidth,
+          document.documentElement.scrollHeight - innerHeight),
+      }
+    })
+    const label = `${scheme} ${width}×${height}`
+    assert.ok(layout.overflow <= 1, `${label} homepage should fit the viewport`)
+    if (width >= 1280) {
+      assert.ok(layout.gap >= 0 && layout.gap <= 32, `${label} gap before diagram is ${layout.gap}px`)
+    }
+    if (width >= 1920) assert.ok(layout.width >= 1320, `${label} diagram too small`)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
   const dialog = page.locator('dialog')
   const models = page.locator('a.model')
   assert.equal(await models.count(), 2)
@@ -33,7 +54,7 @@ async function main() {
     const page = await browser.newPage()
     page.setDefaultTimeout(8000)
     for (const scheme of ['light', 'dark']) await verify(page, scheme)
-    console.log('Full MBD and Lite dialogs passed in both browser themes.')
+    console.log('Homepage layout and model dialogs passed in both browser themes.')
   } finally {
     await browser.close()
   }
