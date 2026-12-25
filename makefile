@@ -33,7 +33,7 @@ help:
 		'' \
 		'  make install      Install the pinned npm packages (npm ci)' \
 		'  make dev          Serve the site with live reload on http://localhost:5173' \
-		'  make build        Build the site. Fails on dead internal links and pages missing from the sidebar' \
+		'  make build        Build the site. Checks links, custom headings and published routes' \
 		'  make preview      Serve the built site' \
 		'' \
 		'  make lint         Run every linter below' \

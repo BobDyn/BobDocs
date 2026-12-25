@@ -28,9 +28,9 @@ interfaces. Local source inspection is not evidence of passing simulation tests.
 ## Layout
 
 - `docs/**.md` — every page. Content is plain Markdown.
-- `docs/.vitepress/config.ts` — nav, sidebar, markdown and mermaid settings.
+- `docs/.vitepress/config.ts` — navigation, Markdown, search and redirects.
 - `docs/.vitepress/theme/components/` — Vue components usable inside Markdown:
-  `PdfEmbed`, `PIDPlot`, `BangBangPlot`.
+  `WorkflowMap`, `TechnicalFigure`, `ModelInterfaces`.
 - `docs/public/` — static assets, served from the root. An image at
   `docs/public/images/bobsim/x.png` is referenced as `/images/bobsim/x.png`.
 
@@ -47,20 +47,17 @@ interfaces. Local source inspection is not evidence of passing simulation tests.
 
    `prev:` and `next:` are optional and set the footer links.
 
-2. **Add it to the sidebar in `docs/.vitepress/config.ts`.** `assertSidebarCoversDir`
-   fails the build for any page under `startup-guide/`, `use-guide/`, `boblib/`,
-   `bobsim/`, or `reference/` that no sidebar entry links to. This is the most
-   common way to break the build.
+2. Link guides from the product overview or Resources. Related material
+   belongs under an existing heading where possible. Preserve published
+   paths in `docs/.vitepress/redirects.ts` when consolidating pages.
 
 Links are written without `.md` (`cleanUrls: true`), and a dead internal link
 fails the build rather than warning.
 
 ## Conventions
 
-- The site is dark-only (`appearance: "force-dark"`). Do not write copy or
-  assets that assume a light background.
-- Mermaid diagrams go in ` ```mermaid ` fences. `htmlLabels` is off; `<br/>`
-  inside node labels works and is the house style for multi-line nodes.
+- Appearance follows the browser by default. Check both palettes, including
+  dialogs, charts, code and screenshots.
 - Math is MathJax: `$inline$` and `$$block$$`.
 - `.markdownlint.json` turns off MD013 (line length), MD033 (inline HTML) and
   MD025 (multiple H1). Every other rule applies — keep blank lines around
@@ -95,10 +92,10 @@ pinned Node 24 container and needs only Docker and make.
 
 | Job | Target | Fails on |
 | --- | --- | --- |
-| Build | `make build` | dead internal links, a page missing from the sidebar, render errors |
+| Build | `make build` | dead internal links, broken navigation or redirects, render errors |
 | Lint | `make lint` | markdownlint (`.markdownlint.json`), ESLint over `docs/.vitepress`, and Vale errors from `.vale/styles/BobDyn` (the "Cut this" table of the docs-writing skill) |
 | Type check | `make typecheck` | `vue-tsc` over `docs/.vitepress` |
-| Tests | `make test` | `tests/`: frontmatter, assets in `docs/public`, sidebar links, and the docs-check script |
+| Tests | `make test` | `tests/`: frontmatter, assets in `docs/public`, navigation links, and the docs-check script |
 | Docs check | `make docs-check` | a BobSim/BobLib path or `make` target that a page names but that does not exist, or an old `_N_Name` folder |
 | Broken Link Check | `make links` | dead external links (`.github/mlc-config.json`). Not required, because an outside site can fail it |
 

@@ -24,6 +24,7 @@ const rel = (file) => path.relative(ROOT, file).split(path.sep).join("/");
 const pages = walk(DOCS, (name) => name.endsWith(".md"), new Set(["public", ".vitepress"]));
 const sources = [
   ...pages,
+  ...walk(DOCS, (name) => name.endsWith(".vue"), new Set(["public", ".vitepress"])),
   ...walk(path.join(DOCS, ".vitepress"), (name) => /\.(ts|vue|css|mts)$/.test(name), new Set(["cache", "dist"])),
 ];
 
@@ -89,15 +90,20 @@ test("every file in docs/public is used by a page or component", () => {
   assert.deepEqual(unused, [], "Delete unused files, or link them from a page.");
 });
 
-test("every sidebar and nav link in config.ts points at a page", () => {
+test("navigation covers the product guides and resolves to pages or public files", () => {
   const config = readFileSync(path.join(DOCS, ".vitepress", "config.ts"), "utf8");
   const links = [
     ...config.matchAll(/page\(\s*"[^"]*",\s*"(\/[^"]*)"\s*\)/g),
     ...config.matchAll(/link:\s*"(\/[^"]*)"/g),
   ].map((m) => m[1]);
-  assert.ok(links.length > 20, `expected the sidebar to have links, found ${links.length}`);
+  for (const path of ["/boblib/", "/bobsim/section-reference", "/bobdil/",
+    "/api/equations", "/reference/vehicle-dynamics", "/reference/versions",
+    "/bobsim/parameter-sweep"]) {
+    assert.ok(links.includes(path), `missing guide in navigation: ${path}`);
+  }
   const missing = links.filter((link) => {
     const bare = link.replace(/#.*$/, "");
+    if (bare.endsWith(".pdf")) return !existsSync(path.join(PUBLIC, bare));
     const file = bare.endsWith("/") ? `${bare}index.md` : `${bare}.md`;
     return !existsSync(path.join(DOCS, file));
   });

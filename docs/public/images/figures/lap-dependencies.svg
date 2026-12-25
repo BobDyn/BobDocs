@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="title desc">
+<title id="title">GGV, racing line and QSS lap dependencies</title><desc id="desc">Vehicle and tire inputs produce a GGV map. Track boundaries and clearance constraints produce a racing line. Both saved results are inputs to QSS lap analysis.</desc>
+<rect width="760" height="380" fill="#131922"/>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9dbff0"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e5b47c"/></marker><marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#aab5c3"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;font-size:16px;fill:#e0e5ed}.small{font-size:14px;fill:#aab5c3}.heading{font-size:18px;font-weight:600}</style>
+<rect x="25" y="45" width="200" height="105" rx="3" stroke="#526174" fill="#131922"/>
+<text x="39" y="73" class="heading" text-anchor="start">Vehicle inputs</text>
+<text x="39" y="100" class="small" text-anchor="start">Calibration, tire fits</text>
+<text x="39" y="122" class="small" text-anchor="start">Suspension geometry</text>
+<rect x="25" y="220" width="200" height="105" rx="3" stroke="#526174" fill="#131922"/>
+<text x="39" y="248" class="heading" text-anchor="start">Track inputs</text>
+<text x="39" y="275" class="small" text-anchor="start">Paired boundaries</text>
+<text x="39" y="297" class="small" text-anchor="start">Width and clearance</text>
+<rect x="290" y="45" width="175" height="105" rx="3" stroke="#526174" fill="#131922"/>
+<text x="304" y="73" class="heading" text-anchor="start">GGV result</text>
+<text x="304" y="100" class="small" text-anchor="start">Speed-dependent</text>
+<text x="304" y="122" class="small" text-anchor="start">acceleration limits</text>
+<rect x="290" y="220" width="175" height="105" rx="3" stroke="#526174" fill="#131922"/>
+<text x="304" y="248" class="heading" text-anchor="start">Racing line</text>
+<text x="304" y="275" class="small" text-anchor="start">Path geometry</text>
+<text x="304" y="297" class="small" text-anchor="start">and curvature</text>
+<rect x="535" y="130" width="200" height="120" rx="3" stroke="#526174" fill="#131922"/>
+<text x="549" y="158" class="heading" text-anchor="start">QSS lap</text>
+<text x="549" y="185" class="small" text-anchor="start">Speed profile</text>
+<text x="549" y="207" class="small" text-anchor="start">Lap time</text>
+<path d="M225 97L290 97" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<path d="M225 272L290 272" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<path d="M465 97H500V165H535" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<path d="M465 272H500V215H535" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<text x="25" y="362" class="small" text-anchor="start">Saved source results define the lap calculation. Changed inputs require updated dependent results.</text>
+</svg>

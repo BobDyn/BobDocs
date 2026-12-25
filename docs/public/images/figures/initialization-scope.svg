@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="title desc">
+<title id="title">Native-run preparation and initial response</title><desc id="desc">Neutral axle fixture reactions are used to derive run-specific spring lengths. The full vehicle starts from its saved pose, with settling assessed in the resulting signals.</desc>
+<rect width="760" height="230" fill="#131922"/>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9dbff0"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e5b47c"/></marker><marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#aab5c3"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;font-size:16px;fill:#e0e5ed}.small{font-size:14px;fill:#aab5c3}.heading{font-size:18px;font-weight:600}</style>
+<rect x="25" y="50" width="158" height="110" rx="3" stroke="#526174" fill="#131922"/>
+<text x="37" y="78" class="" text-anchor="start">Axle fixtures</text>
+<text x="37" y="108" class="small" text-anchor="start">Prescribed pose</text>
+<text x="37" y="130" class="small" text-anchor="start">Neutral support</text>
+<path d="M183 105L204 105" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="209" y="50" width="158" height="110" rx="3" stroke="#526174" fill="#131922"/>
+<text x="221" y="78" class="" text-anchor="start">Balance solve</text>
+<text x="221" y="108" class="small" text-anchor="start">Effective spring</text>
+<text x="221" y="130" class="small" text-anchor="start">free lengths</text>
+<path d="M367 105L388 105" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="393" y="50" width="158" height="110" rx="3" stroke="#526174" fill="#131922"/>
+<text x="405" y="78" class="" text-anchor="start">Vehicle start</text>
+<text x="405" y="108" class="small" text-anchor="start">Saved pose</text>
+<text x="405" y="130" class="small" text-anchor="start">Run calibration</text>
+<path d="M551 105L572 105" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="577" y="50" width="158" height="110" rx="3" stroke="#526174" fill="#131922"/>
+<text x="589" y="78" class="" text-anchor="start">Initial response</text>
+<text x="589" y="108" class="small" text-anchor="start">Settling and</text>
+<text x="589" y="130" class="small" text-anchor="start">contact signals</text>
+<text x="25" y="205" class="small" text-anchor="start">Axle fixture balance covers neutral support. Full-vehicle equilibrium includes additional loads and states.</text>
+</svg>

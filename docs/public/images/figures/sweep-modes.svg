@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-labelledby="title desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="430pt" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<title id="title">Study parameter sweep modes</title><desc id="desc">Three plots compare one-at-a-time, paired and all-combinations sweeps using the same parameter levels. Every point represents a vehicle variant.</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>BobDocs analytical figure generator</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 430
+L 960 430
+L 960 0
+L 0 0
+z
+" style="fill: #0e1217"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 88.32 341.85
+L 313.92 341.85
+L 313.92 111.8
+L 88.32 111.8
+z
+" style="fill: #0e1217"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m7a2d2c0c67" d="M 0 0
+L 0 4
+" style="stroke: #48525f; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="117.564444" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="201.12" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="284.675556" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_1">
+     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dce2e8" x="201.12" y="376.247656" transform="rotate(-0 201.12 376.247656)">Parameter A</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <defs>
+       <path id="meacbae4fa9" d="M 0 0
+L -4 0
+" style="stroke: #48525f; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#meacbae4fa9" x="88.32" y="312.028704" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#meacbae4fa9" x="88.32" y="226.825" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#meacbae4fa9" x="88.32" y="141.621296" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_2">
+     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dce2e8" x="62.200469" y="226.825" transform="rotate(-90 62.200469 226.825)">Parameter B</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 88.32 341.85
+L 88.32 111.8
+" style="fill: none; stroke: #48525f; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 88.32 341.85
+L 313.92 341.85
+" style="fill: none; stroke: #48525f; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m3de796557a" d="M 0 3.708099
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022
+C 3.317391 1.926654 3.708099 0.983399 3.708099 0
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099
+z
+" style="stroke: #0e1217; stroke-width: 1.3"/>
+    </defs>
+    <g clip-path="url(#p21b5048571)">
+     <use xlink:href="#m3de796557a" x="117.564444" y="312.028704" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="201.12" y="312.028704" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="284.675556" y="312.028704" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="117.564444" y="226.825" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="117.564444" y="141.621296" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #dce2e8" x="88.32" y="87.8" transform="rotate(-0 88.32 87.8)">One at a time</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 390.72 341.85
+L 616.32 341.85
+L 616.32 111.8
+L 390.72 111.8
+z
+" style="fill: #0e1217"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="419.964444" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="503.52" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="587.075556" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dce2e8" x="503.52" y="376.247656" transform="rotate(-0 503.52 376.247656)">Parameter A</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#meacbae4fa9" x="390.72" y="312.028704" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#meacbae4fa9" x="390.72" y="226.825" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#meacbae4fa9" x="390.72" y="141.621296" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dce2e8" x="364.600469" y="226.825" transform="rotate(-90 364.600469 226.825)">Parameter B</text>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 390.72 341.85
+L 390.72 111.8
+" style="fill: none; stroke: #48525f; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 390.72 341.85
+L 616.32 341.85
+" style="fill: none; stroke: #48525f; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#pee0059f64b)">
+     <use xlink:href="#m3de796557a" x="419.964444" y="312.028704" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="503.52" y="226.825" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="587.075556" y="141.621296" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #dce2e8" x="390.72" y="87.8" transform="rotate(-0 390.72 87.8)">Paired</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_8">
+    <path d="M 693.12 341.85
+L 918.72 341.85
+L 918.72 111.8
+L 693.12 111.8
+z
+" style="fill: #0e1217"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="722.364444" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="805.92" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m7a2d2c0c67" x="889.475556" y="341.85" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dce2e8" x="805.92" y="376.247656" transform="rotate(-0 805.92 376.247656)">Parameter A</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#meacbae4fa9" x="693.12" y="312.028704" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#meacbae4fa9" x="693.12" y="226.825" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#meacbae4fa9" x="693.12" y="141.621296" style="fill: #48525f; stroke: #48525f; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #dce2e8" x="667.000469" y="226.825" transform="rotate(-90 667.000469 226.825)">Parameter B</text>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 693.12 341.85
+L 693.12 111.8
+" style="fill: none; stroke: #48525f; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 693.12 341.85
+L 918.72 341.85
+" style="fill: none; stroke: #48525f; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p83d197c95a)">
+     <use xlink:href="#m3de796557a" x="722.364444" y="312.028704" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="722.364444" y="226.825" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="722.364444" y="141.621296" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="805.92" y="312.028704" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="805.92" y="226.825" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="805.92" y="141.621296" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="889.475556" y="312.028704" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="889.475556" y="226.825" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+     <use xlink:href="#m3de796557a" x="889.475556" y="141.621296" style="fill: #89b7dc; stroke: #0e1217; stroke-width: 1.3"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #dce2e8" x="693.12" y="87.8" transform="rotate(-0 693.12 87.8)">All combinations</text>
+   </g>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 600; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #dce2e8" x="42" y="40" transform="rotate(-0 42 40)">Parameter sweep modes</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #a0aab6" x="918" y="40" transform="rotate(-0 918 40)">Two-parameter example</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p21b5048571">
+   <rect x="88.32" y="111.8" width="225.6" height="230.05"/>
+  </clipPath>
+  <clipPath id="pee0059f64b">
+   <rect x="390.72" y="111.8" width="225.6" height="230.05"/>
+  </clipPath>
+  <clipPath id="p83d197c95a">
+   <rect x="693.12" y="111.8" width="225.6" height="230.05"/>
+  </clipPath>
+ </defs>
+</svg>

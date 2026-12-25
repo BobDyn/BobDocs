@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="title desc">
+<title id="title">Result archive and exports</title><desc id="desc">A recorded run supplies inputs and signals for reports, metrics and replay. A run package contains an archive, while a study package also contains editable vehicles and simulations.</desc>
+<rect width="760" height="380" fill="#131922"/>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9dbff0"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e5b47c"/></marker><marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#aab5c3"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;font-size:16px;fill:#e0e5ed}.small{font-size:14px;fill:#aab5c3}.heading{font-size:18px;font-weight:600}</style>
+<rect x="25" y="100" width="205" height="150" rx="3" stroke="#526174" fill="#131922"/>
+<text x="39" y="128" class="heading" text-anchor="start">Run archive</text>
+<text x="39" y="155" class="small" text-anchor="start">Captured inputs</text>
+<text x="39" y="177" class="small" text-anchor="start">Signals and status</text>
+<text x="39" y="199" class="small" text-anchor="start">Available geometry</text>
+<rect x="290" y="30" width="205" height="85" rx="3" stroke="#526174" fill="#131922"/>
+<text x="304" y="58" class="heading" text-anchor="start">Report</text>
+<text x="304" y="85" class="small" text-anchor="start">Plots, metrics, PDF</text>
+<path d="M230 175H260V72H290" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="290" y="145" width="205" height="85" rx="3" stroke="#526174" fill="#131922"/>
+<text x="304" y="173" class="heading" text-anchor="start">Replay</text>
+<text x="304" y="200" class="small" text-anchor="start">Archived geometry</text>
+<path d="M230 175H260V187H290" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="290" y="260" width="205" height="85" rx="3" stroke="#526174" fill="#131922"/>
+<text x="304" y="288" class="heading" text-anchor="start">Run package</text>
+<text x="304" y="315" class="small" text-anchor="start">.run.bobsim</text>
+<path d="M230 175H260V302H290" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="550" y="110" width="185" height="150" rx="3" stroke="#526174" fill="#131922"/>
+<text x="564" y="138" class="heading" text-anchor="start">Study package</text>
+<text x="564" y="165" class="small" text-anchor="start">Editable vehicles</text>
+<text x="564" y="187" class="small" text-anchor="start">Simulations</text>
+<text x="564" y="209" class="small" text-anchor="start">Available run history</text>
+<text x="642" y="290" class="small" text-anchor="middle">.study.bobsim</text>
+<text x="25" y="368" class="small" text-anchor="start">Report and camera edits change presentation. Rerunning a study requires its execution dependencies.</text>
+</svg>

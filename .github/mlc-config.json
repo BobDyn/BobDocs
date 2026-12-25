@@ -2,7 +2,8 @@
   "ignorePatterns": [
     { "pattern": "^http://localhost" },
     { "pattern": "^https://localhost" },
-    { "pattern": "^/" }
+    { "pattern": "^http://127[.]0[.]0[.]1:8765(/|$)" },
+    { "pattern": "^[/#]" }
   ],
   "retryOn429": true,
   "retryCount": 3,

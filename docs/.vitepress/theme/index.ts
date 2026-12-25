@@ -1,17 +1,22 @@
 /// <reference types="vitepress/client" />
-import DefaultTheme from "vitepress/theme";
-import "./style.css";
-import BangBangPlot from "./components/BangBangPlot.vue";
-import PdfEmbed from "./components/PdfEmbed.vue";
-import TechnicalFigure from "./components/TechnicalFigure.vue";
-import PIDPlot from "./components/PIDPlot.vue";
+import DefaultTheme from 'vitepress/theme'
+import { h } from 'vue'
+import './style.css'
+import HelpHighlight from './components/HelpHighlight.vue'
+import WorkflowMap from './components/WorkflowMap.vue'
+import DocumentLabel from './components/DocumentLabel.vue'
+import TechnicalFigure from './components/TechnicalFigure.vue'
 
 export default {
     extends: DefaultTheme,
-    enhanceApp({ app }: { app: import("vue").App }) {
-        app.component("BangBangPlot", BangBangPlot);
-        app.component("PdfEmbed", PdfEmbed);
-        app.component("TechnicalFigure", TechnicalFigure);
-        app.component("PIDPlot", PIDPlot);
+    Layout() {
+        return h(DefaultTheme.Layout, null, {
+            'doc-before': () => h(DocumentLabel),
+            'layout-bottom': () => [h(HelpHighlight)],
+        })
     },
-};
+    enhanceApp({app}: { app: import('vue').App }) {
+        app.component('WorkflowMap', WorkflowMap)
+        app.component('TechnicalFigure', TechnicalFigure)
+    },
+}

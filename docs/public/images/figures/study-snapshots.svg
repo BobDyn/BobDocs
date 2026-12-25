@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-labelledby="title desc">
+<title id="title">Vehicle definitions and study snapshots</title><desc id="desc">A reusable vehicle definition is copied into a study, which contains variants and simulations. Each run records its input snapshot and results.</desc>
+<rect width="760" height="350" fill="#131922"/>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9dbff0"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e5b47c"/></marker><marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#aab5c3"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;font-size:16px;fill:#e0e5ed}.small{font-size:14px;fill:#aab5c3}.heading{font-size:18px;font-weight:600}</style>
+<rect x="25" y="100" width="180" height="120" rx="3" stroke="#526174" fill="#131922"/>
+<text x="39" y="128" class="heading" text-anchor="start">Vehicle library</text>
+<text x="39" y="155" class="small" text-anchor="start">Templates</text>
+<text x="39" y="177" class="small" text-anchor="start">Saved definitions</text>
+<text x="39" y="199" class="small" text-anchor="start">Imported vehicle.yml</text>
+<rect x="270" y="45" width="215" height="240" rx="3" stroke="#526174" fill="#131922"/>
+<text x="284" y="73" class="heading" text-anchor="start">Study</text>
+<text x="284" y="100" class="small" text-anchor="start">Vehicle snapshots</text>
+<text x="284" y="122" class="small" text-anchor="start">Baseline and variants</text>
+<text x="284" y="144" class="small" text-anchor="start"></text>
+<text x="284" y="166" class="small" text-anchor="start">Simulations</text>
+<text x="284" y="188" class="small" text-anchor="start">Selected target vehicles</text>
+<rect x="550" y="100" width="185" height="150" rx="3" stroke="#526174" fill="#131922"/>
+<text x="564" y="128" class="heading" text-anchor="start">Run archive</text>
+<text x="564" y="155" class="small" text-anchor="start">Captured inputs</text>
+<text x="564" y="177" class="small" text-anchor="start">Signals and status</text>
+<text x="564" y="199" class="small" text-anchor="start">Reports and geometry</text>
+<path d="M205 160L270 160" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<path d="M485 160L550 160" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<text x="25" y="326" class="small" text-anchor="start">Library definitions and study snapshots have separate editing contexts.</text>
+</svg>
