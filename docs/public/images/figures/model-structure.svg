@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img" aria-labelledby="title desc">
+<title id="title">BobLib package relationships</title><desc id="desc">A vehicle experiment connects physical subsystem models and binds calibration records. Typed control buses carry commands and measurements alongside physical connectors.</desc>
+<rect width="760" height="400" fill="#131922"/>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9dbff0"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e5b47c"/></marker><marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#aab5c3"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;font-size:16px;fill:#e0e5ed}.small{font-size:14px;fill:#aab5c3}.heading{font-size:18px;font-weight:600}</style>
+<rect x="235" y="25" width="290" height="85" rx="3" stroke="#526174" fill="#131922"/>
+<text x="249" y="53" class="heading" text-anchor="start">Experiment</text>
+<text x="249" y="80" class="small" text-anchor="start">Maneuver, inputs and monitors</text>
+<rect x="235" y="155" width="290" height="85" rx="3" stroke="#526174" fill="#131922"/>
+<text x="249" y="183" class="heading" text-anchor="start">Vehicle assembly</text>
+<text x="249" y="210" class="small" text-anchor="start">Physical connections and equations</text>
+<rect x="25" y="290" width="200" height="85" rx="3" stroke="#526174" fill="#131922"/>
+<text x="39" y="318" class="heading" text-anchor="start">Chassis</text>
+<text x="39" y="345" class="small" text-anchor="start">Suspension, wheels, tires</text>
+<path d="M380 240V265H125V290" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="280" y="290" width="200" height="85" rx="3" stroke="#526174" fill="#131922"/>
+<text x="294" y="318" class="heading" text-anchor="start">Powertrain</text>
+<text x="294" y="345" class="small" text-anchor="start">Motor, gearing, brakes</text>
+<path d="M380 240V265H380V290" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="535" y="290" width="200" height="85" rx="3" stroke="#526174" fill="#131922"/>
+<text x="549" y="318" class="heading" text-anchor="start">Environment</text>
+<text x="549" y="345" class="small" text-anchor="start">Aero and atmosphere</text>
+<path d="M380 240V265H635V290" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<path d="M380 110L380 155" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="25" y="145" width="160" height="105" rx="3" stroke="#526174" fill="#131922"/>
+<text x="39" y="173" class="heading" text-anchor="start">Records</text>
+<text x="39" y="200" class="small" text-anchor="start">Geometry</text>
+<text x="39" y="222" class="small" text-anchor="start">Calibration</text>
+<path d="M185 197L235 197" stroke="#e5b47c" stroke-width="2" fill="none" marker-end="url(#orange)"/>
+<rect x="575" y="145" width="160" height="105" rx="3" stroke="#526174" fill="#131922"/>
+<text x="589" y="173" class="heading" text-anchor="start">Control buses</text>
+<text x="589" y="200" class="small" text-anchor="start">Commands</text>
+<text x="589" y="222" class="small" text-anchor="start">Measurements</text>
+<path d="M575 197L525 197" stroke="#e5b47c" stroke-width="2" fill="none" marker-end="url(#orange)"/>
+</svg>

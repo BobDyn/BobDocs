@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="365" viewBox="0 0 760 365" role="img" aria-labelledby="title desc">
+<title id="title">Signal and physical connection paths</title><desc id="desc">Commands flow from driver through controller to actuators. Measurements return to the controller. Physical connections transmit mechanical or electrical quantities between plant components.</desc>
+<rect width="760" height="365" fill="#131922"/>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9dbff0"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e5b47c"/></marker><marker id="muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#aab5c3"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;font-size:16px;fill:#e0e5ed}.small{font-size:14px;fill:#aab5c3}.heading{font-size:18px;font-weight:600}</style>
+<rect x="25" y="65" width="165" height="100" rx="3" stroke="#526174" fill="#131922"/>
+<text x="39" y="93" class="heading" text-anchor="start">Driver</text>
+<text x="39" y="120" class="small" text-anchor="start">Commands</text>
+<rect x="285" y="65" width="175" height="100" rx="3" stroke="#526174" fill="#131922"/>
+<text x="299" y="93" class="heading" text-anchor="start">Controller</text>
+<text x="299" y="120" class="small" text-anchor="start">Requests and limits</text>
+<rect x="555" y="65" width="180" height="100" rx="3" stroke="#526174" fill="#131922"/>
+<text x="569" y="93" class="heading" text-anchor="start">Actuators</text>
+<text x="569" y="120" class="small" text-anchor="start">Drive and brakes</text>
+<path d="M190 115L285 115" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<path d="M460 115L555 115" stroke="#9dbff0" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="285" y="235" width="175" height="100" rx="3" stroke="#526174" fill="#131922"/>
+<text x="299" y="263" class="heading" text-anchor="start">Vehicle plant</text>
+<text x="299" y="290" class="small" text-anchor="start">States and loads</text>
+<path d="M645 165V285H460" stroke="#e5b47c" stroke-width="3" fill="none" marker-start="url(#orange)" marker-end="url(#orange)"/>
+<text x="510" y="313" class="small" text-anchor="start">Physical connections</text>
+<path d="M285 285H235V140H285" stroke="#91c9b0" stroke-width="2" fill="none" marker-end="url(#muted)"/>
+<text x="25" y="250" class="small" text-anchor="start">Measured signals</text>
+<text x="25" y="25" class="small" text-anchor="start">Typed signals: commands, measurements and limits</text>
+</svg>
