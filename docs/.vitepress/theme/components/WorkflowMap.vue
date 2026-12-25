@@ -3,6 +3,7 @@ import { withBase } from 'vitepress'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { changes } from './changelog'
 import VehicleArchitecture from './VehicleArchitecture.vue'
+import SystemMap from './SystemMap.vue'
 
 const MeasuredResponse = defineAsyncComponent(() => import('./MeasuredResponse.vue'))
 const titles = {
@@ -81,12 +82,8 @@ onUnmounted(() => window.removeEventListener('hashchange', showTopic))
       </div>
     </section>
 
-    <nav class="examples" aria-label="Explore vehicle models">
-      <a href="#formulations">Full MBD and Lite</a>
-      <a href="#parameters">Vehicle parameters</a>
-      <a href="#correlation">Measured response</a>
-    </nav>
-    <dialog ref="panel" :class="{models,assembled:models && (model===0 || topic==='parameters')}" aria-labelledby="topic-name" closedby="any" @close="closeTopic" @cancel.prevent="closeTopic">
+    <SystemMap v-model:mode="model" />
+    <dialog ref="panel" :class="{models,assembled:models && (model===0 || topic==='parameters')}" aria-labelledby="topic-name" closedby="any" @cancel.prevent="closeTopic">
       <div class="dialog-heading">
         <div v-if="models" id="topic-name" class="choices" role="group" aria-label="Vehicle models and parameters">
           <button v-for="(label,i) in ['Full MBD','Lite','Parameters']" :key="label" :id="i === 2 ? 'parameters' : undefined" :aria-pressed="(topic==='parameters' ? 2 : model)===i" @click="showModel(i)">{{ label }}</button>
@@ -142,7 +139,6 @@ onUnmounted(() => window.removeEventListener('hashchange', showTopic))
   display: grid;
   grid-template-rows: auto auto 1fr;
 }
-.examples { display:flex; flex-wrap:wrap; justify-content:center; gap:22px; align-items:start; padding-top:28px }
 .home-intro { text-align:center; padding:var(--gap) 0; }
 .home-intro h1 {
   display:flex;
@@ -270,8 +266,7 @@ dialog::backdrop{background:#000a}
 /* Short landscape screens */
 @media(min-width:550px) and (max-height:540px) {
   .bob-home {--gap:5px}
-  .examples { display:flex; flex-wrap:wrap; justify-content:center; gap:22px; align-items:start; padding-top:28px }
-.home-intro {display:flex;align-items:center;justify-content:center;gap:16px}
+  .home-intro {display:flex;align-items:center;justify-content:center;gap:16px}
   .home-intro img {width:34px}
   .home-intro h1 {font-size:25px}
   .home-intro p {display:block;font-size:14px}

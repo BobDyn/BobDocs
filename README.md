@@ -45,3 +45,7 @@ before merging. The production Worker keeps earlier deployments for rollback.
 The Practice EV guide follows a separate development checkout. After
 `npm run build`, `python tools/check_workflows.py /path/to/BobSim` checks
 the guide against a checkout with the Practice EV catalog fixture.
+
+With Playwright and Chromium available, `node tools/check-homepage.cjs <url>`
+checks keyboard navigation and dialog dismissal in both browser themes.
+The URL can be a local preview or a Cloudflare branch preview.
