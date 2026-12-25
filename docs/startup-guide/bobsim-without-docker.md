@@ -25,18 +25,25 @@ on `main`. A release package does not automatically acquire later source changes
 
 ## Native source
 
-From a recursive BobSim clone:
+Install [uv](https://docs.astral.sh/uv/) and Node.js 22.12 or newer with npm.
+Then, from a recursive BobSim clone:
 
 ```bash
-python3.11 -m venv .venv
+uv sync --locked
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m app.app --host 127.0.0.1 --port 8765
+make app RUN=
 ```
 
-On Windows PowerShell, activation is `.venv\Scripts\Activate.ps1`.
-`make app RUN=` is the equivalent Make entry point. Other targets also accept
-`RUN=` when their required native tools are available.
+`uv sync` installs Python 3.11 if needed and the exact package versions in
+BobSim's lockfile, the same ones the Docker image and CI use. Add
+`--group deploy` to also install the desktop bundle tools. On Windows
+PowerShell, activation is `.venv\Scripts\Activate.ps1`.
+
+`make app RUN=` installs the frontend dependencies, builds the Study assets in
+`app/static/dist`, and starts the app at `http://127.0.0.1:8765`. Without those
+assets the app answers HTTP 503. Once they exist, later starts can skip the
+build with `python -m app.app --host 127.0.0.1 --port 8765`. Other targets
+also accept `RUN=` when their required native tools are available.
 
 ## OpenModelica for MBD
 
