@@ -26,17 +26,17 @@ const mode = defineModel<number>({required:true})
 </template>
 
 <style scoped>
-.formulations{position:relative;z-index:1;width:88%;background:var(--lib);display:grid;margin-left:4%;justify-items:center;gap:clamp(6px,3cqh,16px);line-height:1.3}
-.source{font-size:17px;font-weight:550;color:var(--vp-c-text-1)}
-.source span,.model small,.dae span{font-size:13px;color:var(--dim);font-weight:400}
+.formulations{position:relative;z-index:1;width:88%;background:var(--lib);display:grid;margin-left:4%;justify-items:center;gap:clamp(0.375rem,3cqh,1rem);line-height:1.3}
+.source{font-size:1.0625rem;font-weight:550;color:var(--vp-c-text-1)}
+.source span,.model small,.dae span{font-size:0.8125rem;color:var(--dim);font-weight:400}
 .source span{margin-left:5px}
-.pair{position:relative;display:grid;width:100%;gap:clamp(6px,3cqh,16px)}
+.pair{position:relative;display:grid;width:100%;gap:clamp(0.375rem,3cqh,1rem)}
 .pair:after{content:"";position:absolute;right:0;top:24%;height:52%;width:4%;border:1px solid var(--wire);border-left:0;border-radius:0 4px 4px 0}
-.model{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:3%;color:var(--link);text-decoration:none;font-size:17px;font-weight:550}
+.model{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:3%;color:var(--link);text-decoration:none;font-size:1.0625rem;font-weight:550}
 .model small{display:block;margin-top:3px;max-width:94%}
 .model :is(svg,img){width:100%;height:clamp(54px,22cqh,99px)}
-.dae{display:grid;justify-items:center;gap:2px;color:var(--vp-c-text-1);text-decoration:none}
-.dae em{font:italic 20px/1.25 Georgia,serif}
+.dae{display:grid;justify-items:center;gap:0.125rem;color:var(--vp-c-text-1);text-decoration:none}
+.dae em{font:italic 1.25rem/1.25 Georgia,serif}
 .model:hover>span,.dae:hover em{text-decoration:underline;text-underline-offset:4px}
 .model:hover small{color:var(--vp-c-text-1)}
 @container (max-width:298px) {
@@ -70,7 +70,7 @@ const mode = defineModel<number>({required:true})
   .dae{display:flex;align-items:center;gap:12px}
 }
 @container (min-width:298px) and (min-height:285px) {
-  .model small{max-width:94%;font-size:13px}
-  .model :is(svg,img){height:clamp(68px,19cqh,88px)}
+  .model small{max-width:94%;font-size:.8125rem}
+  .model :is(svg,img){height:clamp(4.25rem,19cqh,7rem)}
 }
 </style>
