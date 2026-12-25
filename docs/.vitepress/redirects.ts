@@ -360,7 +360,7 @@ export const redirects: Record<string, Redirect> = {
   }
 }
 
-export async function writeRedirects(outDir: string, base: string) {
+export async function writeRedirects(outDir: string, base: string, origin: string) {
   const fileFor = (route: string) => resolve(outDir, route.replace(/^\//, '') + (route.endsWith('/') ? 'index.html' : '.html'))
   const prefix = (route: string) => base.replace(/\/$/, '') + route
   for (const [route, spec] of Object.entries(redirects)) {
@@ -374,7 +374,7 @@ export async function writeRedirects(outDir: string, base: string) {
     const target = prefix(spec.to)
     const output = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<title>BobDyn page moved</title><link rel="canonical" href="${target}">
+<title>BobDyn page moved</title><link rel="canonical" href="${origin}${prefix(destination)}">
 <noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
 <script id="redirect-data" type="application/json">${data}</script>
 <script>
