@@ -83,7 +83,7 @@ onUnmounted(() => window.removeEventListener('hashchange', showTopic))
     </section>
 
     <SystemMap v-model:mode="model" />
-    <dialog ref="panel" :class="{models,assembled:models && (model===0 || topic==='parameters')}" aria-labelledby="topic-name" closedby="any" @close="closeTopic" @cancel.prevent="closeTopic">
+    <dialog ref="panel" :class="{models,assembled:models && (model===0 || topic==='parameters')}" aria-labelledby="topic-name" closedby="any" @cancel.prevent="closeTopic">
       <div class="dialog-heading">
         <div v-if="models" id="topic-name" class="choices" role="group" aria-label="Vehicle models and parameters">
           <button v-for="(label,i) in ['Full MBD','Lite','Parameters']" :key="label" :id="i === 2 ? 'parameters' : undefined" :aria-pressed="(topic==='parameters' ? 2 : model)===i" @click="showModel(i)">{{ label }}</button>
