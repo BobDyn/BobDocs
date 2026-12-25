@@ -19,7 +19,7 @@ shape the vehicle’s [steering response](#understeer-gradient) and
 
 ## Reading a metric
 
-A [BobSim run archive](/bobsim/results) links a
+A [BobSim run archive](/bobsim/section-reference#results-and-archive) links a
 reported value to its input signals, operating conditions and calculation.
 
 | Context | Information |
@@ -463,7 +463,7 @@ BobSim derives a cornering-equilibrium curve from Four Post rig reactions by
 closing roll moment balance with force-linear response at nominal ride height
 and neutral track widths. Heave/jacking equilibrium, tire saturation, aero and
 full-vehicle DAE trim lie outside this reduction. The
-[Four Post procedure](/bobsim/standard-sim) sets
+[Four Post procedure](/bobsim/section-reference#kinematics-and-four-post) sets
 the fixture inputs used by the calculation.
 
 Mass, CG height, track width and lateral acceleration largely set total lateral
@@ -890,7 +890,7 @@ peak time, settled gain, overshoot and settling time. Amplitude, rise time,
 extraction window and settling criterion define the reported result. Percentage
 overshoot requires a meaningful reference value. Initial-condition settling can
 also contribute to the early response, as described in the
-[initialization method](/bobsim/configuration).
+[initialization method](/bobsim/section-reference#initialization-and-balance).
 
 <TechnicalFigure
   src="/images/figures/step-response.svg"
@@ -978,7 +978,7 @@ also depends on the response to a disturbance.
 **Lap time.** Compare speed against distance on the same path. Use the saved
 capability map and check that both laps completed. Operating-state usage
 measures time spent in each region. To estimate tire utilization, you also
-need the available force at each tire. See [QSS lap](/bobsim/laptime)
+need the available force at each tire. See [QSS lap](/bobsim/section-reference#qss-lap)
 for the assumptions behind the speed profile.
 
 ## Simulation studies {#why-simulation-matters}
@@ -987,8 +987,8 @@ A stiffer front anti-roll bar changes the axle's resistance to roll. Whether it
 also changes the steering required in a turn depends on how the resulting
 wheel loads and camber affect tire forces.
 
-A [Four Post comparison](/bobsim/standard-sim) measures
-the stiffness change. A [steady-state maneuver](/bobsim/standard-sim)
+A [Four Post comparison](/bobsim/section-reference#first-comparison) measures
+the stiffness change. A [steady-state maneuver](/bobsim/section-reference#vehicle-response)
 at the same speed for both setups shows how roll angle, wheel loads and
 steering vary across the range of lateral acceleration where both cars
 settled. Missing points outside the shared range limit the comparison

@@ -1,0 +1,302 @@
+{
+  "bobsim": "ead2a780f7b380cd3f56a1c5c4cb41baf80a886d",
+  "boblib": "7870671fe919b0bb3cf78dcbe6d8568400e3c713",
+  "vehicle": "Practice EV",
+  "parameter": "front.masses.unsprung.mass_kg",
+  "gravity_mps2": 9.80665,
+  "reference": "Full MBD, scalar rotor inertias",
+  "comparison": "Lite",
+  "ymd": {
+    "points": 351,
+    "maxima": {
+      "acceleration": 3.0671589712483183e-09,
+      "load": 2.1771507041634663e-07,
+      "yaw_moment": 2.47552486598579e-06,
+      "controls": 3.0671587492037133e-10
+    },
+    "worst_points": {
+      "acceleration": [
+        10.0,
+        -1.0,
+        -14.999999999999998
+      ],
+      "load": [
+        15.0,
+        3.0000000000000004,
+        -29.999999999999996
+      ],
+      "yaw_moment": [
+        10.0,
+        -1.0,
+        -14.999999999999998
+      ],
+      "controls": [
+        10.0,
+        -1.0,
+        -14.999999999999998
+      ]
+    },
+    "mode_or_bound_mismatches": [],
+    "reference_fingerprint": "94e931711d07b882a3108b2e17874eaaa90210224cfdc2cef176a024637845d0",
+    "fingerprint": "e5517b4f982143f854de4705b6cd260c7982f42fa4bf7bbc5a8b3ecff96f86dc",
+    "limits": {
+      "acceleration": 1e-06,
+      "load": 0.001,
+      "yaw_moment": 0.001,
+      "controls": 1e-06,
+      "lap_time": 0.0001
+    },
+    "archive_sha256": "b56abf580ffb249edef77515148c6790e7ca2742306972ebabb953506ca4f3e7",
+    "passed": true,
+    "speeds_mps": [
+      10.0,
+      12.5,
+      15.0
+    ],
+    "csv_sha256": "76bc7ac2281af67c28dc00b8d9a761b01804b9c4c10876feee4ad65b7e43981f"
+  },
+  "ggv_directions": 8,
+  "variants": [
+    {
+      "mass_kg": 7.82268281,
+      "ggv": {
+        "points": 8,
+        "maxima": {
+          "acceleration": 1.712166408651683e-09,
+          "load": 3.204680865565024e-06,
+          "controls": 1.089254639818904e-07
+        },
+        "worst_points": {
+          "acceleration": [
+            15.0,
+            90.0
+          ],
+          "load": [
+            15.0,
+            45.0
+          ],
+          "controls": [
+            15.0,
+            45.0
+          ]
+        },
+        "mode_or_bound_mismatches": [],
+        "reference_fingerprint": "b42770f9143ed5a5c290b2bdeeab5e0ef768fc5f9c38abc0488f84c1e66bf902",
+        "fingerprint": "2601a19c04e2289c888b313525ec36f64096030917122fba7bfb338e29fea5db",
+        "limits": {
+          "acceleration": 1e-06,
+          "load": 0.001,
+          "yaw_moment": 0.001,
+          "controls": 1e-06,
+          "lap_time": 0.0001
+        },
+        "archive_sha256": "b56abf580ffb249edef77515148c6790e7ca2742306972ebabb953506ca4f3e7",
+        "passed": true,
+        "speeds_mps": [
+          15.0
+        ],
+        "csv_sha256": "1d6070540dea961ca1b859949b8e07b7eaaa1dce9d6cf8c82f05ab02ac3ae9e1"
+      },
+      "four_post": {
+        "elastic_roll_stiffness_front_Nm_per_rad": 35295.06558477503,
+        "minimum_roll_pulse_contact_fz_n": 88.40338472695483,
+        "roll_contact_rejected_points": 0.0,
+        "static_balance_max_abs_fz_error_n": 0.8957242722551655
+      },
+      "vehicle_sha256": "d0cc977a77327b2537d762936051bf65ddcaf3bcd69aeb7653b8d585630c98a3"
+    },
+    {
+      "mass_kg": 1.0,
+      "ggv": {
+        "points": 8,
+        "maxima": {
+          "acceleration": 6.537081986834892e-10,
+          "load": 2.728676804508723e-06,
+          "controls": 1.0013794315977265e-07
+        },
+        "worst_points": {
+          "acceleration": [
+            15.0,
+            135.0
+          ],
+          "load": [
+            15.0,
+            315.0
+          ],
+          "controls": [
+            15.0,
+            315.0
+          ]
+        },
+        "mode_or_bound_mismatches": [],
+        "reference_fingerprint": "cf84edc826a7db1b7c0f29ce6fa3d23ee6036c8d1178fc3f94460486144db701",
+        "fingerprint": "5ca9b146e225069a5f7d807c39d0086c6707cff657fb7e31989efc33ff931bd8",
+        "limits": {
+          "acceleration": 1e-06,
+          "load": 0.001,
+          "yaw_moment": 0.001,
+          "controls": 1e-06,
+          "lap_time": 0.0001
+        },
+        "archive_sha256": "6bef405ad103ec41eed5f59eafb4971bf623c503be53618c77cf6b01160ae802",
+        "passed": true,
+        "speeds_mps": [
+          15.0
+        ],
+        "csv_sha256": "419975f07ade38f9762223f62865bbde5c4cdaee5769de781461df7cafd443cd"
+      },
+      "four_post": {
+        "elastic_roll_stiffness_front_Nm_per_rad": 35295.06558477503,
+        "minimum_roll_pulse_contact_fz_n": 88.40338472695483,
+        "roll_contact_rejected_points": 0.0,
+        "static_balance_max_abs_fz_error_n": 0.8957242722551655
+      },
+      "vehicle_sha256": "4896ff64d493cb7357ad985c23b4c24335cb59ec20ba71c64a97a4d1c63ac109"
+    },
+    {
+      "mass_kg": 5.5,
+      "ggv": {
+        "points": 8,
+        "maxima": {
+          "acceleration": 5.6259850111928245e-09,
+          "load": 3.1093775305635063e-06,
+          "controls": 1.0822545615241097e-07
+        },
+        "worst_points": {
+          "acceleration": [
+            15.0,
+            90.0
+          ],
+          "load": [
+            15.0,
+            45.0
+          ],
+          "controls": [
+            15.0,
+            315.0
+          ]
+        },
+        "mode_or_bound_mismatches": [],
+        "reference_fingerprint": "ec1edee7c0c848413958e2cbb3b7f8730709a19c9dd57983a4747b4599a9683c",
+        "fingerprint": "b23df73e1fba76d15e022eb3b6649a16d888dbd431e51310296bce8472874659",
+        "limits": {
+          "acceleration": 1e-06,
+          "load": 0.001,
+          "yaw_moment": 0.001,
+          "controls": 1e-06,
+          "lap_time": 0.0001
+        },
+        "archive_sha256": "1da9454b3aba32cb449f49f24b1e68bc137a706db723a2d0a0b2b24c451088da",
+        "passed": true,
+        "speeds_mps": [
+          15.0
+        ],
+        "csv_sha256": "29e8ed06ad6b11e10895d383cb787ebf3526d6766d4e93f7fa43f7492e475def"
+      },
+      "four_post": {
+        "elastic_roll_stiffness_front_Nm_per_rad": 35295.06558477503,
+        "minimum_roll_pulse_contact_fz_n": 88.40338472695483,
+        "roll_contact_rejected_points": 0.0,
+        "static_balance_max_abs_fz_error_n": 0.8957242722551655
+      },
+      "vehicle_sha256": "ff78e208b4e5006ea5c0bc26b941d19078028cd767ca8e735dfdb8fa8c431af9"
+    },
+    {
+      "mass_kg": 10.0,
+      "ggv": {
+        "points": 8,
+        "maxima": {
+          "acceleration": 8.376019877687213e-10,
+          "load": 3.285869411229214e-06,
+          "controls": 1.0865824784378475e-07
+        },
+        "worst_points": {
+          "acceleration": [
+            15.0,
+            90.0
+          ],
+          "load": [
+            15.0,
+            45.0
+          ],
+          "controls": [
+            15.0,
+            45.0
+          ]
+        },
+        "mode_or_bound_mismatches": [],
+        "reference_fingerprint": "49aac27b8445806b497d42836afc280e2beb3a3cc0c2a2b2927141cff4a220f9",
+        "fingerprint": "7049a3de6185b1e3194e65d87665307fbf86dcc539249268328fb0ad70e00318",
+        "limits": {
+          "acceleration": 1e-06,
+          "load": 0.001,
+          "yaw_moment": 0.001,
+          "controls": 1e-06,
+          "lap_time": 0.0001
+        },
+        "archive_sha256": "23a657b5325ad9228c5737d4938ebeedbe24ac6805795b2e3dadd61d6248aadd",
+        "passed": true,
+        "speeds_mps": [
+          15.0
+        ],
+        "csv_sha256": "bcd16e442bf0c79c99e3f9826504946130b385651a3a2142120c9e5155699bdd"
+      },
+      "four_post": {
+        "elastic_roll_stiffness_front_Nm_per_rad": 35295.06558477503,
+        "minimum_roll_pulse_contact_fz_n": 88.40338472695483,
+        "roll_contact_rejected_points": 0.0,
+        "static_balance_max_abs_fz_error_n": 0.8957242722551655
+      },
+      "vehicle_sha256": "48144d1d4db26288debd14c015b5906be01ed2037c3eda635057e46b2f29c35b"
+    }
+  ],
+  "baseline": {
+    "points": 56,
+    "maxima": {
+      "acceleration": 6.225604920473415e-09,
+      "load": 1.5944732695061248e-05,
+      "controls": 1.1264008159539429e-07
+    },
+    "worst_points": {
+      "acceleration": [
+        35.0,
+        90.0
+      ],
+      "load": [
+        35.0,
+        270.0
+      ],
+      "controls": [
+        13.0,
+        45.0
+      ]
+    },
+    "mode_or_bound_mismatches": [],
+    "reference_fingerprint": "b42770f9143ed5a5c290b2bdeeab5e0ef768fc5f9c38abc0488f84c1e66bf902",
+    "fingerprint": "2601a19c04e2289c888b313525ec36f64096030917122fba7bfb338e29fea5db",
+    "limits": {
+      "acceleration": 1e-06,
+      "load": 0.001,
+      "yaw_moment": 0.001,
+      "controls": 1e-06,
+      "lap_time": 0.0001
+    },
+    "archive_sha256": "b56abf580ffb249edef77515148c6790e7ca2742306972ebabb953506ca4f3e7",
+    "passed": true,
+    "speeds_mps": [
+      6.0,
+      10.0,
+      13.0,
+      14.0,
+      15.0,
+      30.0,
+      35.0
+    ],
+    "csv_sha256": "6e4bac081b88754a37cc4aeb7a564f3a8137739efba7d2e3966c859ccd735ef5"
+  },
+  "downloads_sha256": {
+    "steering.csv": "bb8ca38be455f2c525d0c705318314dacb2c8e09921cfd05691ac7f2d24501b5",
+    "ggv.csv": "c82011d6b093454c2cb662216ae2c4b77b41764069e0b88762c165bd64b23364",
+    "bobsim-yaw-sweep.pdf": "dd47d670cbee35b1e01fd40ef30db8861f511fd319bf2fc5d0a9e2f841d7ba5d"
+  }
+}
