@@ -9,7 +9,7 @@ NPM ?= npm
 VALE_VERSION := 3.30.0
 TOOLS_DIR := .tools
 VALE ?= $(TOOLS_DIR)/vale
-# Where scripts/docs-check.mjs finds BobSim and BobLib. CI checks them out here.
+# Where tests/docs-check.mjs finds BobSim and BobLib. CI checks them out here.
 BOBSIM_DIR ?= ../BobSim
 BOBLIB_DIR ?=
 
@@ -43,7 +43,7 @@ help:
 		'  make typecheck    vue-tsc over docs/.vitepress' \
 		'  make test         node --test over tests/' \
 		'  make docs-check   Fail on BobSim/BobLib paths and make targets that do not exist' \
-		'                    BOBSIM_DIR=../BobSim and BOBLIB_DIR=<BobSim>/engines/boblib by default' \
+		'                    BOBSIM_DIR=../BobSim and BOBLIB_DIR=<BobSim>/external/BobLib by default' \
 		'  make links        Check external links (needs network, so not part of make ci)' \
 		'' \
 		'  make vale         Download Vale $(VALE_VERSION) to $(TOOLS_DIR)/' \
@@ -87,7 +87,7 @@ test: node_modules
 	$(NPM) test
 
 docs-check:
-	node scripts/docs-check.mjs --bobsim $(BOBSIM_DIR) $(if $(BOBLIB_DIR),--boblib $(BOBLIB_DIR))
+	node tests/docs-check.mjs --bobsim $(BOBSIM_DIR) $(if $(BOBLIB_DIR),--boblib $(BOBLIB_DIR))
 
 links: node_modules
 	$(NPM) run links
@@ -95,7 +95,7 @@ links: node_modules
 vale: $(TOOLS_DIR)/vale
 
 $(TOOLS_DIR)/vale:
-	node scripts/install-vale.mjs $(VALE_VERSION) $(TOOLS_DIR)
+	node .vale/install-vale.mjs $(VALE_VERSION) $(TOOLS_DIR)
 
 ci: build lint typecheck test docs-check
 

@@ -13,7 +13,7 @@
 // - A folder name from the BobSim layout that BobSim #82 removed on
 //   2026-10-10 (`_0_Utils` ... `_5_App`).
 //
-// Usage: node scripts/docs-check.mjs [--bobsim DIR] [--boblib DIR]
+// Usage: node tests/docs-check.mjs [--bobsim DIR] [--boblib DIR]
 // It needs local clones. See the "Docs check" section of docs/contributing.md.
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -133,7 +133,7 @@ export function checkPage(file, text, repo) {
       report(
         line,
         `\`${old[0]}\` is a BobSim folder from before 2026-10-10. Use the current ` +
-          "layout (engines/, simulations/, optimization/, common/, app/).",
+          "layout (bobsim/, app/, external/, tests/).",
       );
     }
 
@@ -185,18 +185,23 @@ function parseArgs(argv) {
   return args;
 }
 
+// Older releases used engines/boblib. Always prefer the submodule belonging
+// to the BobSim checkout being checked over a separate development clone.
+export function defaultBobLib(bobsim) {
+  for (const location of ["external/BobLib", "engines/boblib"]) {
+    const candidate = path.join(bobsim, location);
+    if (["BobLib/package.mo", "package.mo"].some(file => existsSync(path.join(candidate, file)))) {
+      return candidate;
+    }
+  }
+  return path.join(bobsim, "..", "BobLib");
+}
+
 function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const args = parseArgs(process.argv.slice(2));
   const bobsim = path.resolve(args.bobsim ?? process.env.BOBSIM_DIR ?? path.join(root, "..", "BobSim"));
-  const submodule = path.join(bobsim, "engines", "boblib");
-  const boblib = path.resolve(
-    args.boblib ??
-      process.env.BOBLIB_DIR ??
-      (existsSync(path.join(submodule, "package.mo")) || existsSync(path.join(submodule, "BobLib"))
-        ? submodule
-        : path.join(root, "..", "BobLib")),
-  );
+  const boblib = path.resolve(args.boblib ?? process.env.BOBLIB_DIR ?? defaultBobLib(bobsim));
   for (const [name, dir] of [["BobSim", bobsim], ["BobLib", boblib]]) {
     if (!isDir(dir) || readdirSync(dir).length === 0) {
       console.error(

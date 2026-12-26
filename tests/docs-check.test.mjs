@@ -6,11 +6,12 @@ import { after, test } from "node:test";
 
 import {
   checkPage,
+  defaultBobLib,
   globToRegExp,
   makeTargets,
   readIgnore,
   targetsInCall,
-} from "../scripts/docs-check.mjs";
+} from "./docs-check.mjs";
 
 // Every fake repo goes in the system temp folder. Remove them all when the
 // file ends, so a test run leaves nothing behind.
@@ -135,4 +136,17 @@ test("the ignore file silences paths, targets and old names", () => {
   const repo = fakeRepo({ ignore: "results/\nmake legacy\n_1_VisualSim\n" });
   const text = "`results/` `make legacy` `_1_VisualSim/`";
   assert.deepEqual(checkPage("p.md", text, repo), []);
+});
+
+test("the BobSim checkout determines the BobLib model source", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "bobdocs-checkout-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const sim = path.join(root, "BobSim");
+  assert.equal(defaultBobLib(sim), path.join(root, "BobLib"));
+  for (const entry of ["engines/boblib", "external/BobLib"]) {
+    const library = path.join(sim, entry);
+    mkdirSync(path.join(library, "BobLib"), { recursive: true });
+    writeFileSync(path.join(library, "BobLib", "package.mo"), "package BobLib end BobLib;");
+    assert.equal(defaultBobLib(sim), library);
+  }
 });

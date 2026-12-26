@@ -5,14 +5,16 @@ Use the [writing guide](.agents/skills/docs-writing/SKILL.md) for page edits.
 
 ## Check the implementation
 
+The table uses the BobSim package layout. Earlier releases keep the UI in `app/static/` and `frontend/`, the registry in `app/registry.py` and studies in `simulations/`.
+
 Match claims to the revisions in [Versions](docs/reference/versions.md).
 Label unreleased features and distinguish source inspection from test results.
 
 | Claim | Evidence |
 | --- | --- |
-| BobSim command or output | `make help`, `makefile` and the target implementation |
-| App labels, settings and files | `app/static/index.html`, `frontend/src/`, `app/registry.py` and the workspace paths used by the app and desktop packager |
-| Studies and sweeps | Configuration and entry points in `simulations/` and `optimization/` |
+| BobSim command or output | `make help`, `Makefile` and the target implementation |
+| App labels, settings and files | `app/ui/static/index.html`, `app/ui/src/`, `app/server/registry.py` and the workspace paths used by the app and desktop packager |
+| Studies and sweeps | Configuration and entry points in `bobsim/analyses/` and `bobsim/optimization/` |
 | Model parameters and versions | Pinned BobLib declarations, build scripts and Dockerfile |
 | BobDIL controls and telemetry | BobDIL runtime bindings and menu code |
 

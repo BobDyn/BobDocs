@@ -6,7 +6,7 @@
 // version, copy the hashes from that release's vale_<version>_checksums.txt
 // and change VALE_VERSION in the makefile.
 //
-// Usage: node scripts/install-vale.mjs <version> <dir>
+// Usage: node .vale/install-vale.mjs <version> <dir>
 
 import { createHash } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";

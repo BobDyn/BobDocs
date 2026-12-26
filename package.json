@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev docs",
-    "build": "vitepress build docs && node scripts/check-site.mjs",
+    "build": "vitepress build docs && node tests/check-site.mjs",
     "preview": "vitepress preview docs",
     "lint:md": "markdownlint \"docs/**/*.md\"",
     "lint:ts": "eslint docs/.vitepress",
     "typecheck": "vue-tsc --noEmit",
     "test": "node --test \"tests/**/*.test.mjs\"",
-    "docs-check": "node scripts/docs-check.mjs",
+    "docs-check": "node tests/docs-check.mjs",
     "links": "markdown-link-check --quiet --config .github/mlc-config.json docs"
   },
   "devDependencies": {

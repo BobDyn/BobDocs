@@ -1,4 +1,4 @@
-"""Run after the site build with python tools/check_workflows.py /path/to/BobSim."""
+"""Run after the site build with python tests/check_workflows.py /path/to/BobSim."""
 
 import ast
 import json
@@ -39,8 +39,9 @@ class Guide(HTMLParser):
 def check(repo: Path) -> None:
     """Check the published instructions against the paired application source."""
     app = repo / "app"
-    js = (app / "static/app.js").read_text()
-    html = (app / "static/index.html").read_text()
+    ui = app / "ui" if (app / "ui/static").is_dir() else app
+    js = (ui / "static/app.js").read_text()
+    html = (ui / "static/index.html").read_text()
     guide = Guide(DOCS / ".vitepress/dist/bobsim/section-reference.html")
     text = " ".join(" ".join(guide.text).split())
     source = (DOCS / "bobsim/section-reference.md").read_text()
@@ -64,7 +65,12 @@ def check(repo: Path) -> None:
         if model not in row:
             raise ValueError(f"Review the documented inputs for {name}")
     # A new vehicle structure needs review even when the application labels stay the same.
-    tree = ast.parse((app / "lite_setup.py").read_text())
+    setup = repo / "bobsim/analyses/envelope/lite_setup.py"
+    if not setup.is_file():
+        setup = repo / "simulations/envelope/lite_setup.py"
+    if not setup.is_file():
+        setup = app / "lite_setup.py"  # Earlier Practice EV builds
+    tree = ast.parse(setup.read_text())
     contract = next(n.value for n in tree.body if isinstance(n, ast.Assign)
                     and getattr(n.targets[0], "id", "") == "SUPPORTED")
     actual = {k.arg: ast.literal_eval(k.value) for k in contract.keywords}

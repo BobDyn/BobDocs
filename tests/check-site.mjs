@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../docs/.vitepress/dist/", import.meta.url));
-const published = JSON.parse(readFileSync(new URL("../tests/published-routes.json", import.meta.url)));
+const published = JSON.parse(readFileSync(new URL("./published-routes.json", import.meta.url)));
 const origin = "https://bobdyn.org";
 const robots = readFileSync(path.join(root, "robots.txt"), "utf8");
 const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
