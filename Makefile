@@ -4,6 +4,7 @@
 # `make help` lists them.
 
 NPM ?= npm
+PYTHON ?= python3
 # Vale is a Go binary, not an npm package. `make vale` puts a pinned copy in
 # .tools/. Set VALE=vale to use one on your PATH instead.
 VALE_VERSION := 3.30.0
@@ -24,7 +25,7 @@ DOCKER_USER ?= $$(id -u):$$(id -g)
 # Extra `docker run` options, for example a proxy: DOCKER_FLAGS='-e HTTPS_PROXY'.
 DOCKER_FLAGS ?=
 
-.PHONY: help install dev build preview lint lint-md lint-ts lint-prose typecheck test docs-check links vale ci clean \
+.PHONY: help install dev build preview lint lint-md lint-ts lint-prose typecheck test docs-check workflow-check links vale ci clean \
 	docker-ci docker-build docker-lint docker-typecheck docker-test docker-docs-check
 
 help:
@@ -47,7 +48,8 @@ help:
 		'  make links        Check external links (needs network, so not part of make ci)' \
 		'' \
 		'  make vale         Download Vale $(VALE_VERSION) to $(TOOLS_DIR)/' \
-		'  make ci           build, lint, typecheck, test and docs-check' \
+		'  make workflow-check  Build and verify the app guide against BobSim' \
+		'  make ci           workflow-check, lint, typecheck, test and docs-check' \
 		'  make clean        Remove everything make generates (build output, caches, node_modules, Vale)' \
 		'' \
 		'  make docker-<t>   make <t> in a pinned Node 24 container, so the host needs only Docker and make' \
@@ -97,7 +99,10 @@ vale: $(TOOLS_DIR)/vale
 $(TOOLS_DIR)/vale:
 	node .vale/install-vale.mjs $(VALE_VERSION) $(TOOLS_DIR)
 
-ci: build lint typecheck test docs-check
+workflow-check: build
+	$(PYTHON) tests/check_workflows.py "$(BOBSIM_DIR)"
+
+ci: workflow-check lint typecheck test docs-check
 
 clean:
 	rm -rf docs/.vitepress/dist docs/.vitepress/cache docs/.vitepress/.temp node_modules $(TOOLS_DIR) .npm
