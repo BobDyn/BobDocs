@@ -11,7 +11,7 @@ Label unreleased features and distinguish source inspection from test results.
 | Claim | Evidence |
 | --- | --- |
 | BobSim command or output | `make help`, `makefile` and the target implementation |
-| App labels, settings and files | `app/static/index.html`, `frontend/src/`, `app/registry.py` and `app/storage.py` |
+| App labels, settings and files | `app/static/index.html`, `frontend/src/`, `app/registry.py` and the workspace paths used by the app and desktop packager |
 | Studies and sweeps | Configuration and entry points in `simulations/` and `optimization/` |
 | Model parameters and versions | Pinned BobLib declarations, build scripts and Dockerfile |
 | BobDIL controls and telemetry | BobDIL runtime bindings and menu code |

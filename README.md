@@ -1,7 +1,14 @@
 # BobDocs
 
-Documentation for [BobSim](https://github.com/BobDyn/BobSim) and
-[BobLib](https://github.com/BobDyn/BobLib), published at [bobdyn.org](https://bobdyn.org).
+[bobdyn.org](https://bobdyn.org) publishes the product guides and engineering reference.
+
+| Change | Source |
+| --- | --- |
+| Homepage and system diagram | [Page](docs/index.md), [panel selection](docs/.vitepress/theme/components/WorkflowMap.vue) and [diagram](docs/.vitepress/theme/components/SystemMap.vue) |
+| Vehicle parameters or release notes | [Parameter definitions](docs/.vitepress/theme/components/vehicleParameters.ts) and [changelog](docs/.vitepress/theme/components/changelog.ts) |
+| Product guides | [BobLib](docs/boblib/index.md), [BobSim](docs/bobsim/section-reference.md) and [BobDIL](docs/bobdil/index.md) |
+| Engineering reference | [Vehicle dynamics](docs/reference/vehicle-dynamics.md), [Equation API](docs/api/equations.md) and [source revisions](docs/reference/versions.md) |
+| Site navigation and old URLs | [VitePress configuration](docs/.vitepress/config.ts) and [redirects](docs/.vitepress/redirects.ts) |
 
 ## Local preview
 
@@ -10,16 +17,7 @@ npm ci
 npm run dev
 ```
 
-## Content
-
-- `docs/index.md` and `docs/.vitepress/theme/components/` provide the product overview and model details.
-- `docs/boblib/`, `docs/bobsim/` and `docs/bobdil/` cover installation and workflows.
-- `docs/api/` documents the experimental Equation API.
-- `docs/reference/` contains vehicle dynamics, source versions and engineering notes.
-- `docs/.vitepress/redirects.ts` preserves earlier URLs and help anchors.
-
-Claims about software behavior need verification against the corresponding
-repository. The source versions page records the revisions used for the guides.
+Verify software behavior against the implementation at the documented revision.
 
 ## Checks
 
