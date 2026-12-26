@@ -26,13 +26,11 @@ The [public source](#run-from-source) runs in Docker or in a local Python
 environment. [Desktop downloads](https://github.com/BobDyn/BobSim/releases/tag/v2026.10.13)
 include an earlier interface for Linux, macOS and Windows.
 
-The walkthrough below uses a **Practice EV** Linux x86-64 development bundle.
-It includes the desktop app, a writable workspace and compiled vehicle models.
-This [development build](#build-the-example) is currently internal.
-The public downloads and default branch use different study controls.
+The walkthrough uses the **Practice EV** example for Linux x86-64.
+The [source build](#build-the-example) packages the desktop app, a writable
+workspace, the Michigan study and compiled vehicle models.
 
-1. Extract the bundle to a writable directory, keeping `BobSim`, `desktop/`
-   and `workspace/` together.
+1. Open the example directory containing `BobSim`, `desktop/` and `workspace/`.
 2. From that directory, run `./BobSim`. The start screen offers a vehicle
    template for a [first simulation](#first-simulation) and a saved
    [Michigan study](#michigan-example).
@@ -548,9 +546,9 @@ set **omc executable** and **Library directory**, then select **Save**.
 
 ## Run from source
 
-The [public repository](https://github.com/BobDyn/BobSim) supports a local
-browser app. The following commands start the default branch. The Practice EV
-bundle comes from a [separate development checkout](#build-the-example).
+The [BobSim repository](https://github.com/BobDyn/BobSim) contains the
+browser app and the [Practice EV build](#build-the-example). The browser
+app can run without preparing the example.
 
 ### Docker
 
@@ -585,12 +583,28 @@ The [OpenModelica toolchain](#multibody-setup) is required for local MBD runs.
 
 ### Build the example
 
-The [Michigan study records](/results/studies.json) use BobSim `ead2a78`
-on the development branch `integration/boblib-release` with BobLib `7870671`.
-That revision is local. Public BobSim `dbb6351` has no example target.
-The following details record how the study was built.
+The [Practice EV build](https://github.com/BobDyn/BobSim/blob/main/app/desktop/practice-ev.md)
+uses the BobLib revision pinned by BobSim. It requires Linux x86-64, the
+[OpenModelica toolchain](#multibody-setup), a C/C++ compiler, CMake,
+`patchelf` and the local Python and Node.js tools above.
 
-With the Python environment active, `make RUN= example` builds the Linux x86-64 bundle
-with the pinned BobLib submodule, a C/C++ toolchain, OpenModelica,
-`patchelf`, desktop dependencies and the BobDIL Linux host. The build
-looks for a sibling BobDIL checkout unless `BOBSIM_BOBDIL` is set.
+From the BobSim root, the following commands build the BobDIL host in a
+sibling checkout and prepare the example. An existing BobDIL checkout can
+be selected with `BOBSIM_BOBDIL` instead of cloning it again.
+
+```bash
+git clone https://github.com/BobDyn/BobDIL.git ../BobDIL
+cmake -S ../BobDIL/native -B ../BobDIL/build/native -DCMAKE_BUILD_TYPE=Release
+cmake --build ../BobDIL/build/native
+make init
+uv sync --locked --group deploy
+source .venv/bin/activate
+make RUN= example
+cd Build/distribution/BobSim-Linux-x86_64
+./BobSim
+```
+
+The build checks the compiled models against the reference studies before
+creating the example directory. A second build needs an unused destination,
+selected with `EXAMPLE_OUTPUT`. The [published Michigan results](/results/studies.json)
+retain their [original source revisions](/reference/versions).

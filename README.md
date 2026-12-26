@@ -26,7 +26,8 @@ Verify software behavior against the implementation at the documented revision.
 The build checks links and heading fragments against the generated HTML, including
 redirect destinations and all routes in `tests/published-routes.json`. The external
 link check skips local servers and leaves fragments to this rendered check.
-The source checks read a sibling BobSim checkout and its BobLib submodule.
+The source checks use Python 3, a sibling BobSim checkout and its BobLib submodule.
+`make workflow-check` compares the built app guide with the analysis catalog, help links and Lite configuration.
 [Contributing](docs/contributing.md) describes the individual checks.
 
 ## Deployment
@@ -39,10 +40,6 @@ The production command is `npx wrangler deploy`. Other branches use
 `npx wrangler preview`. The **Workers Builds: bobdocs** check on a commit links
 to its build log. A successful preview gives reviewers a separate URL to test
 before merging. The production Worker keeps earlier deployments for rollback.
-
-The Practice EV guide follows a separate development checkout. After
-`npm run build`, `python tests/check_workflows.py /path/to/BobSim` checks
-the guide against a checkout with the Practice EV catalog fixture.
 
 With Playwright and Chromium available, `node tests/check-homepage.cjs <url>`
 checks keyboard navigation and dialog dismissal in both browser themes.

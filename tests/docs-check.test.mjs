@@ -142,11 +142,12 @@ test("the BobSim checkout determines the BobLib model source", (t) => {
   const root = mkdtempSync(path.join(tmpdir(), "bobdocs-checkout-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const sim = path.join(root, "BobSim");
-  assert.equal(defaultBobLib(sim), path.join(root, "BobLib"));
-  for (const entry of ["engines/boblib", "external/BobLib"]) {
-    const library = path.join(sim, entry);
-    mkdirSync(path.join(library, "BobLib"), { recursive: true });
-    writeFileSync(path.join(library, "BobLib", "package.mo"), "package BobLib end BobLib;");
-    assert.equal(defaultBobLib(sim), library);
-  }
+  const sibling = path.join(root, "BobLib", "BobLib");
+  mkdirSync(sibling, { recursive: true });
+  writeFileSync(path.join(sibling, "package.mo"), "package BobLib end BobLib;");
+  const pin = path.join(sim, "external", "BobLib");
+  assert.equal(defaultBobLib(sim), pin);
+  mkdirSync(path.join(pin, "BobLib"), { recursive: true });
+  writeFileSync(path.join(pin, "BobLib", "package.mo"), "package BobLib end BobLib;");
+  assert.equal(defaultBobLib(sim), pin);
 });

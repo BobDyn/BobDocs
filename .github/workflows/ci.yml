@@ -42,8 +42,20 @@ jobs:
       - name: Install dependencies
         run: make install
 
-      - name: Build the site
-        run: make build
+      - name: Check out the BobSim study catalog and app
+        uses: actions/checkout@v7
+        with:
+          repository: BobDyn/BobSim
+          ref: main
+          path: .deps/BobSim
+          sparse-checkout: |
+            app/ui/static
+            bobsim/analyses/envelope
+            tests/fixtures
+          persist-credentials: false
+
+      - name: Build and check the app guide
+        run: make workflow-check BOBSIM_DIR=.deps/BobSim
 
   # One job for every linter. make -k runs all three even when one fails, so
   # one run shows every problem.

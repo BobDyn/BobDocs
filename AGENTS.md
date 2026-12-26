@@ -5,8 +5,6 @@ Use the [writing guide](.agents/skills/docs-writing/SKILL.md) for page edits.
 
 ## Check the implementation
 
-The table uses the BobSim package layout. Earlier releases keep the UI in `app/static/` and `frontend/`, the registry in `app/registry.py` and studies in `simulations/`.
-
 Match claims to the revisions in [Versions](docs/reference/versions.md).
 Label unreleased features and distinguish source inspection from test results.
 
