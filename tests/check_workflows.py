@@ -38,8 +38,7 @@ class Guide(HTMLParser):
 
 def check(repo: Path) -> None:
     """Check the published instructions against the paired application source."""
-    app = repo / "app"
-    ui = app / "ui" if (app / "ui/static").is_dir() else app
+    ui = repo / "app/ui"
     js = (ui / "static/app.js").read_text()
     html = (ui / "static/index.html").read_text()
     guide = Guide(DOCS / ".vitepress/dist/bobsim/section-reference.html")
@@ -66,10 +65,6 @@ def check(repo: Path) -> None:
             raise ValueError(f"Review the documented inputs for {name}")
     # A new vehicle structure needs review even when the application labels stay the same.
     setup = repo / "bobsim/analyses/envelope/lite_setup.py"
-    if not setup.is_file():
-        setup = repo / "simulations/envelope/lite_setup.py"
-    if not setup.is_file():
-        setup = app / "lite_setup.py"  # Earlier Practice EV builds
     tree = ast.parse(setup.read_text())
     contract = next(n.value for n in tree.body if isinstance(n, ast.Assign)
                     and getattr(n.targets[0], "id", "") == "SUPPORTED")
@@ -85,6 +80,8 @@ def check(repo: Path) -> None:
             raise ValueError(f"Missing guide step: {label}")
     if "/releases/download/" in source or text.index("./BobSim") > text.index("Create from a template"):
         raise ValueError("Check the installation path for the Practice EV build")
+    if "example:" not in (repo / "Makefile").read_text() or "make RUN= example" not in source:
+        raise ValueError("Check the Practice EV build target and source instructions")
     print(f"Verified {len(targets)} help destinations, {len(ANALYSES)} analyses and Lite architecture")
 
 

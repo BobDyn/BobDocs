@@ -185,16 +185,9 @@ function parseArgs(argv) {
   return args;
 }
 
-// Older releases used engines/boblib. Always prefer the submodule belonging
-// to the BobSim checkout being checked over a separate development clone.
+// A sibling BobLib can be at a different revision. Use it only when explicitly selected.
 export function defaultBobLib(bobsim) {
-  for (const location of ["external/BobLib", "engines/boblib"]) {
-    const candidate = path.join(bobsim, location);
-    if (["BobLib/package.mo", "package.mo"].some(file => existsSync(path.join(candidate, file)))) {
-      return candidate;
-    }
-  }
-  return path.join(bobsim, "..", "BobLib");
+  return path.join(bobsim, "external", "BobLib");
 }
 
 function main() {
@@ -205,8 +198,8 @@ function main() {
   for (const [name, dir] of [["BobSim", bobsim], ["BobLib", boblib]]) {
     if (!isDir(dir) || readdirSync(dir).length === 0) {
       console.error(
-        `docs-check: no ${name} clone at ${dir}. Clone it next to BobDocs, ` +
-          `or pass --${name.toLowerCase()} DIR.`,
+        `docs-check: missing ${name} at ${dir}. ` +
+          (name === "BobLib" ? "Run make init in BobSim or pass --boblib DIR." : "Pass --bobsim DIR."),
       );
       process.exit(2);
     }
