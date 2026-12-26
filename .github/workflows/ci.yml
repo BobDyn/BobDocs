@@ -64,7 +64,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: .tools
-          key: vale-${{ runner.os }}-${{ hashFiles('makefile', 'scripts/install-vale.mjs') }}
+          key: vale-${{ runner.os }}-${{ hashFiles('Makefile', '.vale/install-vale.mjs') }}
 
       - name: Install dependencies
         run: make install

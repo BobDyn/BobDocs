@@ -1,5 +1,5 @@
 // Run with Playwright and Chromium available, against a local or hosted VitePress build.
-// node tools/check-homepage.cjs http://127.0.0.1:4173
+// node tests/check-homepage.cjs http://127.0.0.1:4173
 const assert = require('node:assert/strict')
 const { chromium } = require('playwright')
 

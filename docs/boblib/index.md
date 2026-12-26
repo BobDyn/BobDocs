@@ -20,18 +20,19 @@ same vehicle record and wheel models. Both run in OpenModelica and
 ### OMEdit
 
 The example uses [OpenModelica](https://openmodelica.org/download/) 1.27.1
-with OMEdit, Modelica 4.1.0 and VehicleInterfaces 2.0.2. The library is
-available in BobSim’s `engines/boblib/` directory or as a separate checkout.
+with OMEdit, Modelica 4.1.0 and VehicleInterfaces 2.0.2. In a BobSim
+checkout, `git submodule status` lists the BobLib directory and revision.
+A standalone checkout uses the same Modelica package.
 
 ```bash
 git clone https://github.com/BobDyn/BobLib.git
 cd BobLib
 ```
 
-Install the two Modelica libraries from the BobLib directory.
+From the BobLib directory, Make runs the OpenModelica dependency installer.
 
 ```bash
-omc msl_setup.mos
+make modelica-deps
 ```
 
 1. Open `BobLib/package.mo` in OMEdit, then **BobLib → Experiments →

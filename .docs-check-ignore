@@ -1,4 +1,4 @@
-# Globs that scripts/docs-check.mjs skips. Each one needs a reason.
+# Globs that tests/docs-check.mjs skips. Each one needs a reason.
 # Match a path as it is written on the page, or `make <target>` for a target.
 
 # Pages name the app's data folders from app/user_data/, not from the BobSim root.
