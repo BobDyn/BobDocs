@@ -25,7 +25,8 @@ inputs for each run, and the results archive keeps the plots and signals.
 The [public source](#run-from-source) runs in Docker or in a local Python
 environment. Build the current example from source.
 
-The demonstration tire uses synthetic MF5.2 coefficients for dry asphalt.
+The demonstration tire provides initial guesses for fitting MF5.2 to your
+own dry asphalt data. It has no measured performance rating.
 Its 16 × 7.5 inch tire and 10 × 7 inch rim represent typical Formula SAE
 geometry. Use your own tire file for a measured model. Keep private
 `.tir` files outside public repositories and check study archives for
