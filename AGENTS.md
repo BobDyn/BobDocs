@@ -1,5 +1,10 @@
 # BobDocs
 
+Before starting work, pulling or pushing, run `python3 .github/scripts/bobdyn_migrate.py`
+from the repository root. Repeat after switching branches. On failure, stop work, preserve
+local changes and follow [checkout recovery](.github/checkout.md). Never merge
+a superseded branch into a fresh checkout.
+
 BobDocs publishes the VitePress site at [bobdyn.org](https://bobdyn.org).
 Use the [writing guide](.agents/skills/docs-writing/SKILL.md) for page edits.
 
