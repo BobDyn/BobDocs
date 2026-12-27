@@ -38,14 +38,14 @@ make modelica-deps
 1. Open `BobLib/package.mo` in OMEdit, then **BobLib → Experiments →
    Standards → VehicleSim**.
 2. Select **Check Model**. The Messages Browser reports the equation and variable counts.
-   At `d081f38` both counts are 31,139. The warnings concern `Real`
+   At `b0999e7` both counts are 31,139. The warnings concern `Real`
    equality tests in `TabularDamper`.
 3. Select **Simulate**. In the Plotting perspective, compare `handwheelAngle`
    with `yawVel` and `accY`. The [termination status](#experiments) and
    `minTireNormalLoad` show how the maneuver ended and whether a tire unloaded.
 
 ::: details Development checks and export tools
-The test harness in BobLib `d081f38` uses [uv](https://docs.astral.sh/uv/)
+The test harness in BobLib `b0999e7` uses [uv](https://docs.astral.sh/uv/)
 and Make. Exports also require a C/C++ compiler, Clang and CMake.
 From the BobLib root on Linux or macOS, the locked environment and checks
 use the following commands.

@@ -23,8 +23,13 @@ inputs for each run, and the results archive keeps the plots and signals.
 <span id="local-python-or-desktop" class="metric-anchor" aria-hidden="true"></span>
 
 The [public source](#run-from-source) runs in Docker or in a local Python
-environment. [Desktop downloads](https://github.com/BobDyn/BobSim/releases/tag/v2026.10.13)
-include an earlier interface for Linux, macOS and Windows.
+environment. Build the current example from source.
+
+The demonstration tire uses synthetic MF5.2 coefficients for dry asphalt.
+Its 16 × 7.5 inch tire and 10 × 7 inch rim represent typical Formula SAE
+geometry. Use your own tire file for a measured model. Keep private
+`.tir` files outside public repositories and check study archives for
+embedded inputs before sharing them.
 
 The walkthrough uses the **Practice EV** example for Linux x86-64.
 The [source build](#build-the-example) packages the desktop app, a writable

@@ -1,6 +1,5 @@
 {
-  "bobsim": "ead2a780f7b380cd3f56a1c5c4cb41baf80a886d",
-  "boblib": "6152838d47bce58acd94093f0e190f0102f82d97",
+  "scope": "Historical development run with an earlier tire model. These results do not characterize the synthetic dry asphalt tire.",
   "vehicle": "Practice EV",
   "parameter": "front.masses.unsprung.mass_kg",
   "gravity_mps2": 9.80665,
