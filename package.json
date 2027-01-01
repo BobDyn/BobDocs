@@ -16,10 +16,10 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
     "@typescript-eslint/parser": "^8.75.0",
-    "eslint": "^10.16.0",
-    "eslint-plugin-vue": "^10.13.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
     "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "markdown-it-mathjax3": "^4.3.2",
     "markdown-link-check": "3.15.0",
@@ -30,7 +30,7 @@
     "vitepress-plugin-mermaid": "^2.0.17",
     "vue": "^3.5.47",
     "vue-eslint-parser": "^10.5.1",
-    "vue-tsc": "3.4.1"
+    "vue-tsc": "3.4.5"
   },
   "dependencies": {
     "chart.js": "^4.5.1",
