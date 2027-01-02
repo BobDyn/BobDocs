@@ -33,7 +33,7 @@
     "vue-tsc": "3.4.5"
   },
   "dependencies": {
-    "chart.js": "^4.5.1",
+    "chart.js": "^4.6.4",
     "pdfjs-dist": "^6.5.438"
   },
   "engines": {
